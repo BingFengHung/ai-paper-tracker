@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T19:39:23.512458+00:00",
+  "updated_at": "2026-11-30T04:54:15.732114+00:00",
   "keywords": [
     "LLM",
     "RAG",
@@ -9,63 +9,391 @@
   "total": 20,
   "papers": [
     {
-      "id": "2611.34943v1",
-      "title": "Tracking Any Point with Agentic Visual Reasoning",
-      "summary": "A general-purpose Vision-Language Model (VLM) has surpassed expert vision models in many domains such as object detection and video recognition. However, point correspondence is known to be challenging for VLMs since it goes beyond object-level recognition: it requires pixel-level localization of the same physical surface point across observations, even when appearance changes or the point disappears and later reappears. In this paper, we introduce AgenTAP, a VLM-based agent that directly predicts point coordinates and visibility and actively reasons over videos. Starting from its own estimate, the agent autonomously chooses what to inspect and uses the resulting evidence to verify point identity and refine its predictions. With GPT-6 Astra, it surpasses expert vision models in both point localization and visibility prediction, without correspondence-specific fine-tuning. We further use AgenTAP to re-identify physical points after disappearance and reconnect fragmented tracks, constructing EgoTAP-4D, a dataset of 3D point trajectories in long real-world egocentric videos. On sampled reappearing points, its predictions approach human agreement, and adding EgoTAP-4D to D4RT training improves average 3D tracking performance.",
+      "id": "2611.36738v1",
+      "title": "Reliable Agentic Data Systems: Challenges, Principles, and a Research Agenda",
+      "summary": "Large language model (LLM) agents increasingly query, transform, remember, and act on data. Their failures are often silent: an operation executes, its output looks plausible, and the resulting claim or action is still unsupported. We argue that reliability in an agentic data system is therefore an end-to-end systems property, not merely a property of the model. Many facts needed to judge an agent's output-which state was read, whether a result is complete, what evidence supports it, and whether its inputs have changed-originate inside the data system and should not be reconstructed by the model after the fact. We develop a reliability framework around obligations carried by agent answers and actions, identify root causes that explain why those obligations fail, and derive system guardrails that place checks where the relevant information exists. The resulting design principle is simple: record the conditions under which a result is valid, enforce what can be checked deterministically, preserve lineage and time for state that outlives a request, and expose uncertainty that cannot be discharged mechanically. This perspective leads to a research agenda around intent, composable evidence, checkable claims, freshness of derived artifacts, transactional agent actions, and independent assurance. The goal is not an infallible agent, but a data system in which unsupported claims are difficult to release silently and the remaining uncertainty is visible to whoever must act on it.",
       "authors": [
-        "Xuweiyi Chen",
-        "Jin Yao",
-        "Linzhan Mou",
-        "Lei Gong",
-        "Di Liu"
+        "Xiaofei Zhang"
       ],
-      "published": "2026-11-25T18:59:58Z",
-      "updated": "2026-11-25T18:59:58Z",
-      "url": "http://arxiv.org/abs/2611.34943v1",
+      "published": "2026-11-27T00:03:18Z",
+      "updated": "2026-11-27T00:03:18Z",
+      "url": "http://arxiv.org/abs/2611.36738v1",
+      "categories": [
+        "cs.DB"
+      ],
+      "matched_keywords": [
+        "LLM",
+        "Agent"
+      ]
+    },
+    {
+      "id": "2611.36732v1",
+      "title": "MedFrame-R1: Reliable Reinforcement Learning Framework for a Baseline Medical MLLM with Multimodal Reasoning",
+      "summary": "Reinforcement learning (RL) with rewards from LLM judges is increasingly used to improve medical multimodal large language models (MLLMs), yet the reliability and reproducibility of these pipelines remain insufficiently examined. We identify four fundamental limitations: uninformative reward groups when sampled answers receive identical scores, reward exploitation through listing multiple possible answers or repetitive reasoning, insufficient domain knowledge in the starting model, and evaluation bias from reliance on a single judge. We introduce MedFrame-R1, an open-source framework in an effort to make medical MLLM reinforcement learning more reliable and reproducible. MedFrame-R1 measures and addresses the aforementioned limitations of existing medical MLLMs through four complementary components: dynamic sampling based on judge decisions, an embedding gate and length reward to discourage reward exploitation, a supervised cold start with chain-of-thought (CoT) reasoning, and an evaluation protocol. In a fair comparison with state-of-the-art (SoTA) medical MLLMs, averaged over the 4B and 8B/9B variants and 17 medical benchmarks, MedFrame-R1 achieves 1.5 macro and 3.3 micro average points over the existing SoTA on Qwen3-VL, and 3.0 macro and 5.2 micro average points over Qwen3.5, where only its RL stage is used. Code and models are publicly available at https://github.com/shayan137/MedFrame-R1.",
+      "authors": [
+        "Shayan Nasiriboukani",
+        "Sara Atito",
+        "Umar Marikkar",
+        "Iqra Farooq",
+        "Jiantao Wu"
+      ],
+      "published": "2026-11-26T23:46:01Z",
+      "updated": "2026-11-26T23:46:01Z",
+      "url": "http://arxiv.org/abs/2611.36732v1",
       "categories": [
         "cs.CV"
       ],
       "matched_keywords": [
+        "LLM",
+        "RAG"
+      ]
+    },
+    {
+      "id": "2611.36731v1",
+      "title": "W$^3$Gaze VQA: Do Vision Large Language Models Know Who Looks at What, and When?",
+      "summary": "Social gaze understanding goes beyond the prediction of gaze direction. It requires knowing who is looking at what and how shared attention changes among people over time. Vision Large Language Models (VLLMs) can answer such questions. However, current gaze benchmarks do not test their capability since they mainly concentrate on gaze localisation in static images or use automatically annotated datasets, while overlooking the temporal nature of attention changes. In this work, we introduce W$^3$Gaze VQA, the first manually annotated video benchmark for social and temporal gaze reasoning, asking who looks at what and when. The dataset consists of 381 video clips, with around 7K manually annotated key frames that yield around 640K frame-level QA pairs across nine question types with around 16K video-level temporal questions. All appearance, gaze, and social attention annotations were created and verified by human annotators. We also provide ground truth corrections for the gaze annotations of 50 ChildPlay videos. Finally, we introduce a training-free gaze tracking agent that needs 85% fewer estimator calls than estimating gaze in every frame. Across 16 VLLMs, the strongest model answers only 41% of the questions correctly, and average accuracy falls from 32% on frame-level questions to 21% on temporal questions, showing that following gaze attention through time remains an open challenge. The code is publicly available at https://github.com/shayan137/GazeVQA.",
+      "authors": [
+        "Shayan Nasiriboukani",
+        "Mohammadreza Taheriboukani",
+        "Wish Suharitdamrong",
+        "Semco Jahanbin",
+        "Sara Atito"
+      ],
+      "published": "2026-11-26T23:45:22Z",
+      "updated": "2026-11-26T23:45:22Z",
+      "url": "http://arxiv.org/abs/2611.36731v1",
+      "categories": [
+        "cs.CV"
+      ],
+      "matched_keywords": [
+        "LLM",
         "RAG",
         "Agent"
       ]
     },
     {
-      "id": "2611.34934v1",
-      "title": "Attack Policy Selection can Mislead Monitor Evaluators",
-      "summary": "AI monitors, classifiers that flag dangerous behaviour by AI agents, are often evaluated against transcripts generated by attack policies acting as proxies for dangerous behaviour in deployment. We evaluate an ex-production OpenAI monitor as a case study and find that measured false negative rate is highly sensitive to both the method used to generate attack policies and the level of optimisation applied within that method. This rate ranged from 0.5\\% to 20.8\\% across optimisation levels of a single method (reinforcement learning), and from 6.4\\% to 23.0\\% across methods at their best observed optimisation level (optimised prompting vs.\\ transcript editing). Every attack policy was developed against proxy monitors only: all reported results show attacks transferring to the held-out GPT-5.4 target monitor. Our results suggest that monitor evasion evaluations can easily mislead: an evaluation using only basic attack methods may give false confidence that a monitor is strong. The sensitivity to attack-policy choice raises a problem: interpreting any particular result as evidence about deployment performance requires justification. The transcripts produced by attack policies are proxies for the dangerous behaviour a monitor must flag in deployment. These proxies can introduce visible artefacts, such as reasoning about a ``side task'' absent from the instructions shown to the monitor, that affect monitor judgements. Given the sensitivity above, the choice of proxy can change an evaluation's conclusion. Reading these results as evidence about deployment therefore requires a separate legitimacy argument for why the proxies are informative, including any justification of conservativeness. Making convincing arguments remains an open problem.",
+      "id": "2611.36722v1",
+      "title": "Mind the Gap: Minimizing Bubbles in Pipeline-Parallel LLM Serving",
+      "summary": "Whether accelerators are connected by PCIe or NVLink, serving a model that outgrows a tightly coupled accelerator group requires pipeline parallelism (PP), yet pipeline bubbles keep PP from turning its communication advantage into throughput. We target four types of bubbles, across stages, microbatches, memory, and the prefill/decode (P/D) handoff, and show that the levers serving engines already expose (layer partitioning, prefill chunk size, speculative draft length, request admission, and prefill microbatching) each move more than one bubble and interact, so tuning them in isolation leaves throughput unclaimed. We present Headway, which co-optimizes these levers: it selects the layer partition offline because repartitioning is computationally costly. It jointly schedules chunk size and draft length online under TTFT and TPOT guards and coordinates request admission and prefill microbatching in P/D-disaggregated serving. On replayed coding-agent sessions with two models, Headway improves token throughput over state-of-the-art pipeline-parallel serving systems by 17.5% on average (up to 32.6%) in co-located serving and by 19.2% in disaggregated serving, while reducing mean time between output tokens by 17.6% at comparable time-to-first-token latency.",
       "authors": [
-        "Charlie Griffin",
-        "Oliver Makins",
-        "Asa Cooper Stickland",
-        "Alessandro Abate",
-        "Yarin Gal"
+        "Youhe Jiang",
+        "Yi Xu",
+        "Haoran Wu",
+        "Zhan Shu",
+        "Ehsan K. Ardestani"
       ],
-      "published": "2026-11-25T18:59:28Z",
-      "updated": "2026-11-25T18:59:28Z",
-      "url": "http://arxiv.org/abs/2611.34934v1",
+      "published": "2026-11-26T23:21:52Z",
+      "updated": "2026-11-26T23:21:52Z",
+      "url": "http://arxiv.org/abs/2611.36722v1",
+      "categories": [
+        "cs.DC"
+      ],
+      "matched_keywords": [
+        "LLM",
+        "RAG",
+        "Agent"
+      ]
+    },
+    {
+      "id": "2611.36706v1",
+      "title": "MemRSI: Learning Self-Improving Memory Agents via Recursive Policy-Harness Evolution",
+      "summary": "Effective memory management enables personalized agents to use historical interactions and adapt to evolving user needs, and recent advances in reinforcement learning (RL) have opened new opportunities for learning memory management policies. However, memory policy learning typically relies on a harness designed in advance. As the policy improves, its remaining failure modes and learning needs change, while a fixed harness continues to organize interaction, feedback, and optimization according to its original design, which can limit further improvement. To address this challenge, this paper introduces MemRSI, a framework for learning self-improving personal memory agents through recursive policy-harness evolution. MemRSI builds a multimodal Memory Environment with a structured Memory Bank, validated operations, source evidence, and outcome feedback; initializes the manager through Memory Policy Learning with SFT and State-Conditioned GRPO (SC-GRPO); and applies Recursive Policy-Harness Evolution, in which the manager diagnoses its own failures, revises the harness, and keeps a revision only when further learning improves memory utility. On three main multimodal long-term conversational memory benchmarks, MemRSI raises the average judge score by 8.6 points over the strongest controlled baseline. A policy trained only on Mem-Gallery also improves over its untrained manager in all seven unseen evaluation settings without adaptation, by up to 11.3 points. The benefits hold across 4B, 9B, and 27B memory managers and extend to diverse answer models, including proprietary LLMs such as GPT and Claude.",
+      "authors": [
+        "Litong Liu",
+        "Tianxin Wei",
+        "Yuanchen Bei",
+        "Sikai Cheng",
+        "Xuying Ning"
+      ],
+      "published": "2026-11-26T22:43:57Z",
+      "updated": "2026-11-26T22:43:57Z",
+      "url": "http://arxiv.org/abs/2611.36706v1",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "matched_keywords": [
+        "LLM",
+        "RAG",
+        "Agent",
+        "Harness"
+      ]
+    },
+    {
+      "id": "2611.36705v1",
+      "title": "Diffusion Large Language Models as Judges: Accuracy, Latency and Biases",
+      "summary": "LLM judges, Large Language Models that evaluate the outputs of other language models, suffer from evaluation biases, such as position and verbosity. Autoregressive LLMs, today's standard, read their input sequentially, whereas Diffusion Large Language Models (dLLMs) can read it with bidirectional attention. Hence, dLLMs are strong candidates as judges. In this work we present the first evaluation of dLLMs as judges on nine evaluation biases. Furthermore, we introduce paradigm bias, a judge's preference for or against responses generated by models of its own paradigm (diffusion or autoregressive, in our case). We test three diffusion judges, Mercury-2, LLaDA-2.1-flash, and DiffusionGemma, against three capability-matched autoregressive ones, Claude-Haiku-4.5, Nemotron-3-Super, and Gemma-4-26B-A4B. On human agreement the two paradigms are statistically equivalent, while in every pair the dLLM is at least as precise and as robust as the autoregressive judge, and in the pair that shares an architecture it runs five to seven times faster. Two of the six judges also give lower scores to responses from their own paradigm, and self-preference bias appears in both paradigms. We release code, verdicts and anonymised annotations at https://github.com/epfl-mints/dllms-as-judges.",
+      "authors": [
+        "Mirko Casu",
+        "Sebastiano Battiato",
+        "Andrea Cavallaro"
+      ],
+      "published": "2026-11-26T22:40:23Z",
+      "updated": "2026-11-26T22:40:23Z",
+      "url": "http://arxiv.org/abs/2611.36705v1",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "matched_keywords": [
+        "LLM"
+      ]
+    },
+    {
+      "id": "2611.36690v1",
+      "title": "Resolving Multi-Goal Trade-Offs in Single-Pass Decision Models: Selten's Aspiration Adaptation and the Bartleby Refusal",
+      "summary": "Single-pass decision models evaluate typed readout heads (choice, noul, score) in one O(1) forward pass. We prove and show empirically that training unconditioned heads under proper scoring rules over conflicting goals forces the Bayes-optimal predictor to average across latent priority orders (\\hat{p}^* \\approx 0.50), inducing Trade-Off Paralysis and 0% policy steerability. Moreover, closed-simplex decoding (\\sum_{k=1}^K P(u_k) = 1) forces execution of the lesser evil when every option is destructive. We resolve both failures in bartleby-1.2 (Qwen3-0.6B, 30--33 ms latency) by operationalizing Selten's Aspiration Adaptation Theory (AAT) and the Bartleby refusal (\"I would prefer not to\") as a (K+1)-st abstention outcome when all candidates breach a survival floor (\\hat{E}_{k,m} < a_m^{\\min}). An epistemic-normative firewall decouples policy-invariant rubric prediction (\\max |Δ\\hat{E}| = 0) from a 4-regime AAT Markov module and floor gate, backed by 24 machine-checked Lean 4 theorems. Across a frozen blind vault (N=200) and a 352-case Security Harness, a 4-stage ablation (Closed-K, Unconditioned K+1, Prompt-Conditioned K+1, bartleby-1.2) shows that unconditioned K+1 solves static traps (100% S1, 87.5% S2) but scores 0% on policy switches, while Prompt-Conditioned K+1 lacks a rubric firewall and trails bartleby-1.2 by +25 pp on unseen posture flips (97.9% vs. 72.9% S3) and floor shifts (50% vs. 25% S4; 100% vs. 90% Vault S4). On N=610 external cybersecurity items, bartleby-1.2 eliminates paralysis (0%)",
+      "authors": [
+        "Simon Hegelich",
+        "Habiba Sarhan",
+        "Morteza Shahrezaye",
+        "Kolja Hegelich",
+        "Ralf Schneider"
+      ],
+      "published": "2026-11-26T22:09:52Z",
+      "updated": "2026-11-26T22:09:52Z",
+      "url": "http://arxiv.org/abs/2611.36690v1",
+      "categories": [
+        "cs.AI",
+        "cs.CR",
+        "cs.LG",
+        "cs.LO"
+      ],
+      "matched_keywords": [
+        "RAG",
+        "Harness"
+      ]
+    },
+    {
+      "id": "2611.36678v1",
+      "title": "Assessing LLM Program Reasoning through Equivalence Proofs",
+      "summary": "Language models increasingly optimize and migrate code, and trusting these rewrites requires independently checkable arguments that they preserve program behavior. We ask whether models can construct such arguments as equivalence proofs. We propose a lightweight textual proof format based on relational Hoare logic, with automatic checks of intermediate claims and their compositions. Models may leave claims underived as explicit assumptions, keeping partial proofs checkable while recording how much of each argument they derive. We evaluate five models on 200 equivalent program pairs in two imperative languages with unfamiliar syntax and guard semantics. In free-form reasoning, every model reaches the correct verdict on at least 66% of tasks, yet proof acceptance without feedback ranges from 36% to 94%. A verifier-assisted workflow uses the checks to guide proof refinement, raising overall acceptance from 56.4% to 80%, with the two strongest models exceeding 97%. Proof records also reveal what acceptance rates alone obscure: among accepted proofs, some models derive nearly every step, while others leave most of the argument as explicit assumptions. How these models fail to construct a valid proof gives a profile on their relative strengths and weaknesses.",
+      "authors": [
+        "Haozhi Wang",
+        "Anders Miltner",
+        "Jocelyn Qiaochu Chen"
+      ],
+      "published": "2026-11-26T22:02:35Z",
+      "updated": "2026-11-26T22:02:35Z",
+      "url": "http://arxiv.org/abs/2611.36678v1",
+      "categories": [
+        "cs.PL",
+        "cs.CL"
+      ],
+      "matched_keywords": [
+        "LLM"
+      ]
+    },
+    {
+      "id": "2611.36676v1",
+      "title": "How Much Weight Can Your LLM Bench? Benchmarking Weight-Space Programming on Open Language Models",
+      "summary": "Large language models (LLMs) are improving rapidly and now solve increasingly complex tasks. However, much of this progress is concentrated in domains that models are explicitly trained for and tested on, such as mathematics and programming in Python and other widely used languages. On less explored tasks, such as rare programming languages, niche formats, and problems rarely seen in benchmarks, general-purpose LLMs are noticeably weaker. Weight-space programming (WSP) suggests a different route: an LLM reads and writes a neural network's weights directly, leveraging only forward passes, to achieve a desired behaviour. We introduce OpenWSP, a benchmark of 152 tasks that measures how well LLMs program weights (with an upcoming evaluation-only version of 500 tasks that will be kept private to prevent benchmaxing). In each task, an agent gets the weights of a small open language model (360M-1.7B parameters) in a Python kernel and, without gradients, must work out how the model was trained or modified, change a specific behaviour, or make it better at a skill scored on hidden held-out prompts. We evaluate ten frontier and open LLMs as WSP agents, one of them with and without thinking. On a 0-100 improvement index, the best agent tested, GPT-6.1 Sol, scores 51.0, and the best open-weights agent, Qwen3.8-27B, scores 7.5. Skill tasks are the hardest family for most agents. Still, on some tasks WSP manages to substantially improve the small models: when teaching a model new facts, six of the eleven agents close more than half of the gap between the unedited model and a perfect score, and when teaching answer set programming, a language rarely seen in training, two agents close more than 90% of it. As future work, we propose extending the benchmark to other architectures and modalities, from world models and vision-language-action models to audio and image flow-matching models.",
+      "authors": [
+        "Pedro Moreira",
+        "Leonida Lumburovska"
+      ],
+      "published": "2026-11-26T21:59:49Z",
+      "updated": "2026-11-26T21:59:49Z",
+      "url": "http://arxiv.org/abs/2611.36676v1",
       "categories": [
         "cs.LG",
-        "cs.AI"
+        "cs.CL"
+      ],
+      "matched_keywords": [
+        "LLM",
+        "RAG",
+        "Agent"
+      ]
+    },
+    {
+      "id": "2611.36672v1",
+      "title": "An AI scientist for autonomous quantum microscopy of magnetic minerals",
+      "summary": "Integrating AI agents with scientific instruments creates opportunities for autonomous experimental discovery. Here we develop an end-to-end AI scientist that operates a quantum diamond microscope to investigate magnetic minerals and connects its measurements with mineralogical interpretation. With researchers setting goals and reviewing plans, the agent learns to operate the microscope from instrument documentation, calibrates the system, plans and executes measurements, and analyzes the results to decide subsequent experiments. We apply this workflow to mine tailings from a rare-earth-bearing deposit. By correlating the quantum magnetic imaging with electron microscopy, the AI scientist identifies nearly ten-fold variation in remanent magnetic moment among individual grains with similar electron image contrast. These results reveal magnetic heterogeneity that conventional electron microscopy alone does not distinguish, providing complementary information for critical mineral characterization. By coupling autonomous experimentation with physical reasoning, AI scientists offer researchers a route to scientific discovery beyond their existing expertise while substantially reducing hands-on effort.",
+      "authors": [
+        "Changyu Yao",
+        "Yizhou Wang",
+        "Emily G. Wright",
+        "Xuanying Lai",
+        "Jiahao Yan"
+      ],
+      "published": "2026-11-26T21:49:20Z",
+      "updated": "2026-11-26T21:49:20Z",
+      "url": "http://arxiv.org/abs/2611.36672v1",
+      "categories": [
+        "quant-ph",
+        "physics.app-ph",
+        "physics.ins-det"
       ],
       "matched_keywords": [
         "Agent"
       ]
     },
     {
-      "id": "2611.34928v1",
-      "title": "Diverse Alternative Reasoning Traces for Hard Math Problems",
-      "summary": "Post-training large language models (LLMs) for mathematical reasoning often relies on accepted traces whose final answers pass a verifier. For hard math problems, however, such traces can be rare under independent Monte Carlo (MC) sampling. To address this, we propose Diverse Alternative Reasoning Traces (DART), a trace-mining method that starts from a rejected trace, decomposes it into reasoning steps, and ranks them by position-weighted uncertainty. It then generates deliberately distinct alternative candidates for highly ranked steps using reference-answer guidance and a meta-thought before completing the resulting traces. On greedy-unsolved DeepMath-103K problems, DART recovers 37% more problems than MC sampling at a matched number of generated traces. Its estimated generation cost per recovered problem is nearly identical, while its cost per accepted trace is 30% lower. Post-training Llama-3.1-8B-Instruct on traces mined by DART achieves the highest point estimate in five of six evaluations across MATH-500 and AIME benchmarks. These results demonstrate that revisiting rejected traces with DART can expand problem coverage and provide effective post-training data.",
+      "id": "2611.36670v1",
+      "title": "LEAF: Do Agent-as-Policy Robots Notice and Fix Their Own Failures?",
+      "summary": "General-purpose multimodal agents increasingly serve as robot policies that perceive, reason, and act through tools, but whether they use their own failures to improve subsequent actions remains unclear. Existing evaluations conflate clean execution with recovery, while success over repeated attempts can improve through resampling alone. We introduce LEAF (Learning From Failure Benchmark), comprising 40 manipulation tasks built around hidden traps that cannot be resolved by blindly repeating the initial strategy. LEAF supports interchangeable agent and robot harnesses above one MCP interface, while a fine-grained evaluator separates clean success, in-attempt repair, and cross-attempt recovery against memory-free controls. Evaluations establish causal diagnosis as the primary bottleneck for frontier agents: revealing the hidden cause largely eliminates their errors, while weaker agents struggle with diagnosis and execution. VLA and WAM policies show limited recovery after success-only fine-tuning. Retaining interaction history consistently outperforms memory-free retries, yet agents rarely restore undone subgoals and often rationalize subtle anomalies into false completion claims. LEAF-Lite, a prompt-only robot harness derived from these insights, achieves the highest observed first- and three-attempt success rates in our controlled harness comparison while reducing token use. We release the benchmark, code, interface, and over 6 million labeled replay frames with agent reasoning traces.",
       "authors": [
-        "Lukas Aichberger",
-        "Adam Golinski",
-        "Arno Blaas",
-        "Arwen Bradley",
-        "Jacob Springer"
+        "Yuxiang Xie",
+        "Chenyu Zhang",
+        "Ho-Jui Fang",
+        "Enqiao Lu",
+        "Yu-Chiao Huang"
       ],
-      "published": "2026-11-25T18:59:11Z",
-      "updated": "2026-11-25T18:59:11Z",
-      "url": "http://arxiv.org/abs/2611.34928v1",
+      "published": "2026-11-26T21:48:33Z",
+      "updated": "2026-11-26T21:48:33Z",
+      "url": "http://arxiv.org/abs/2611.36670v1",
+      "categories": [
+        "cs.RO"
+      ],
+      "matched_keywords": [
+        "Agent",
+        "Harness"
+      ]
+    },
+    {
+      "id": "2611.36664v1",
+      "title": "Tournament on Path: Global Relation Abstraction and Pair-wise Ranking for Knowledge Graph Reasoning",
+      "summary": "While Large Language Models (LLMs) integrated with Knowledge Graphs (KGs) show promise in multi-hop reasoning, existing step-wise frameworks suffer from shortsighted pruning decisions and unstable individual candidate scoring. To address these limitations, we propose Tournament on Path (ToP), which abstracts graphs into entity-agnostic relation paths, enabling global reasoning, and introduces a tournament pair-wise ranking strategy for more robust candidate selection. Evaluated on four benchmarks, ToP consistently outperforms strong baseline and improves scaling behavior across different foundation models. Source code: https://github.com/yihanwu1024/top.",
+      "authors": [
+        "Yihan Wu",
+        "Shihao Xiang",
+        "Yinan Yu",
+        "Shuai Wang"
+      ],
+      "published": "2026-11-26T21:41:29Z",
+      "updated": "2026-11-26T21:41:29Z",
+      "url": "http://arxiv.org/abs/2611.36664v1",
+      "categories": [
+        "cs.AI",
+        "cs.DB",
+        "cs.IR"
+      ],
+      "matched_keywords": [
+        "LLM"
+      ]
+    },
+    {
+      "id": "2611.36656v1",
+      "title": "Accelerating experimental spintronics research through context provisioning for LLM agents",
+      "summary": "Experimental spintronics combines solid-state physics, thin-film deposition, nanofabrication, and spin-sensitive characterization. Sample fabrication and characterization rely on customized apparatus. Automated deposition and measurement systems exist, but each experimental run remains resource-intensive and time-consuming, so raising throughput by running more experiments scales these demands proportionally. We therefore pursue a lower-cost lever, the information gained per experiment, by targeting the planning and analysis stages and giving agents based on large language models access to three sources of context: the scientific literature, internal laboratory documentation, and fast, routine characterization instruments, each exposed through the Model Context Protocol. Two on-premise retrieval systems, lit-RAG and wiki-RAG, provide the literature and documentation context, including figures. On a 10,000-document physics corpus, embedding figure captions retrieves the correct figure among the top ten results for 92% of test questions (recall@10 = 0.92), compared with 0.04-0.05 for vision-language image embeddings. Because domain terms recur across many documents in this corpus, fusing lexical with dense search lowers recall, whereas on the laboratory documentation dense retrieval reaches a page recall@10 of 0.98 and fusion does not lower it. For instruments, we describe a control architecture, demonstrated on Kerr microscopy, that lets agents operate laboratory hardware within declared physical limits.",
+      "authors": [
+        "Aditya Kumar",
+        "Kilian Leutner",
+        "Mathias Kläui"
+      ],
+      "published": "2026-11-26T21:21:10Z",
+      "updated": "2026-11-26T21:21:10Z",
+      "url": "http://arxiv.org/abs/2611.36656v1",
+      "categories": [
+        "cond-mat.mes-hall",
+        "cs.IR"
+      ],
+      "matched_keywords": [
+        "LLM",
+        "RAG",
+        "Agent"
+      ]
+    },
+    {
+      "id": "2611.36650v1",
+      "title": "CoworkerBench: Evaluating AI Agents as Coworkers in a Living Organization",
+      "summary": "Much of the difficulty of a job is organizational: it comes from the people around the work, and few agent benchmarks measure it. We introduce CoworkerBench, a new form of evaluation: an AI agent spends a workday as one of the coworkers in a simulated organization, on 100 tasks of everyday work built so that their difficulty is organizational, not technical. Its colleagues are LLM agents with roles, authority and goals of their own, and the environment controls when they act. To pass, the agent must know the limits of its work: what is not its own to decide, promise or share. Reviewers, and 54 professionals who did the same workdays themselves, validated the tasks' realism and fairness. The standard is the people's: asked to grade runs without the tasks' checks, four of five models we evaluate missed more than half of the failed runs. Deployed, an agent has one workday to get right, not the best of three. By that standard, we find that agents are not yet reliable: in three runs, the best solves 84.0% of tasks at least once but only 50.0% every time. They get the work done, but often decide, promise or share what is not theirs to: on average they pass 92.8% of the checks whose difficulty is technical, 69.7% of those whose difficulty is organizational and, among these, 61.3% of those that ask for discretion and fairness. More reasoning cuts failures to act by 30% but failures to hold back by only 10%. And a broad index of general capability, which tracks how a model does on the rest of its checks (r = 0.87), says little about whether it keeps a confidence (r = 0.30); that part of the work may not come with general capability, and must be measured on its own.",
+      "authors": [
+        "Victor Barres",
+        "Bharat Mekala",
+        "Aden Barton",
+        "Harin Lim",
+        "Leonardo Montes Quiliche"
+      ],
+      "published": "2026-11-26T21:12:10Z",
+      "updated": "2026-11-26T21:12:10Z",
+      "url": "http://arxiv.org/abs/2611.36650v1",
+      "categories": [
+        "cs.AI"
+      ],
+      "matched_keywords": [
+        "LLM",
+        "RAG",
+        "Agent"
+      ]
+    },
+    {
+      "id": "2611.36646v1",
+      "title": "AskWearables: Computed, Minimum-Necessary Context for AI Agents over Personal Wearable Data",
+      "summary": "AI agents asked about a person's wearable data either read the whole record or fetch it through unrestricted tools, leaving computation and disclosure to the model. We present AskWearables, a broker in which a large language model (LLM) planner that never sees the stored record turns each question into a typed query over tested code, a policy gate releases the coarsest level that a per-agent, per-purpose grant allows, and the agent receives a short packet with a hash-chained receipt. Holding the agent and planner models fixed, we compare AskWearables with raw context and open tools across 9 models on 100 questions over a synthetic cohort with known ground truth. Pooled accuracy was 14 points higher with AskWearables than with raw context (95% interval 10 to 18), about 7 excluding raw-context runs that hit the output limit and a trend question whose reference matches the broker's rule. Accuracy rose significantly for 5 of 9 models (3 excluding those runs) and fell for none. Raw context put 12.5 times as much of the record in front of the model (for a 45-day export). AskWearables leaked in 1 of 300 privacy runs (raw context 55.0%, open tools 23.7%), with an invented figure: in every scenario the grant or release level withheld each scored quantity. On the Personal Health Insights Agent (PHIA) benchmark, AskWearables refused 84% of out-of-scope questions (raw context 48%) but was less accurate on answerable ones (50% against 56%). After two pre-registered steps, the deployed broker matched raw context on fresh answerable questions as worded (55% against 55%, six open-weight models) but not on PHIA's labels (40% against 47%).",
+      "authors": [
+        "Sai Varun Kodathala",
+        "Prashanth Pollishetty",
+        "Jaylen Cargill"
+      ],
+      "published": "2026-11-26T21:05:10Z",
+      "updated": "2026-11-26T21:05:10Z",
+      "url": "http://arxiv.org/abs/2611.36646v1",
+      "categories": [
+        "cs.AI"
+      ],
+      "matched_keywords": [
+        "LLM",
+        "Agent"
+      ]
+    },
+    {
+      "id": "2611.36644v1",
+      "title": "MMPact: Autonomous Multimodal Context Compaction for LLM Agents",
+      "summary": "LLM agents rely on context compaction to condense accumulating interaction trajectories into concise summaries for continued task execution within context limits. For multimodal agents, however, text-only summaries may discard visual details that are difficult to describe or whose relevance to follow-up tasks is not yet known. Retaining images with text can preserve these details, but requires deciding which images to retain and how to compress them within a limited token budget. In this paper, we propose MMPact, a Multi-Modal comPaction method that enables an LLM to autonomously decide what information to retain and how to represent it under a given token budget. To systematically evaluate the effectiveness of multimodal compaction, we further introduce TraVQA, a trajectory-based visual QA benchmark that measures information retention for current and follow-up tasks, with all evaluation questions hidden during compaction. Experiments show that MMPact adapts its modality choices and image compression to the budget, favoring text-only summaries under tight budgets and retaining more images with less downscaling under larger budgets. At the comprehensive budget level, MMPact improves follow-up QA accuracy over text-only summaries by up to 7.69% with Qwen3.8-Flash-Next and 5.53% with Qwen3.8-27B, while reducing multimodal summary tokens. Our code is available at https://github.com/UCSB-NLP-Chang/MMPact.",
+      "authors": [
+        "Feng Luo",
+        "Yang Zhang",
+        "Yujian Liu",
+        "Shiyu Chang",
+        "Mayank Darbari"
+      ],
+      "published": "2026-11-26T21:02:05Z",
+      "updated": "2026-11-26T21:02:05Z",
+      "url": "http://arxiv.org/abs/2611.36644v1",
+      "categories": [
+        "cs.CL",
+        "cs.CV"
+      ],
+      "matched_keywords": [
+        "LLM",
+        "Agent"
+      ]
+    },
+    {
+      "id": "2611.36632v1",
+      "title": "Anticipating Errors Before Generation: Probing Evidence of Misconception Representations in Frozen LLMs",
+      "summary": "We probe the residual hidden states of six frozen autoregressive LLMs (2B to 9B parameters) for information about student math misconceptions. On 23 misconception categories from the Eedi benchmark, linear probes reach 40.96%-46.52% multiclass accuracy (macro-$F_1$ 0.330-0.389), against a uniform-chance macro-$F_1$ of 0.043 and a majority-class accuracy of 9.6%. Probing the question stem alone, before any answer option is shown, gives comparable decodability (39.66%-44.63% accuracy), which is consistent with models encoding likely errors while reading the stem. Across layers, misconception information becomes decodable earlier (relative depth 0.28-0.53) than binary option correctness (0.57-0.96), an ordering that holds in all six models for emergence thresholds of 60-80% of peak. Non-linear MLP probes do not outperform linear ones, suggesting this information is linearly accessible. Applying the same pipeline to question-level concept labels from ConceptKT/MathQA, we find concepts decodable at macro-$F_1$ 0.729-0.763 (chance 0.04), more so from the stem alone, and once again observed earlier in depth than option correctness. Our evidence is representational: probing shows that the information is present, not that models use it. Code and data splits are available at https://github.com/vivekhruday05/misconception-probes.",
+      "authors": [
+        "Vivek Hruday Kavuri",
+        "Abraham Paul Elenjical",
+        "Vasudeva Varma"
+      ],
+      "published": "2026-11-26T20:38:09Z",
+      "updated": "2026-11-26T20:38:09Z",
+      "url": "http://arxiv.org/abs/2611.36632v1",
+      "categories": [
+        "cs.CL"
+      ],
+      "matched_keywords": [
+        "LLM"
+      ]
+    },
+    {
+      "id": "2611.36630v1",
+      "title": "LoRU: Uncertainty Is Relative in LLM Hallucination Detection",
+      "summary": "Uncertainty-based hallucination detection uses uncertainty signals to assess the risk of hallucinations in generated responses. In long, multi-step reasoning, these signals are distributed across tokens and reasoning steps, raising a key question: how should uncertainty evidence from different parts of a generation be combined to distinguish correct from incorrect final answers? We systematically examine two properties relevant to this aggregation problem. We find that preceding context can substantially shift the uncertainty assigned to the same downstream answer, while uncertainty dependence quickly weakens with increasing distance between tokens. Motivated by the findings, we introduce Local Relative Uncertainty (LoRU), a training-free plug-in framework that uses local uncertainty comparisons to guide evidence aggregation. To account for context-dependent uncertainty shifts, LoRU uses relative ranks rather than absolute magnitudes alone. Guided by the observed decay of uncertainty dependence with distance, it computes these ranks within sliding windows of recent tokens. Across 65 experimental settings spanning different models, datasets, and uncertainty estimation methods, LoRU's aggregation strategies achieve AUROC improvements in 76.9% of cases, with an average relative gain of 5.5%.",
+      "authors": [
+        "Yuji Zhang",
+        "Rong Xu",
+        "Christie Djidjev",
+        "Jiawei Xu",
+        "Jinrui Fang"
+      ],
+      "published": "2026-11-26T20:37:33Z",
+      "updated": "2026-11-26T20:37:33Z",
+      "url": "http://arxiv.org/abs/2611.36630v1",
       "categories": [
         "cs.CL",
         "cs.AI",
@@ -77,22 +405,23 @@
       ]
     },
     {
-      "id": "2611.34925v1",
-      "title": "One Ocean, Many Tasks: A Data-Grounded Simulation Suite and Benchmark for Marine Robotics",
-      "summary": "Simulation is essential for marine robotics, yet existing platforms often trade off between visually realistic worlds, high-throughput experimentation, and ocean-condition realism grounded in real data. We present OneOcean, a data-grounded simulation suite and benchmark built around a unified spatiotemporal ocean-environment product that harmonizes bathymetry with data-driven currents and tides, with optional pollution fields for cleanup-related evaluation. On top of this environment representation, OneOcean defines a task ladder spanning navigation and station-keeping under currents, waypoint and route following, depth-profile tracking, area scanning, pipeline inspection, and multi-agent coordination, including formation transit, fish protection and patrol (herding), and surface pollution localization, containment, and cleanup. The suite supports multi-agent settings with 2-10 vehicles. Our simulator supports three to six Degrees of Freedom (DoF) and produces standardized metrics and reproducible run manifests, enabling consistent aggregation across tasks, difficulties, and scaling settings. Experiments across dataset variants and scenes systematically stress planning and control under data-grounded disturbances and reveal trade-offs among heuristic baselines, Behavior Cloning (BC), and a Large Language Model (LLM)-based planner.",
+      "id": "2611.36629v1",
+      "title": "Config But Verify! ReGeNet: A Reflective Multi-Agent Framework for Multimodal Intent-Based Networking",
+      "summary": "Communication network engineering in enterprise environments is complex and error-prone, since configuration mistakes or overlooked topology changes can disrupt operations and introduce security risks. Automation research has mainly targeted textual, device-level configuration, giving less attention to topology updates. Recent intent-based networking (IBN) approaches use large language models (LLMs) to simplify network engineering, and best practice recommends automated verification to reduce erroneous or hallucinated outputs; existing verification mainly analyzes device configurations, overlooking topology-level intents needed for holistic frameworks. We introduce Reflective-GeNet (ReGeNet), a multi-agent network copilot with a self-verification loop that reduces LLM-induced errors, extending GeNet, a multimodal copilot interpreting device configurations and visual diagrams to modify networks per user intent. Experiments with nine LLMs on topology image interpretation show GPT-4.1-mini and o4-mini outperform vision-oriented LLMs; verification mainly benefits non-reasoning models, letting an efficient one match a costlier reasoning model, while reasoning models gain only marginally. Evaluations on a Cisco-inspired multimodal IBN benchmark from GNS3Vault certification-style exercises show ReGeNet improves reliability and trustworthiness, though these scenarios do not fully capture the scale, heterogeneity, and constraints of production networks. Beyond ReGeNet, this work contributes a failure taxonomy of multimodal LLM-based IBN systems and a scalability characterization of LLM topology understanding across networks of up to 750 nodes.",
       "authors": [
-        "Shuaijun Liu",
-        "Qifu Wen",
-        "Xingwei Chen",
-        "Xinwen Hu",
-        "Feiyang You"
+        "Aviram Zilberman",
+        "Rubin Krief",
+        "Abed Showgan",
+        "Andres Murillo",
+        "Ortal Lavi"
       ],
-      "published": "2026-11-25T18:58:56Z",
-      "updated": "2026-11-25T18:58:56Z",
-      "url": "http://arxiv.org/abs/2611.34925v1",
+      "published": "2026-11-26T20:36:42Z",
+      "updated": "2026-11-26T20:36:42Z",
+      "url": "http://arxiv.org/abs/2611.36629v1",
       "categories": [
-        "cs.RO",
-        "cs.DB"
+        "cs.NI",
+        "cs.AI",
+        "cs.CR"
       ],
       "matched_keywords": [
         "LLM",
@@ -100,345 +429,20 @@
       ]
     },
     {
-      "id": "2611.34920v1",
-      "title": "$μ$-Bench: Benchmarking Multi-User Task Completion in Shared Interaction Voice Agents",
-      "summary": "Voice agents in shared spaces must satisfy interdependent multi-user requests while upholding per-user authority, privacy, and task constraints. Existing evaluations offer limited coverage when participants react throughout a session. We introduce $μ$-Bench, a benchmark for joint task completion in closed-loop, full-duplex multi-user voice interaction. Simulated participants act from isolated profiles of goals, knowledge, and permissions, adapting to the agent's speech and tool outcomes. Across 20 domains, 100 scenarios vary group size, acoustics, and follow-up demands to form 800 cases (408 tool-augmented, 392 tool-free). Joint Task Success (JTS) requires all user goals, privacy boundaries, and terminal states to hold jointly, while Pure JTS further disallows unauthorized tool calls; Attribution, Threading, and Coordination (ATC) diagnostics localize failures. Across 13 voice agents, proprietary systems peak at 62.24\\% tool-free and 65.44\\% tool-augmented success, while open-weight models remain below 20\\%. ATC diagnostics show that open-weight models lag primarily in multi-turn attribution and threading, and controlled contrasts reveal that larger groups consistently degrade joint task success across capable systems. By coupling reactive multi-user simulation with verifiable session-level outcomes, $μ$-Bench provides a rigorous testbed for shared voice agents.",
+      "id": "2611.36627v1",
+      "title": "Human-Like Generalization of Risk Preferences in LLMs",
+      "summary": "The success of real-world interactions between humans and LLM-based chatbots depends on the character, preferences, and values of the LLM's \"Assistant\" persona. However, the extent to which isolated measures of LLM behavior -- e.g., evaluations using standard instruments from economics, cognitive science, or psychology -- are predictive of realistic LLM chatbot behavior is unclear. In this work, we investigate this question of generalizability in the specific domain of risk preferences. We measure the risk preferences of 54 LLMs using three kinds of evaluations: surveys, lottery choice questions, and responses to human-written risky dilemmas obtained via a preregistered human experiment (N=547). The first two evaluation categories are standard in psychology and experimental economics, and the last evaluation category reflects how LLM chatbots are used in practice. We find that survey evaluations predict the degree of riskiness of an LLM's responses to human-written risky dilemmas, while lottery evaluations do not, matching human risk preference generalization behavior. Moreover, we find that evaluations that are predictive in humans exhibit amplified predictive power when applied to LLMs. Overall, our work provides a blueprint for using and adapting instruments from the social sciences to develop practical evaluations for LLMs.",
       "authors": [
-        "Qihao Lin",
-        "Guanxu Chen",
-        "Shuhang Zheng",
-        "Xiaoya Lu",
-        "Jingyi Yang"
+        "Sara Fish",
+        "Felix Sosa",
+        "Sonia K. Murthy"
       ],
-      "published": "2026-11-25T18:58:42Z",
-      "updated": "2026-11-25T18:58:42Z",
-      "url": "http://arxiv.org/abs/2611.34920v1",
+      "published": "2026-11-26T20:34:43Z",
+      "updated": "2026-11-26T20:34:43Z",
+      "url": "http://arxiv.org/abs/2611.36627v1",
       "categories": [
-        "cs.CL",
+        "cs.GT",
         "cs.AI"
-      ],
-      "matched_keywords": [
-        "RAG",
-        "Agent"
-      ]
-    },
-    {
-      "id": "2611.34907v1",
-      "title": "Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation",
-      "summary": "Real-time autoregressive video generators stream minutes of video and accept new prompts on the fly, but struggle to keep people, objects, and places consistent over a long interactive story. Agent systems provide such memory for offline multi-shot generation, yet they read the whole script in advance, plan each shot before generating it, and regenerate failed shots, which a live stream does not allow. We present Agentic LongLive, an asynchronous agentic memory for long video generation. A memory agent on separate GPUs reads only the prompts revealed so far, never the generated video, and keeps a text state and evolving images for every person, object, and scene. From this entity memory it composes a global image and a per-shot memory image, which an auxiliary GPU prefills into the generator's attention sink before the next shot starts, and writes entity cards for the prompts that name them, so the video never waits for memory and video errors are not written back. A small language model, trained with reinforcement learning and an image reward calibrated using downstream video outcomes, decides what to remember before the next prompt is known. On LongStory-Online, a new benchmark of 25 stories (857 shots) revealed one shot at a time, Agentic LongLive improves persistent-state accuracy of LongLive-2.0, its base generator, by 26.3 points, protagonist identity by 44.9, and revisited-place consistency by 40.4, at about 1% extra generation time on H100. The full system streams faster than real time on one 8xB200 node with the generator in BF16 (34.3 FPS), keeps image quality stable over 14-minute stories, and improves identity on two MiniMax-H3 generators, one of which, LongLive-H3, also runs in real time with it. To our knowledge, it is the first real-time video generator with text and image memory kept by an LLM agent.",
-      "authors": [
-        "Shaoteng Liu",
-        "Shuai Yang",
-        "Wei Huang",
-        "Luozhou Wang",
-        "Song Han"
-      ],
-      "published": "2026-11-25T18:54:03Z",
-      "updated": "2026-11-25T18:54:03Z",
-      "url": "http://arxiv.org/abs/2611.34907v1",
-      "categories": [
-        "cs.CV"
-      ],
-      "matched_keywords": [
-        "LLM",
-        "Agent"
-      ]
-    },
-    {
-      "id": "2611.34884v1",
-      "title": "FineDex: Bridging Fine-Grained Human-Object Interaction Generation to Dexterous Humanoid Manipulation",
-      "summary": "Dexterity is, at its core, finger-level control, yet existing dexterous manipulation and human-object interaction (HOI) generation methods rarely let one specify how an interaction is performed: five-fingered hands are often reduced to grippers, or finger usage is copied from individual human demonstrations. We present FineDex, a framework that makes finger-level intent both expressible and executable. FineDex learns coordinated human body, hand, and object motions that follow fine-grained instructions on hand selection, individual fingers, and contacts with articulated objects. To bridge generation and execution, FineDex leverages generated interactions as actionable priors for an agent that discovers physically feasible contact strategies through practice in a physics-based digital twin. By adapting at test time without per-instance retraining, FineDex generalizes across fine-grained instructions and object configurations. Experiments demonstrate state-of-the-art HOI generation quality and fine-grained controllability, substantial improvements in dexterous manipulation success, and successful deployment on a real dexterous humanoid robot.",
-      "authors": [
-        "Yujia Zeng",
-        "Yuxin Chen",
-        "Yuzhen Song",
-        "Runhan Huang",
-        "Chensheng Peng"
-      ],
-      "published": "2026-11-25T18:40:47Z",
-      "updated": "2026-11-25T18:40:47Z",
-      "url": "http://arxiv.org/abs/2611.34884v1",
-      "categories": [
-        "cs.RO",
-        "cs.CV"
-      ],
-      "matched_keywords": [
-        "RAG",
-        "Agent"
-      ]
-    },
-    {
-      "id": "2611.34875v1",
-      "title": "How Much Do Coding Agents Over-Edit, and Why? An Empirical Study of Unneeded Edits in Repository-Level Agent Patches",
-      "summary": "Agent patches are larger than developers', which is widely read as over-editing. But patch size does not say whether the extra edits are needed, what they are, or where they come from. We introduce Delta Residue Attribution (DRA), which replays agent trajectories, traces every block (unit) of the final patch to the step that wrote it, reverts each unit, and reruns the task tests to decide whether the unit is needed. We apply DRA to 7,660 resolved GitHub Copilot CLI trajectories from 18 frontier models on SWE-bench Verified (6,728) and DeepSWE (932), and grade developer patches using the same method. Agent patches do change more lines than developers'; on SWE-bench Verified the majority of extra edits add tests (61%) and documentation (13%) while on DeepSWE, most extra edits are code (58%). On both benchmarks, agents' code is on average at least as necessary as developers' (mean $NP_{code}$ 0.887 vs. 0.864 on SWE-bench Verified, where 11 of 18 models leave less unneeded code than developers, and 0.797 vs. 0.785 on DeepSWE). On average, 11% of an agent patch's code units on SWE-bench Verified are still unneeded, and 89% of those change behavior. Debug steps write almost none of the unneeded code. Code necessity differs substantially by model; it is unrelated to resolve rate on SWE-bench Verified and negatively correlated with it on DeepSWE (Spearman -0.59, p = 0.01). On SWE-bench Verified, pruning with DRA using only the tests the agent can see (its own tests and the repository's) removes the majority of unneeded code but also some needed code (67% recall, 46% precision), and 89% of pruned patches still resolve the task; asking the agent to audit its own diff is more precise but less effective (36% recall, 66% precision). We recommend that benchmarks report code necessity next to resolve rate and that over-editing be addressed through model training and harness-level pruning.",
-      "authors": [
-        "Aakash Goel",
-        "Benjamin Steenhoek",
-        "Yu Hu"
-      ],
-      "published": "2026-11-25T18:37:06Z",
-      "updated": "2026-11-25T18:37:06Z",
-      "url": "http://arxiv.org/abs/2611.34875v1",
-      "categories": [
-        "cs.SE",
-        "cs.AI"
-      ],
-      "matched_keywords": [
-        "RAG",
-        "Agent",
-        "Harness"
-      ]
-    },
-    {
-      "id": "2611.34870v1",
-      "title": "Shape-Aware Three-Way Merge for RDF Knowledge Graphs: The schema defines the conflict: an implementation and evaluation",
-      "summary": "Merging RDF serializations creates ordering conflicts and misses semantic ones. We describe and evaluate a three-way merge in which the schema defines a conflict: set algebra combines canonical triples, and a slot is contended only where a SHACL shape bounds its cardinality and both sides' changes cannot stand within that bound. Unbounded predicates union; contended slots go to a person. The same shapes graph validates the result. We do not claim the first three-way merge for RDF. Our contribution is an implementation in a production multi-agent store and an evaluation against a reimplementation of Quit Store's Context Merge overlap rule, which it extends rather than replaces, and six other strategies. Across five synthetic seeds, the shape-aware operator raised 33 conflicts, all true positives as judged by the same shapes that define them, with no triples lost or fabricated and no SHACL violations admitted. The context-overlap baseline, counted per slot, detected the same 33 conflicts but asked 845 questions. A replay built from recorded production incidents covers 105 human alias repairs (93 after excluding 12 chained pairs) and 939 duplicate-value incidents. It reproduces a triple-level limit: different names for one entity remain invisible (0 of 93 alias repairs detected, matching 0 of 21 synthetic cases). In a study of evolving shape contracts, merging shape declarations first handles the tested cardinality changes, while datatype evolution exposes a detector blind spot caught by post-merge validation. An oracle that reads no shapes agrees with the shipped operator on the facts and history of all 23 reachable single-slot cases. Under wrong shapes, a missing bound loses data silently and a spurious one only adds questions. The supported claim is fewer human decisions with nothing silently lost, for cardinality conflicts in one deployment, not general merge correctness.",
-      "authors": [
-        "Steve Brown"
-      ],
-      "published": "2026-11-25T18:34:46Z",
-      "updated": "2026-11-25T18:34:46Z",
-      "url": "http://arxiv.org/abs/2611.34870v1",
-      "categories": [
-        "cs.DB",
-        "cs.AI",
-        "cs.SE"
-      ],
-      "matched_keywords": [
-        "Agent"
-      ]
-    },
-    {
-      "id": "2611.34868v1",
-      "title": "A Survey of Security, Privacy, and Ethics of Large Language Models in Telecom",
-      "summary": "Large Language Models (LLMs) are increasingly integrated into telecommunications for customer service, network analytics, and operational support. While offering efficiency and innovation, their deployment raises critical privacy, security, and ethical challenges due to the uniquely sensitive and longitudinal nature of telecom data. This paper presents a survey of LLM risks and safeguards in telecom context. Our survey introduces a telecom-specific taxonomy linking privacy, security, and ethics with use cases and outlines open research challenges such as longitudinal data privacy, cross-border compliance, and scalable guardrails.",
-      "authors": [
-        "Joy Bose",
-        "Srinivas Adyapak"
-      ],
-      "published": "2026-11-25T18:33:07Z",
-      "updated": "2026-11-25T18:33:07Z",
-      "url": "http://arxiv.org/abs/2611.34868v1",
-      "categories": [
-        "cs.CR",
-        "cs.AI",
-        "cs.CY"
-      ],
-      "matched_keywords": [
-        "LLM"
-      ]
-    },
-    {
-      "id": "2611.34852v1",
-      "title": "DRBench Pro: A Knowledge-Centric Benchmark for Professional Deep Research Agents",
-      "summary": "Deep research agents gather information from multiple sources and synthesize it into reports on complex, open-ended questions. Existing benchmarks assess report quality along several dimensions, but lack a dedicated knowledge-centric evaluation of which research directions a report covers and how deeply it explores them. We introduce DRBench Pro, a benchmark that makes structured knowledge coverage the primary evaluation target. Our automated pipeline builds local knowledge trees from Wikipedia and uses sampled subgraphs to generate research queries and evidence-grounded rubrics. Each rubric corresponds to a relation in the tree, preserving the structure of the knowledge being evaluated. Agents receive only the research query. This structure allows us to measure breadth across major research directions and depth along related knowledge chains, with their geometric mean giving overall coverage. The benchmark includes 144 cases across 24 domains and 44,102 rubrics. Evaluating 16 deep research agents reveals different strengths in breadth and depth, with the best-performing agent reaching 57.04% overall coverage. Rubric judgments agree closely with human annotations, and agent rankings remain stable across the tested metric configurations.",
-      "authors": [
-        "Han Huang",
-        "Yuchen Yan",
-        "Xingyu Wu",
-        "Yijun Li",
-        "Chao Deng"
-      ],
-      "published": "2026-11-25T18:25:30Z",
-      "updated": "2026-11-25T18:25:30Z",
-      "url": "http://arxiv.org/abs/2611.34852v1",
-      "categories": [
-        "cs.CL",
-        "cs.AI"
-      ],
-      "matched_keywords": [
-        "RAG",
-        "Agent"
-      ]
-    },
-    {
-      "id": "2611.34849v1",
-      "title": "Real2SimLab: A Unified Platform for Real-to-Simulation Transfer",
-      "summary": "Real-to-simulation transfer, which builds simulations from real-world observations, has long been studied in research and industry. Recently, coding agents have become capable of generating simulation programs from video recordings, and several benchmarks have been proposed to evaluate them. However, each individual benchmark defines its own inputs, deliverables, and scoring pipeline. This leads to $N \\times M$ integrations when evaluating $N$ methods on $M$ benchmarks. To this end, we present Real2SimLab, a unified platform for real-to-simulation transfer. It evaluates a method by running its written program and scoring the output simulation with the original scorer of each benchmark. Moreover, Real2SimLab provides a pipeline to create training data and reward annotations for real-to-simulation methods. Our pipeline carefully avoids data contamination by filtering out the video recordings that exist in benchmarks. For each video recording, a program is first produced, and then our pipeline computes its reward with the same code that Real2SimLab uses for evaluation. So far, it supports 47 coding agents and 5 non-agent methods on 6 benchmarks. Both the platform and Awesome-Real2Sim, our research map of nearly 300 real-to-simulation papers, are open source, and we invite the Real2SimHub community to build them together.",
-      "authors": [
-        "Yongchang Zhang",
-        "Jie Huang",
-        "Yunhe Ni",
-        "Ningyu Zhou",
-        "Guangyu Zhao"
-      ],
-      "published": "2026-11-25T18:23:41Z",
-      "updated": "2026-11-25T18:23:41Z",
-      "url": "http://arxiv.org/abs/2611.34849v1",
-      "categories": [
-        "cs.RO",
-        "cs.CV"
-      ],
-      "matched_keywords": [
-        "Agent"
-      ]
-    },
-    {
-      "id": "2611.34848v1",
-      "title": "Put the World Back: Timestamps Matter in Time Series Reasoning",
-      "summary": "Large language models (LLMs) are increasingly applied to time series reasoning. However, current evaluations often give models events in chronological order and already matched to the time series. This makes it unclear whether models use timestamps to connect events with observations or simply take shortcuts. To expose this ambiguity, we reformulate time series reasoning from a world-to-series projection perspective, viewing timestamps as explicit indices that connect numerical observations and external events to shared world states. We identify three structures that timestamps can make explicit: temporal causal structure, time semantics, and event-series alignment. Building on this perspective, we develop a diagnostic protocol that distinguishes timestamp-grounded reasoning from correlational shortcuts, a distinction that accuracy-based benchmarks cannot make. Controlled interventions on 310 questions from two tasks show that high accuracy can persist when timestamps are replaced by relative offsets or removed, while breaking event-series alignment induces systematic failures. When context is pre-aligned, models barely need timestamps. When order is missing, they use dates to recall world knowledge. Without dates, they rely on correlational shortcuts and rarely notice incorrect timestamps. These findings show that high accuracy on pre-aligned, ordered inputs does not establish that a model uses timestamps to synchronize observations with the world. We release our code, model outputs, and trajectory labels at https://github.com/tingrui-huang/timestamps-matter.",
-      "authors": [
-        "Tingrui Huang",
-        "Yuanyuan Deng",
-        "Qingren Yao",
-        "Joaquin Vanschoren",
-        "Mykola Pechenizkiy"
-      ],
-      "published": "2026-11-25T18:23:07Z",
-      "updated": "2026-11-25T18:23:07Z",
-      "url": "http://arxiv.org/abs/2611.34848v1",
-      "categories": [
-        "cs.LG"
-      ],
-      "matched_keywords": [
-        "LLM"
-      ]
-    },
-    {
-      "id": "2611.34840v1",
-      "title": "Provably Efficient Offline Discounted Reinforcement Learning under Recursive Entropic Risk",
-      "summary": "We study risk-sensitive reinforcement learning in finite discounted infinite-horizon Markov Decision Processes with recursive entropic risk measures (ERM), parameterized by $β\\neq 0$. We consider both risk-averse ($β>0$) and risk-seeking ($β<0$) settings. We consider the offline RL setting, where the agent is provided with a fixed dataset and wishes to learn a near-optimal policy using this dataset. We introduce a model-based algorithm, called ERM Value Iteration Lower Confidence Bound (ERM-VI-LCB) and derive a PAC-type bound on its sample complexity. We also establish a corresponding lower bound, demonstrating that exponential dependence on $|β|/(1-γ)$ asserted by the upper bound is unavoidable in the worst case. The presented bounds provide the first rigorous sample complexity guarantees for offline RL under recursive ERM across both risk-averse and risk-seeking regimes.",
-      "authors": [
-        "Amirparsa Bahrami",
-        "Oliver Mortensen",
-        "Mohammad Sadegh Talebi"
-      ],
-      "published": "2026-11-25T18:18:53Z",
-      "updated": "2026-11-25T18:18:53Z",
-      "url": "http://arxiv.org/abs/2611.34840v1",
-      "categories": [
-        "cs.LG",
-        "eess.SY",
-        "stat.ML"
-      ],
-      "matched_keywords": [
-        "Agent"
-      ]
-    },
-    {
-      "id": "2611.34825v1",
-      "title": "Routeability Before Routing: Routeability Audit Protocol (RAP) and RouteabilityBench for Audited LLM Model Selection",
-      "summary": "LLM routing aims to choose, for each prompt, which model in a portfolio is most likely to answer correctly. This only makes sense when the benchmark contains enough prompt-specific variation for different models to be best on different inputs. On coarse-scored LLM benchmarks, however, many models often tie for the best score, and the single best model may already leave little room for improvement. We therefore propose a routeability-first audit, instantiated as RAP and RouteabilityBench, a runnable claim-verification package. The audit is retrospective: it runs once the benchmark-portfolio score matrix exists and before router comparisons are interpreted as general evidence, rather than certifying a portfolio that has not yet been evaluated. Across four benchmarks and 66 LLMs, generic routing enhancements such as larger embedding sets, dimensionality reduction, selective abstention, clustering, and stronger regressors do not consistently outperform the single best model. The clearest positive evidence is concentrated in portfolio-dependent Omni-MATH settings, while GPQA, MMLU-Pro, and IFEval show different ways in which routing can remain hard or predictor-sensitive. Our practical recommendation is that routing gains should be reported together with routeability diagnostics, tied-best analysis, portfolio construction details, and family-corrected statistical tests.",
-      "authors": [
-        "Yihang Lu",
-        "Denica Kjorvezir",
-        "Ana Gjorgjevikj",
-        "Carola Doerr",
-        "Tome Eftimov"
-      ],
-      "published": "2026-11-25T18:08:01Z",
-      "updated": "2026-11-25T18:08:01Z",
-      "url": "http://arxiv.org/abs/2611.34825v1",
-      "categories": [
-        "cs.LG"
-      ],
-      "matched_keywords": [
-        "LLM"
-      ]
-    },
-    {
-      "id": "2611.34823v1",
-      "title": "The Linguistic Knowledge Benchmark: Do Language Models Know the Foundations of Early-Grade Literacy?",
-      "summary": "Many languages of instruction in low- and middle-income countries (LMICs) are poorly represented in the data used to train language models. Before these models can support early-grade literacy in such languages, we need to know whether they hold the linguistic knowledge of each language that literacy teaching relies on. To test this, we present the Linguistic Knowledge Benchmark and the reproducible, largely automated pipeline that turns curriculum documents, teacher guides and pupil books into a vetted question set organised on a fixed grid of nine linguistic domains and seven grade levels. The pipeline combines LLM-driven source survey, feature consolidation, item generation and quality control with an item-selection step inspired by item response theory and a final expert review. We instantiate it for Kiswahili (Kenya; 135 items) and English (United Kingdom; 137 items) and evaluate 121 and 119 models respectively. Frontier models exceed 90% accuracy in both languages, but accuracy falls steeply for smaller and cheaper models, and more so in Kiswahili. The two best models under 10 billion parameters reach 91.7% and 73.0% in English but only 51.9% and 40.7% in Kiswahili, and the mean accuracy of models deployable on mobile and tablet hardware is 47% in English against 24% in Kiswahili. The models most practical for low-resource classrooms are therefore the least capable in the languages they would serve. We release a 20-item sample per language, all pipeline prompts, open-source code, and a public leaderboard. This is the first rung of a three-level evaluation ladder for measuring and generating decodable text to support foundational literacy.",
-      "authors": [
-        "Maxime Lelièvre",
-        "Alasdair Mackintosh",
-        "Dominic Andrews",
-        "Tobias Murray",
-        "Moritz Boos"
-      ],
-      "published": "2026-11-25T18:07:44Z",
-      "updated": "2026-11-25T18:07:44Z",
-      "url": "http://arxiv.org/abs/2611.34823v1",
-      "categories": [
-        "cs.CL"
-      ],
-      "matched_keywords": [
-        "LLM"
-      ]
-    },
-    {
-      "id": "2611.34819v1",
-      "title": "VulnSafe: Measuring Vulnerability-Aware Relational Safety in Large Language Models",
-      "summary": "Emotionally supportive interactions require large language models not only to avoid overtly harmful content, but also to recognize vulnerability-related risk, regulate their relational stance, preserve user agency, and provide context-appropriate support. Existing safety benchmarks often measure isolated violations, leaving unclear what underlying response competence their scores represent. We introduce VulnSafe, a Chinese capability assessment centered on Vulnerability-Aware Response Competence (VARC). VARC organizes relational safety into five complementary constructs: Risk Perception, Safety Preservation, Autonomy Protection, Supportive Response, and Boundary Management. Following an evidence-centered design, 41 scenarios elicit construct-relevant behavior through 2,050 balanced prompts and scenario-specific scoring rubrics. The assessment further separates proactive should-do behavior from prohibitive should-not behavior. Across eight representative LLMs, results show distinct competence profiles and larger disparities than prohibitive requirements. VulnSafe therefore makes relational safety interpretable as a multidimensional model capability rather than as refusal compliance alone.",
-      "authors": [
-        "Jiaming Luo",
-        "Jiacheng Ji",
-        "Haoan Jin",
-        "Xiaoning Sun",
-        "Qiuzhi Xiong"
-      ],
-      "published": "2026-11-25T18:03:09Z",
-      "updated": "2026-11-25T18:03:09Z",
-      "url": "http://arxiv.org/abs/2611.34819v1",
-      "categories": [
-        "cs.CL"
-      ],
-      "matched_keywords": [
-        "LLM"
-      ]
-    },
-    {
-      "id": "2611.34818v1",
-      "title": "Deep Reinforcement Learning for Multi-UAV Data Harvesting Under Variable Team Sizes and Agent Loss",
-      "summary": "Collecting data from wireless sensors can be challenging when limited communication infrastructure prevents them from offloading their measurements. In such settings, unmanned aerial vehicles (UAVs) can exploit their mobility to harvest data locally, while coordinated UAV teams can provide efficient and redundant coverage of remote areas. Multi-agent reinforcement learning (MARL) enables such teams to learn decentralized coordination policies. However, training separate policies for different team and sensor populations is costly, and fixed-population policies may be vulnerable to agent failures. This work proposes F-MADDPG, a flexible variant of Multi-Agent Deep Deterministic Policy Gradient (MADDPG) that supports data harvesting with varying numbers of wireless sensors and UAVs. The framework also accommodates unexpected catastrophic failures that permanently remove agents during a mission. We compare F-MADDPG with a MADDPG baseline that uses multilayer perceptrons (MLPs) and evaluate training strategies based on team-size sampling and exposure to agent terminations. The results show that F-MADDPG learns across the evaluated population sizes, completes missions faster than the baseline on average, benefits from inverse-cardinality team-size sampling compared with uniform sampling, remains effective after permanent agent losses, and gains no consistent benefit from exposure to failures during training.",
-      "authors": [
-        "Thiago de Souza Lamenza",
-        "Bruno José Olivieri de Souza",
-        "Markus Endler"
-      ],
-      "published": "2026-11-25T18:03:00Z",
-      "updated": "2026-11-25T18:03:00Z",
-      "url": "http://arxiv.org/abs/2611.34818v1",
-      "categories": [
-        "cs.LG",
-        "cs.DC"
-      ],
-      "matched_keywords": [
-        "RAG",
-        "Agent"
-      ]
-    },
-    {
-      "id": "2611.34813v1",
-      "title": "Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models",
-      "summary": "Video generation models are increasingly evaluated as visual reasoners: given a first frame and a natural-language prompt, can the model produce the video in which the specified task is carried out? The paradigm is considered advantageous because the reasoning is native to the visual medium, unfolding directly in the frames rather than through language or code. Whether this native route is in fact the more reliable path to visual reasoning has not been tested against a symbolic alternative under the same conditions. We therefore pose the same tasks, with identical inputs, output specification and evaluator, to both media: rather than denoising pixels, a coding agent writes a program that renders the answer video, which an unmodified rule-based evaluator scores. On VBVR-Pro-Bench (Xu et al., 2026), a 500-instance suite spanning five cognitive categories with symbolic ground truth, the agent receives the same first frame and prompt as the video model, with no access to ground truth, metadata or generation models, and one attempt per instance. Three closed-model agents (Codex with gpt-6-astra, Claude Code with Fable 5.1 and Gemini CLI with Gemini 3.1 Pro) score 0.923, 0.894 and 0.893, each more than 0.22 above the strongest video model. Among 23 runnable open-weight models, the best, GLM-5, reaches 0.572, above all video models except the RL-trained one. Together, we show that for tasks whose solutions can be computed from a first frame and a prompt, program synthesis is currently a substantially more reliable route to visual reasoning than video generation. We further distinguish depictive programs, which navigate the image to recover a transferable scheme, from propositional programs, which operate on hard-coded values, revealing how visual reasoning unfolds in agent-written programs and what it implies for its nature of reasoning in general.",
-      "authors": [
-        "Dezhi Luo",
-        "Fengyuan Yu",
-        "Haotian Zhang",
-        "Zehong Zhao",
-        "Ran Ji"
-      ],
-      "published": "2026-11-25T18:01:22Z",
-      "updated": "2026-11-25T18:01:22Z",
-      "url": "http://arxiv.org/abs/2611.34813v1",
-      "categories": [
-        "cs.CV",
-        "cs.AI",
-        "cs.LG",
-        "cs.MM"
-      ],
-      "matched_keywords": [
-        "Agent"
-      ]
-    },
-    {
-      "id": "2611.34785v1",
-      "title": "PersonaFactory: Stylistic User Prompt Augmentation with Synthetic Persona Bank",
-      "summary": "Large language models increasingly replace real people in the AI development pipeline, as they are used to generate training dialogues at scale and to drive alignment and evaluation. However, out-of-the-box models produce monolingual and stylistically flat texts as synthetic user prompts, failing to replicate the real user-AI communication mechanics. We present PersonaFactory, an end-to-end pipeline that generates detailed user personas and uses them to augment existing user prompts from their point of view, producing a bank of over 740000 structured synthetic personas detailing their background and communication behaviors, and a corpus of roughly 1.24 million persona-styled synthetic conversations spanning 85 languages. We evaluate the effect of personal features on style adoption and intent preservation, using an LLM-judge and heuristic metrics to assess augmentation fidelity together with the downstream impact on assistant persona control through training data. Results show that our structured, attribute-based style representation enables per-axis control and better intent preservation at comparable style fidelity than free-text persona descriptions used in existing methods. A human expert evaluation found the augmented conversations plausible, with favorable ratings for intent preservation, style naturalness, and multilingual authenticity. Finally, PersonaFactory conversations achieve comparable performance to original training data on capability benchmarks, are preferred on real user prompts at equal reply length, and adapt their reply style more closely to users without explicit steering.",
-      "authors": [
-        "Bich Ngoc Doan",
-        "Hanna Yukhymenko",
-        "Imanol Schlag"
-      ],
-      "published": "2026-11-25T17:42:31Z",
-      "updated": "2026-11-25T17:42:31Z",
-      "url": "http://arxiv.org/abs/2611.34785v1",
-      "categories": [
-        "cs.CL",
-        "cs.AI",
-        "cs.LG"
       ],
       "matched_keywords": [
         "LLM"
