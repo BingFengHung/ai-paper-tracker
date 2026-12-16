@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T09:02:58.637251+00:00",
+  "updated_at": "2026-12-16T05:20:27.468559+00:00",
   "keywords": [
     "LLM",
     "RAG",
@@ -9,84 +9,19 @@
   "total": 20,
   "papers": [
     {
-      "id": "2612.22959v1",
-      "title": "AtomHarness: Atomic-Level Harnessing for Efficient Agentic Robots",
-      "summary": "Agentic robots have rapidly gained traction in robot manipulation. An LLM agent perceives the scene through tools and controls the arm with analytic primitives, often with a frozen vision-language-action model (VLA) as one more primitive. Such systems are robust where end-to-end policies are not. However, this robustness comes from calling the LLM at every step, which makes them expensive and slow. We ask whether the LLM is actually needed at every step. To answer this, we split a task into atomic actions (atoms), short motions with one checkable effect. We find that executing an atom requires precise control rather than reasoning, and that analytic primitives and the VLA have different strengths across atom types. Based on this finding, we propose AtomHarness, an agentic robot organized around atoms instead of per-step LLM calls. An LLM planner translates the instruction into a task-level plan, each atom is executed by an analytic primitive or the frozen VLA according to their strengths, and an LLM agent is invoked only to recover from failures. Without task memory or fine-tuning, AtomHarness raises the success rate of a frozen $π_{0.5}$ by 48.0 points on LIBERO-PRO and 15.8 points on RoboTwin 2.0, and matches Harness VLA on LIBERO-PRO with one seventh of the LLM calls and about 80 times fewer input tokens.",
+      "id": "2612.25148v1",
+      "title": "ReSight: Agentic Tracking for Referring Video Object Segmentation",
+      "summary": "Referring video object segmentation aims to segment and follow the object described by a sentence throughout a video. A tracker must preserve the target's identity through motion, disappearance, and interactions with similar objects, since a mistaken association can persist across many frames. We present a training-free agentic framework that equips a multimodal large language model with tools to look, track, and reconsider. The agent combines visual inspection, point-based mask editing, track propagation, and editable written memory to follow the original referring expression. Current predictions and a short visual history inform its decisions, while its notes record observations, uncertainty, and plans for subsequent checks. It can review a corrected mask, reconsider its target choice, mark the target as absent, and choose when to inspect again. The tracker produces a mask for every frame between inspections. During inference, the agent uses only current and past observations, receives no annotations, and cannot revise predictions already emitted. Unlike approaches that select evidence from the complete video before answering, our framework allows the agent to reconsider its track as the video unfolds. We evaluate the framework on ReasonVOS, MeViS, and Long-RVOS. The framework achieves 79.6% J&F on ReasonVOS, 88.1% on MeViS, and 77.1% on Long-RVOS. In a controlled study on a set of ReasonVOS videos with Qwen3-VL-8B, later decisions yield an absolute J&F gain of 7.5 percentage points over propagating the same initial selection without further intervention. This result highlights the value of revisiting target identity and acting on new visual evidence throughout a video.",
       "authors": [
-        "Wenrui Bao",
-        "Anh Dao",
-        "Chetan Choudhary",
-        "Huanrui Yang",
-        "Di Wu"
+        "Ardalan Aryashad",
+        "Parsa Razmara",
+        "Tina Khezresmaeilzadeh",
+        "Sajjad Ghiasvand",
+        "Seyedarmin Azizi"
       ],
-      "published": "2026-12-14T18:59:36Z",
-      "updated": "2026-12-14T18:59:36Z",
-      "url": "http://arxiv.org/abs/2612.22959v1",
-      "categories": [
-        "cs.RO",
-        "cs.AI",
-        "cs.CL"
-      ],
-      "matched_keywords": [
-        "LLM",
-        "Agent",
-        "Harness"
-      ]
-    },
-    {
-      "id": "2612.22954v1",
-      "title": "Don't Retrain, Re-Frame: Kinematic Re-Anchoring as a Geometric Interface for Spatial Generalization of Frozen VLAs",
-      "summary": "Dual-system robot architectures pair a slow planner (System 2) that knows what to manipulate and where it is with a fast vision-language-action (VLA) policy (System 1) that knows how. VLAs fine-tuned from a few demonstrations fail when an object is moved from its demonstrated position, yet current interfaces carry no coordinate frame, require training the low-level policy, or take the skill away from it. We propose a geometric interface. Once per episode, System 2 sends the identities of the grasped object and the placement target and their offsets from the demonstrated positions. System 1 is the frozen VLA inside a test-time kinematic re-anchoring wrapper that maps the policy's state and images into the training frame, maps its actions back through the robot's kinematics, and hands the anchor from the object to the target as transport progresses. The interface is training-free and model-agnostic; with real images it adds under 1% to per-step latency. On LIBERO-PRO's pure position shifts of 7-28 cm, the state-reading pi0.5 rises from 335 to 713 of 750 scenes (95%) when a consistent view is synthesized from one fixed camera with true masks and offsets, and to 706 with deployable perception and no large language model (LLM). Under the official LIBERO-PRO position protocol, which swaps objects, true offsets raise the same policy from 269 to at least 1151 of 2000 episodes with simulator-rendered training-frame views, and a state-free pi0.5 from 692 to 1133 with real images; on a simulated 5-DoF arm, with such views, they raise a single-position SmolVLA from 26 to 235 of 256. Offset errors of 5 mm caused no measurable loss. On an agentic harness's scenes, a two-call harness on the interface solves 10 of a step-by-step planner's 17 at a twentieth of its LLM cost. Geometric messages are a training-free first tier for frozen VLAs, to try before step-by-step planning.",
-      "authors": [
-        "Wenxuan Hu",
-        "Zhiguo Zeng"
-      ],
-      "published": "2026-12-14T18:59:19Z",
-      "updated": "2026-12-14T18:59:19Z",
-      "url": "http://arxiv.org/abs/2612.22954v1",
-      "categories": [
-        "cs.RO"
-      ],
-      "matched_keywords": [
-        "LLM",
-        "Agent",
-        "Harness"
-      ]
-    },
-    {
-      "id": "2612.22953v1",
-      "title": "Provenance Tracing for World Models: Was This Agent Trained in My World Model?",
-      "summary": "World models have become foundational environments for agent training, as training in imagination is more efficient than collecting expensive real-world interactions. However, no existing mechanism can verify whether a deployed agent originated from a specific world model. We propose DreamPrint, the first method to trace agents to the world model they were trained in. We watermark the world model by planting key-dependent signals into the policies of agents trained inside it. The watermark can later be recovered by querying the agent alone to determine whether the agent was trained in a given world model. To embed the watermark, the owner of a world model uses a secret key to select certain latent states, referred to as anchor latents, and pairs each anchor latent with an anchor action. The world model is then slightly biased whenever an agent takes the anchor action near an anchor latent. Through ordinary reinforcement learning, the agent absorbs a preference for the anchor actions near those latents. We evaluate our method across five state-of-the-art world models and obtain high detection rates at low false-positive rates, while retaining the task performance of the marked agents.",
-      "authors": [
-        "Bihe Zhao",
-        "Xun Wang",
-        "Franziska Boenisch",
-        "Adam Dziedzic"
-      ],
-      "published": "2026-12-14T18:59:16Z",
-      "updated": "2026-12-14T18:59:16Z",
-      "url": "http://arxiv.org/abs/2612.22953v1",
-      "categories": [
-        "cs.LG"
-      ],
-      "matched_keywords": [
-        "Agent"
-      ]
-    },
-    {
-      "id": "2612.22951v1",
-      "title": "Just-in-Time Worlds: An Agentic World Model That Grows Where You Go",
-      "summary": "We aim for a world that is not authored in advance but grows wherever the user goes. Such a just-in-time world must create new regions before the user arrives, respond to interactions, and keep evolving outside the current view. Video models generate realistic detail but keep no explicit world state to preserve such changes, whereas coding agents can build and update explicit worlds but cannot practically model every surface and motion in real time. Combining the two requires an interface that agents can construct fast enough to stay ahead of the user and video models can learn from, yet existing proxies such as coarse meshes are slow to build online and costly to pair with real videos for training. Our key insight is that agents only need to specify object-level spatial intent, leaving detailed geometry, appearance, and motion to video priors. Based on this insight, we propose JiT-World, an agentic world model that connects coding agents and a streaming video model through 2D boxes. Agents build 3D boxes and programs for NPCs on demand, and a world engine executes them and projects the boxes into 2D under the user's camera. The video model generates each clip from these 2D boxes together with past clips retrieved by camera pose. Because 2D boxes can be tracked from in-the-wild videos, the video model learns this without expensive 3D annotations or scene reconstruction. Experiments show that JiT-World brings on-demand world construction, persistent user and NPC interaction, and out-of-sight dynamics into one continuously explorable world, which neither video models nor coding agents achieve alone. By delegating world construction and behavior to coding agents and visual realization to video models, JiT-World can directly benefit from future progress in both, with stronger agents building richer and more interactive worlds and stronger video models rendering them more realistically.",
-      "authors": [
-        "Canyu Zhao",
-        "Xunzhi Xiang",
-        "Zhu Yu",
-        "Wenbo Hu",
-        "Kunhao Liu"
-      ],
-      "published": "2026-12-14T18:59:05Z",
-      "updated": "2026-12-14T18:59:05Z",
-      "url": "http://arxiv.org/abs/2612.22951v1",
+      "published": "2026-12-15T18:59:39Z",
+      "updated": "2026-12-15T18:59:39Z",
+      "url": "http://arxiv.org/abs/2612.25148v1",
       "categories": [
         "cs.CV",
         "cs.AI"
@@ -96,214 +31,182 @@
       ]
     },
     {
-      "id": "2612.22941v1",
-      "title": "Scaling Native Robot Control in Foundation Models from Pre-Training to Real-Time Deployment",
-      "summary": "Frontier models such as GPT-6 Astra show that vision-language models (VLMs) can control robots natively as robot-use agents (RUAs), directly outputting end-effector pose targets in native token space without external harnesses or continuous action heads. Yet existing open-weight RUAs apply RL directly to base VLMs without embodied pre-training or multi-task SFT, limiting generalization while requiring slow, multi-second chain-of-thought (CoT) reasoning at every step. We present SPAR (Scaling Pre-training for native Agentic Robot-use), a full-pipeline training paradigm and real-time inference system spanning Continual Pre-Training (CPT), Multi-Task Multimodal Co-SFT, Multi-Turn Agentic RL, and Sub-100 ms Edge Deployment. Our closed-loop physical data engine converts ~500K real-robot trajectories across 7 hardware platforms (~16B unique robot tokens) and 7 simulation suites into replay-verified multi-turn action dialogues. Starting from Qwen3.5-9B, we train SPAR via two-stage embodied CPT (~45B joint tokens), 278K-context Co-SFT, and KL-regularized multi-turn RL with Frontier-Discounted Policy Optimization (FDPO). Despite 3x fewer parameters than PEAR-27B, SPAR-9B reaches 99.55% (zero-CoT Fast) and 99.15% (Think) on LIBERO, 89.71% on LIBERO-Plus, 80.25% on OOD LIBERO-Pro (+27.0 pp over pi_0.5), and 12.27% overall on full dual-arm RoboDojo with non-zero success on 24/54 tasks (2.95x PEAR-27B), while improving 16-benchmark VLM accuracy by +5.09 pp over Base. Scaling to Qwen3.8-27B lifts full RoboDojo to 16.20% overall with non-zero success on 26/54 tasks and VLM accuracy to 76.85% (+6.18 pp over Base). Full-lifecycle training internalizes 3D spatial control from System 2 into System 1: zero-CoT outperforms Think mode on LIBERO and LIBERO-Pro, and runs at 92.0 ms/step (>10 Hz, 12.3x speedup) on one consumer RTX 5090D GPU.",
+      "id": "2612.25144v1",
+      "title": "PokeBot: Physics-Ready Digital Twins from a Phone and a Poke",
+      "summary": "Visual reconstruction tools for real2sim recover object shapes, but appearance alone does not uniquely determine interaction physics properties like friction or mass distribution. We introduce PokeBot, a cheap and accessible framework which turns human-driven pokes with force reading and single-phone captures into simulator assets rich in interaction physics that are useful for real2sim2real manipulation. PokeBot provides the missing interaction measurements: a person pushing objects with a US$20 force probe and a phone/tablet with LiDAR depth. Our key insight is that foundation vision models can now recover object geometry and motion from a phone's color video and depth, while humans can choose informative pushes from our strong object interaction intuitions. Together, these enable system identification with a single force sensor, without motion capture, multi-axis force/torque sensors or robots. PokeBot scales to complex environments and objects. Paired with recent advances in monocular agentic scene-reconstruction methods, PokeBot identifies and produces entire structured scenes with sliding and articulated objects, such as a kitchen counter or an office desk. Across 404 held-out pokes on 35 objects and articulated parts, 21 of them in 3 scanned scenes, the fitted twins reduce the interaction motion prediction error on unseen pokes by 58-72% compared with assets whose physics come from VLM guesses. We also demonstrate sim2real transfer of PokeBot assets in 129 real robot rollouts across three different embodiments.",
       "authors": [
-        "Manyuan Zhang",
-        "Pingrui Zhang",
-        "Jinjia Lin",
-        "Guanglu Wan",
-        "Jie Hu"
+        "Yuze Cai",
+        "Zehao Wen",
+        "Justin Ely",
+        "Tuhin Basu",
+        "Yash Jangir"
       ],
-      "published": "2026-12-14T18:58:03Z",
-      "updated": "2026-12-14T18:58:03Z",
-      "url": "http://arxiv.org/abs/2612.22941v1",
-      "categories": [
-        "cs.RO"
-      ],
-      "matched_keywords": [
-        "Agent",
-        "Harness"
-      ]
-    },
-    {
-      "id": "2612.22939v1",
-      "title": "The Metacognitive Anatomy of Multi-Turn Failures in LLMs",
-      "summary": "Multi-turn (MT) interactions are central to real-world LLM deployment, yet leading models continue to exhibit MT failures such as loss of context, self-contradiction, and failure to adapt. Such failures are increasingly linked to _metacognitive_ deficiencies such as poor calibration or faulty self-assessment of reasoning efficacy. However, how well LLMs monitor their own behavior across turns, and how such monitoring relates to the occurrence of MT failures, remains poorly understood. Existing diagnoses primarily rely on anecdotal or text-based analyses, revealing little about when or why such issues emerge. We present the first systematic study of how behavioral and internal signatures of metacognition and MT failures manifest and co-evolve across conversational trajectories. Adapting from established paradigms in psychology, we elicit 8 types of metacognitive judgments from LLMs in MT contexts, and relate these to models' internal representations and to the onset of specific MT failure modes. Across several models and MT tasks spanning 10+ domains, we find that: (a) LLMs' metacognitive judgments are weak and domain-bound from the very first turn, although the outcomes they concern can be linearly decoded from pre-judgment hidden states. Only a small fraction of this signal lies along directions models verbalize, suggesting a bottleneck in expression rather than an absence of monitoring-relevant information. (b) MT failure modes are likewise linearly decodable within domains, and their verbalizable signatures accumulate across post-failure turns. (c) MT failures can be preceded by degradation of the verbalizable metacognitive signal, though such coupling is failure mode-specific. Together, our findings challenge the sufficiency of behavioral evaluation for understanding MT failures and LLM metacognition, and identify internal geometries that present promising targets for improving both.",
-      "authors": [
-        "Gabrielle Kaili-May Liu",
-        "Ben Bogin",
-        "Shawn Xu",
-        "Dror Marcus",
-        "Shruthi Prabhakara"
-      ],
-      "published": "2026-12-14T18:57:58Z",
-      "updated": "2026-12-14T18:57:58Z",
-      "url": "http://arxiv.org/abs/2612.22939v1",
-      "categories": [
-        "cs.CL",
-        "cs.AI"
-      ],
-      "matched_keywords": [
-        "LLM"
-      ]
-    },
-    {
-      "id": "2612.22936v1",
-      "title": "PRIORA: Integrating Multimodal Reasoning and Learned Action Priors for Generalist Robot Manipulation",
-      "summary": "Robot-use-agents (RUAs) built on multimodal large language models (MLLMs) can reason about tasks and generate control programs. However, manipulation tasks often involve complex physical interactions that are difficult to specify explicitly in natural language or code. Action foundation models learn such behaviors from interaction data but may struggle with complex task reasoning and failure recovery. We introduce PRIORA, a RUA harness built around an MLLM. PRIORA integrates multimodal reasoning and learned action priors through a shared action interface. Motion proposals from the action foundation model serve both as executable trajectories and as a basis for the MLLM's own action reasoning and generation. Using multimodal action representations, external tools, and skills, the agent iteratively reasons over candidate motions in the context of the observed environment. It selectively retains, refines, or replaces proposed actions and dynamically adapts language instructions to guide subsequent action generation. With GPT-6.3 Astra and WALL-OSS 1.0 Lite, PRIORA-Full averages 85.28% success across RoboDojo's five capability dimensions and exceeds 80% on 34 of 42 tasks. Across the four non-Open dimensions, mean success rates are 89.31% for PRIORA-Full and 85.42% for PRIORA-RGB, a variant designed for the RoboDojo Agent Track.",
-      "authors": [
-        "Yuanzhe Ni",
-        "Zhangzheng Tu",
-        "Yao Mu"
-      ],
-      "published": "2026-12-14T18:57:45Z",
-      "updated": "2026-12-14T18:57:45Z",
-      "url": "http://arxiv.org/abs/2612.22936v1",
-      "categories": [
-        "cs.RO"
-      ],
-      "matched_keywords": [
-        "LLM",
-        "RAG",
-        "Agent",
-        "Harness"
-      ]
-    },
-    {
-      "id": "2612.22935v1",
-      "title": "BigRabbit: Concurrent Local MoE Serving with Dynamic Right-Sized Batching",
-      "summary": "Self-hosted mixture-of-experts (MoE) models on consumer GPUs increasingly serve concurrent users and parallel agents. Because their weights exceed GPU memory, local engines keep only an expert cache on the GPU, where it competes with request state for memory. Decode throughput therefore peaks at an interior batch size that shrinks as contexts grow, and existing engines miss it: serial execution forfeits up to 6.35x decode throughput, and datacenter-style continuous batching loses up to 1.86x. We present BigRabbit, an offloaded MoE serving engine that keeps the batch right-sized throughout serving. BigRabbit rests on three ideas: (1) a performance model that predicts expert misses from only two workload parameters and provably has a unique optimal batch size; (2) an online learner that tracks this optimum, which we prove approximates an offline clairvoyant schedule without knowing future arrivals or output lengths; and (3) a CUDA virtual-memory pool that moves GPU memory between request state and the expert cache without copying, with surplus requests paused to host memory instead of recomputed. Across three consumer GPUs and MoE models from 35B to 320B parameters, BigRabbit averages 1.4% more decode time than an offline schedule that knows request lengths in advance, delivers up to 1.75x the decode throughput of Strata, the fastest open-source baseline, and completes a multi-agent build 1.13x faster than tuned Strata and up to 6.58x faster than other local engines.",
-      "authors": [
-        "Nengneng Yu",
-        "Peiqing Chen",
-        "Yuchen You",
-        "Sixian Xiong",
-        "Yibo Zhao"
-      ],
-      "published": "2026-12-14T18:57:31Z",
-      "updated": "2026-12-14T18:57:31Z",
-      "url": "http://arxiv.org/abs/2612.22935v1",
-      "categories": [
-        "cs.AI",
-        "cs.MA",
-        "cs.OS",
-        "cs.PF",
-        "cs.SE"
-      ],
-      "matched_keywords": [
-        "RAG",
-        "Agent"
-      ]
-    },
-    {
-      "id": "2612.22933v1",
-      "title": "From Zero to Evolved: Autonomous Model Development for Self-Improvement with Zevo",
-      "summary": "Despite growing progress in automating different aspects of language model development, the broader process of model improvement remains largely driven by human researchers. We introduce Zevo, a self-improving multi-agent system that transforms language model development into a continuous, feedback-driven process. Given a user-defined objective, Zevo coordinates the full lifecycle of model improvement, adapting experimental strategies across successive iterations based on validation feedback and accumulated execution experience. To systematically study autonomous model improvement, we introduce four levels of training autonomy and ZevoBench, a benchmark framework with reference training configurations and separate validation and held-out test suites. We evaluate Zevo on general-purpose instruction tuning of a 32B language model and domain-specific model improvement in math, medicine, and law, without imposing preset per-run time or compute budgets to emulate realistic model development. Across 14 runs involving 7 starting models and 50 evaluation sets, Zevo completes 139 training iterations using 3,224 GPU-hours. On independent held-out test sets, models evolved by Zevo and selected based on validation performance outperform their corresponding starting models and human-trained references by an average of 11.79 and 4.57 percentage points, respectively. Importantly, successive experimentation yields further improvements over the first trained checkpoint in all 14 runs, with an average gain of 5.12 percentage points on held-out tests. These results demonstrate the potential of autonomous multi-agent systems to sustain long-horizon experimentation and continuously improve language models beyond initial training. We open-source Zevo and provide an interactive research platform with complete experimental traces to facilitate accessible and reproducible autonomous language model development.",
-      "authors": [
-        "Haoyan Yang",
-        "Sai Akhil Kogilathota",
-        "Xiang Li",
-        "Solha Park",
-        "Tianming Sha"
-      ],
-      "published": "2026-12-14T18:57:06Z",
-      "updated": "2026-12-14T18:57:06Z",
-      "url": "http://arxiv.org/abs/2612.22933v1",
-      "categories": [
-        "cs.AI",
-        "cs.CL"
-      ],
-      "matched_keywords": [
-        "RAG",
-        "Agent"
-      ]
-    },
-    {
-      "id": "2612.22921v1",
-      "title": "Where Does Forgetting Live in Actor-Critic? Component-Wise Diagnosis and Targeted Protection in Continual Reinforcement Learning",
-      "summary": "Reinforcement learning agents that learn tasks in sequence tend to overwrite what they learned before. Most existing methods prevent this by deciding in advance what to protect, such as every weight equally or only the actor. However, whether such a fixed choice matches how the agent is actually forgetting has rarely been examined. To examine this, we probe the actor, the critic, and the shared encoder of actor-critic agents throughout continual training. We find that forgetting is far from uniform. The critic's value error rises first, the policy's divergence follows, and the shared representation still encodes past-task information after task performance has collapsed. Yet when the same protection budget is placed on one component at a time, protecting the actor preserves past-task performance and protecting the critic preserves the least. Guided by these findings, we introduce COMPASS (Component-wise Protection Assignment). During training, COMPASS measures how far each component has moved from what it learned on past tasks and spends a single function-space protection budget accordingly. Across task sequences with reward, dynamics, and observation shifts, COMPASS preserves past-task performance as well as the best hand-picked protection while learning new tasks about as quickly as an unprotected agent. Moreover, COMPASS outperforms methods that protect only the actor when training steps per task are limited and the next goal conflicts with the protected goals.",
-      "authors": [
-        "Kisung Shin",
-        "Chang-Hoon Jeong",
-        "Hanwool Sul",
-        "Byoung-Tak Zhang"
-      ],
-      "published": "2026-12-14T18:54:06Z",
-      "updated": "2026-12-14T18:54:06Z",
-      "url": "http://arxiv.org/abs/2612.22921v1",
-      "categories": [
-        "cs.LG",
-        "cs.AI"
-      ],
-      "matched_keywords": [
-        "Agent"
-      ]
-    },
-    {
-      "id": "2612.22864v1",
-      "title": "Interpretability (Propositional and Mechanistic) Needs Behavior",
-      "summary": "As LLMs become more capable, researchers have turned to ``under-the-hood'' methods, using mechanistic interpretability techniques to test whether LLMs learn and maintain internal representations that function as beliefs, desires, or intentions. We argue that, as currently practiced, attitude attributions drawn from these methods rest on insevere tests. By probing LLM representations in isolation, they remain insensitive to the ecological contexts in which such states are actually deployed, and so pass candidate representations through tests which rival hypotheses (e.g., acceptance rather than belief, trained disposition rather than desire, Plan B reasoning rather than commitment-failure) would pass equally well. What restores severity is systematic manipulation of the context in which the system is deployed and its behavior observed. Drawing inspiration from an influential critique in neuroscience, we propose what we call ``ecologically sensitive behavioral analysis'' (ESBA). Rather than defend an eliminativism about mechanistic tools, our proposal is that behavior is prior and constraining in a way that generates and disciplines the hypotheses that under-the-hood investigation then tests.",
-      "authors": [
-        "Daniel C. Friedman",
-        "Eamon Duede"
-      ],
-      "published": "2026-12-14T18:31:53Z",
-      "updated": "2026-12-14T18:31:53Z",
-      "url": "http://arxiv.org/abs/2612.22864v1",
-      "categories": [
-        "cs.AI"
-      ],
-      "matched_keywords": [
-        "LLM"
-      ]
-    },
-    {
-      "id": "2612.22854v1",
-      "title": "Can Text-LLMs Directly Read and Write Audio? A Cross-Domain Auditory Check-up for Frontier Models",
-      "summary": "Frontier large language models (LLMs) possess rich acoustic knowledge, yet can they truly read and write sound? We introduce AudioGram, a benchmark with 618 cases across 12 tasks in speech, general audio, and music. Through a unified text-only interface, LLMs read spectrograms and write executable programs to synthesize sound without additional training or specialized audio models at inference time. Our automated evaluation uses human-verified annotations for understanding and combines specialist audio evaluators with rubric-based judging to separately assess perceptual quality and instruction adherence. Among 23 frontier LLMs, GPT~6.3 Astra leads in both generation and understanding. We observe domain-dependent asymmetries in reading and writing sound. The vast majority of models perform better at speech synthesis than at speech transcription, while the opposite trend emerges in music. These asymmetries reveal a broader capability gap: LLMs exhibit promising acoustic modeling abilities yet struggle to recover semantic content. Further experiments reveal that specialized renderers improve acoustic quality but can compromise content fidelity. Surprisingly, higher-resolution spectrogram images underperform numerical spectrograms, while native audio improves speech perception at the expense of fine-grained acoustic sensitivity. Our findings highlight the need for more general and balanced auditory intelligence in LLMs.",
-      "authors": [
-        "Changhao Pan",
-        "Xueyi Pu",
-        "Yifu Chen",
-        "Ruiqi Li",
-        "Yu Zhang"
-      ],
-      "published": "2026-12-14T18:26:56Z",
-      "updated": "2026-12-14T18:26:56Z",
-      "url": "http://arxiv.org/abs/2612.22854v1",
-      "categories": [
-        "eess.AS"
-      ],
-      "matched_keywords": [
-        "LLM"
-      ]
-    },
-    {
-      "id": "2612.22849v1",
-      "title": "Auditing the Winner: An Upper Bound on What Critic Disagreement Adds Beyond the Selector on SWE-Agent Trajectories",
-      "summary": "Coding agents often try a task several times, and a scoring model picks the attempt to keep. We checked those picks against the projects' real test suites on two SWE benchmarks: 35% and 45% of the committed trajectories were silent failures, where the agent said it was done, the scorer agreed, and the tests failed. The proposed safeguard is disagreement among a second panel of critics: when four independent reward models give the pick very different scores, flag it. We pre-registered this test and ran it on the trajectories the scorer actually committed, measured against the scorer's own score, with executed tests as truth. Disagreement on its own ranks failures at 0.508 and 0.565, about a coin flip. Added to the scorer's score, it changes detection by -0.076 on Verified and -0.022 on Multilingual under the registered estimator, and every interval includes zero. Pooled post hoc, the most generous upper bound on the gain is +0.12 AUROC, and +0.25 on Verified alone. That is above the +0.05 we had declared worth acting on, so this is a failure to find a gain, not proof of none. A single strong judge's own score, added after the fact, raises detection by +0.17 AUROC pooled. Adding disagreement to that judge lowers it. The critics' judgments carry information; their disagreement does not.",
-      "authors": [
-        "Joseph Morante"
-      ],
-      "published": "2026-12-14T18:24:34Z",
-      "updated": "2026-12-14T18:24:34Z",
-      "url": "http://arxiv.org/abs/2612.22849v1",
-      "categories": [
-        "cs.SE"
-      ],
-      "matched_keywords": [
-        "Agent"
-      ]
-    },
-    {
-      "id": "2612.22840v1",
-      "title": "Reins: Agentic Autonomous Driving",
-      "summary": "Agents autonomously write software and run experiments, yet struggle to drive, a skill most humans learn in hours. We show that with a simple harness and access to tools, they drive competitively from sensor inputs alone. To evaluate Agentic Autonomous Driving, Reins runs a general-purpose agent on existing closed-loop driving benchmarks: the agent looks at the cameras, calls perception tools, writes its own code, and commits to a driving trajectory. In the CARLA simulator, Gemini 4 Neon sets a new camera-only state-of-the-art result on Bench2Drive ahead of GPT-6.2 Sol and Claude Opus 5.5, and sets a new state-of-the-art on Fail2Drive's long-tail scenarios, ahead of every method that drives from sensors, LiDAR included. With privileged perception, every agent drives nearly perfectly. Explaining how the controller executes trajectories matters more than improving perception. Our code is publicly available at https://valeoai.github.io/Reins/",
-      "authors": [
-        "Ellington Kirby",
-        "Elias Ramzi",
-        "Éloi Zablocki",
-        "Monika Wysoczanska",
-        "Amaia Cardiel"
-      ],
-      "published": "2026-12-14T18:15:58Z",
-      "updated": "2026-12-14T18:15:58Z",
-      "url": "http://arxiv.org/abs/2612.22840v1",
+      "published": "2026-12-15T18:59:02Z",
+      "updated": "2026-12-15T18:59:02Z",
+      "url": "http://arxiv.org/abs/2612.25144v1",
       "categories": [
         "cs.RO",
+        "cs.AI"
+      ],
+      "matched_keywords": [
+        "Agent"
+      ]
+    },
+    {
+      "id": "2612.25136v1",
+      "title": "OSKA: Open-Schema Skeleton Construction for Diverse Animal Anatomy",
+      "summary": "Animal pose estimation typically localizes predefined anatomical landmarks, but the diversity of animal anatomy makes this assumption limiting. Different animals require different landmarks, connections, and skeletal representations. We introduce open-schema skeleton construction, a task in which the anatomical skeleton itself must be inferred from a single image, including which landmarks are applicable, how they connect, where they lie, and whether their locations can be reliably established. We propose OSKA, a training-free agentic framework that leverages the anatomical knowledge of vision-language models (VLMs) to construct image-specific skeletons. Rather than predicting the entire skeleton at once, OSKA first identifies anatomical parts and their connections, then progressively grounds individual landmarks using local visual evidence and previously established structure, withholding coordinates that the image does not support. We further introduce VerteSkel, an expert-adjudicated benchmark spanning 100 vertebrate species across ten body plans. Our experiments reveal that directly prompting a frontier VLM frequently fails to localize anatomical joints, even when their identities are provided. Without a predefined landmark schema, OSKA achieves 58.7% joint coverage, compared with 47.2% for direct prediction using the same VLM and 57.9% for individual annotators scored against the adjudicated reference. With the reference landmark inventory provided, OSKA improves joint coverage from 48.4% to 61.2%. Project website: https://jerrygcding.github.io/oska/",
+      "authors": [
+        "Tianye Ding",
+        "Qixing Huang",
+        "Georgios Pavlakos"
+      ],
+      "published": "2026-12-15T18:57:27Z",
+      "updated": "2026-12-15T18:57:27Z",
+      "url": "http://arxiv.org/abs/2612.25136v1",
+      "categories": [
         "cs.CV"
+      ],
+      "matched_keywords": [
+        "RAG",
+        "Agent"
+      ]
+    },
+    {
+      "id": "2612.25122v1",
+      "title": "RoboRSIBench: Benchmarking Recursive Self-Improvement in Embodied Agents",
+      "summary": "Foundation models enable embodied agents to improve through physical interaction by iteratively refining their own code, skills, or memory -- a capability known as recursive self-improvement (RSI). However, rising success rates on a repeatedly practiced task can reflect narrow trajectory memorization rather than generalizable competence. To separate transferable capability growth from single-task overfitting, we introduce RoboRSIBench, a benchmark and evaluation framework for embodied RSI. Built on continuous simulation environments, RoboRSIBench comprises 30 dynamic, time-critical, and mobile manipulation tasks across kitchen, biological laboratory, and supermarket domains, organized into a three-tier skill-dependency directed acyclic graph (DAG) with fine-grained physical verification. Under a two-stage Playground-Exam protocol, agents allocate a 6,000-control-step practice budget with graded reset feedback, freeze updated experience as versioned snapshots, and undergo isolated single-attempt evaluation. By contrasting Zero-Shot, Direct Practice, and DAG Transfer across two representative RSI agents -- EmbodiedEvo and RPent -- RoboRSIBench reveals when autonomous practice produces reusable skills versus brittle specialization. Project page: https://scalelab-evolve.github.io/roborsibench.github.io.",
+      "authors": [
+        "Weiye Hu",
+        "Baijun Chen",
+        "Zhangzheng Tu",
+        "Chen Jing",
+        "Zeming Yang"
+      ],
+      "published": "2026-12-15T18:54:04Z",
+      "updated": "2026-12-15T18:54:04Z",
+      "url": "http://arxiv.org/abs/2612.25122v1",
+      "categories": [
+        "cs.RO",
+        "cs.AI"
+      ],
+      "matched_keywords": [
+        "Agent"
+      ]
+    },
+    {
+      "id": "2612.25119v1",
+      "title": "Pareto Optimality for Distortion Risk Measures Beyond Risk Aversion",
+      "summary": "This paper studies Pareto-optimal risk sharing under distortion risk measures beyond universal risk aversion. In a general constrained framework, we identify conditions under which every Pareto-optimal allocation can be supported by weighted-sum optimization, covering both risk-averse and risk-seeking agents. For two agents, we develop an alternative formulation based on constrained optimization. Under homogeneous preferences, we show that convexity of the resulting frontier ensures that imposing equality of individual risk assessments does not increase the infimum of their sum. We identify settings in which convexity arises beyond conventional assumptions on risk preferences, with explicit characterizations for risk sharing with Value-at-Risk and for Bernoulli aggregate risks. We also provide an analytical counterexample showing that convexity may fail even when both agents use the same smooth and strictly increasing distortion function. Our results highlight the interplay between risk preferences, feasibility constraints and the distribution of the aggregate loss in shaping the Pareto frontier.",
+      "authors": [
+        "Mario Ghossoub",
+        "Qinghua Ren",
+        "Ruodu Wang"
+      ],
+      "published": "2026-12-15T18:52:52Z",
+      "updated": "2026-12-15T18:52:52Z",
+      "url": "http://arxiv.org/abs/2612.25119v1",
+      "categories": [
+        "q-fin.RM",
+        "econ.TH"
+      ],
+      "matched_keywords": [
+        "Agent"
+      ]
+    },
+    {
+      "id": "2612.25117v1",
+      "title": "World Model Planning for Autonomous Mobile Energy Storage in Distribution Network Restoration",
+      "summary": "Autonomous electric vehicles (AVs) offer zero dispatch delay for rapid critical load restoration during distribution outages. However, the dispatcher must operate under telemetry packet loss and delay while contending with reduced vehicle mobility from traffic signals darkened by outages and operational design domain (ODD) limits. We formulate AV dispatch on a coupled power, road, and fleet system as a partially observable Markov decision process (POMDP) and propose a world model planner grounded in network physics. A recurrent state-space model (RSSM) trained on logged episodes samples belief particles of the hidden system states from lossy telemetry. Candidate plans are scored across particles using a single step of network physics plus the continuation value from complete-information mixed-integer linear programming (MILP), while a trust region retains an expected-state MILP anchor unless most particles favor switching. On a coupled IEEE 33-bus and Sioux Falls testbed, the planner reduces weighted energy not served (wENS) by 52.9 kWh, or 14.7\\%, compared with rolling MILP on stale telemetry, outperforms learned filtering and recurrent multi-agent reinforcement learning (MARL), closes 56\\% of the gap to a complete-information oracle, and transfers to an IEEE 69-bus system without retuning. Further diagnostics confirm that physical plan scoring restores true decision rankings where purely neural value estimates rank nearly at random.",
+      "authors": [
+        "Taoyuan Yu",
+        "Kui Wang",
+        "Jian Zhong",
+        "Zongdian Li",
+        "Tao Yu"
+      ],
+      "published": "2026-12-15T18:52:45Z",
+      "updated": "2026-12-15T18:52:45Z",
+      "url": "http://arxiv.org/abs/2612.25117v1",
+      "categories": [
+        "eess.SY"
+      ],
+      "matched_keywords": [
+        "RAG",
+        "Agent"
+      ]
+    },
+    {
+      "id": "2612.25099v1",
+      "title": "CPGLM: An Agentic Workflow for Drafting Clinical Practice Guidelines with Minimally Important Difference Context",
+      "summary": "Clinical practice guidelines require repeated evidence retrieval, screening, appraisal, synthesis, recommendation formulation, and document preparation. Large language models may reduce drafting burden, but unconstrained generation is poorly suited for guideline development because black-box outputs can hallucinate, obscure the link between evidence and recommendations, and make the reasoning behind generated text difficult to verify. To address these problems, we present CPGLM, a model-independent, agentic prototype for rapid clinical practice guideline drafting. CPGLM connects a search guided by population, intervention, comparator and outcomes (PICO) with a guideline generation pipeline that extracts structured trial evidence from the retrieved studies, derives GRADE-style outcome profiles, identifies minimally important difference (MID) and responder threshold context, constructs Evidence-to-Decision records, drafts recommendations, and performs quality review before rendering a guideline. The design separates deterministic clinical logic from language model tasks. Rules determine recommendation strength, outcome grouping, and traceability checks, whereas the language model supports extraction, narrative annotation, recommendation prose, and adversarial review. Across six tasks and eight model configurations, the benchmark reported mean check pass rates of 100% for evidence-to-recommendation consistency and 28.2% for MID use. A separate retrospective audit of 11 archived outputs found that all 16 numeric threshold records linked to decision records, but only five linked to a recommendation. No reference conclusion was available for comparing recommendation direction in those 11 outputs. These results demonstrate the feasibility of an auditable drafting workflow and identify checks that still require expert interpretation.",
+      "authors": [
+        "Xuan Zhong Feng",
+        "Keying Lyu",
+        "Anas H. Alzahrani"
+      ],
+      "published": "2026-12-15T18:44:49Z",
+      "updated": "2026-12-15T18:44:49Z",
+      "url": "http://arxiv.org/abs/2612.25099v1",
+      "categories": [
+        "cs.AI"
+      ],
+      "matched_keywords": [
+        "Agent"
+      ]
+    },
+    {
+      "id": "2612.25093v1",
+      "title": "Single-letter quantum capacity and the limits of local analysis",
+      "summary": "Correlations between channel inputs can increase the rate of quantum communication, but local optimization need not detect their advantage. We identify an operator comparison between receiver and environment responses that, under rank and commutation assumptions, characterizes local optimality at every blocklength. In explicit regimes of Pauli noise, violations produce codes that beat hashing. Depolarizing noise exhibits a sharper separation: a code improves the optimized one-use rate while the product input remains a strict local maximum at that blocklength, with a diverging gap between coding and local detection lengths. A stronger comparison, formulated through measurements and recovery, controls arbitrary correlated inputs and proves exact single-letter capacity. It yields capacity formulas for noise-and-erasure channels and flagged mixtures with arbitrary branch noise in every input dimension, together with open nondegradable families beyond previously stated sufficient low-noise regions.",
+      "authors": [
+        "Siddhartha Das"
+      ],
+      "published": "2026-12-15T18:43:49Z",
+      "updated": "2026-12-15T18:43:49Z",
+      "url": "http://arxiv.org/abs/2612.25093v1",
+      "categories": [
+        "quant-ph"
+      ],
+      "matched_keywords": []
+    },
+    {
+      "id": "2612.25078v1",
+      "title": "Estimating LLM Serving Latency Near and Beyond the Training Data",
+      "summary": "Choosing hardware for serving a large language model (LLM) requires latency estimates for GPUs and models that have not been measured. In this work, we investigate how the error of such estimates changes when the GPU, the model, or the deployment's configuration differs from the training data, and how much one measured run on the target GPU improves them. We predict time per output token (TPOT) with a roofline bound computed from public specifications and with learned corrections to it. We hold out GPUs, GPU families, models, and attention designs from 3,286 runs of the public InferenceX benchmark. We then test the methods blind on five batches of our own measurements on eleven GPUs, released as ServeRoofline-Bench. Near the training data, the learned methods have median TPOT errors of 11.7 to 12.4%, against 68.5% for the bound. On our runs, corrections trained on InferenceX alone overestimate latency on about nine runs in ten. Most InferenceX runs serve large models on four or eight GPUs and stay far below the bound, while most of ours use one or two GPUs and come close to it. Adding 530 of our runs to the InferenceX training data reduces the correction's median error from 63.0% to 11.5% on three GPUs absent from all training data, with models that are in our training runs. Scored on held-out InferenceX runs, the same addition significantly lowers the error at three of the six hold-out levels and raises it by 2.7 points at one. With one short run on the target GPU, rescaling the bound gives a median error below 7% in every blind test on NVIDIA GPUs, and 21.7 to 23.3% on AMD MI350X. On our NVIDIA runs, a correction trained on similar runs has a lower median error than the bound alone in every blind test where it was scored. We also release ServeRoofline, a tool that estimates TPOT before a deployment is measured, with or without one run on the target GPU.",
+      "authors": [
+        "Yasmin Moslem",
+        "John D. Kelleher"
+      ],
+      "published": "2026-12-15T18:38:29Z",
+      "updated": "2026-12-15T18:38:29Z",
+      "url": "http://arxiv.org/abs/2612.25078v1",
+      "categories": [
+        "cs.PF",
+        "cs.DC",
+        "cs.LG"
+      ],
+      "matched_keywords": [
+        "LLM"
+      ]
+    },
+    {
+      "id": "2612.25069v1",
+      "title": "AnchorOpt: Structured Runtime Optimization in Agent Harnesses",
+      "summary": "Agent harnesses govern consequential runtime decisions around language models, including tool invocation, persistent-state modification, and error recovery. Optimizing these decisions jointly is challenging: intervention placement determines what can be observed and executed, signals and policies must be designed together, and local modifications interact through downstream trajectories. We introduce AnchorOpt, a structured runtime optimization framework that decomposes this coupled runtime-control problem into tractable local decisions within a fixed agent loop. First, backward localization identifies consequential decisions from residual failures, while runtime boundaries constrain observable signals and feasible interventions. Second, the optimizer searches for local policies under available signals and expands the signal representation when search stalls. Third, accepted controllers are installed sequentially, with residuals re-mined and candidates evaluated against the evolving incumbent by their downstream task value. The resulting controllers have explicit runtime activation and execution semantics. Experiments on BFCL Agent Memory and AppWorld demonstrate improvements across multiple host models and environments. We further show that local runtime optimization can complement global prompt optimization, yielding additional gains when composed with GEPA. Finally, we evaluate optimization and deployment costs, cross-host transfer, repeated-execution reliability, and constraint-mitigation trade-offs.",
+      "authors": [
+        "Wei Sun",
+        "Tenzin Gyaltsen",
+        "Ruofeng Liu",
+        "Linh Tran"
+      ],
+      "published": "2026-12-15T18:36:47Z",
+      "updated": "2026-12-15T18:36:47Z",
+      "url": "http://arxiv.org/abs/2612.25069v1",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.LG"
       ],
       "matched_keywords": [
         "Agent",
@@ -311,62 +214,19 @@
       ]
     },
     {
-      "id": "2612.22832v1",
-      "title": "Playing to Their Strengths: Matching Task Objectives to Humanoid Motion-Tracker Capabilities",
-      "summary": "Long-horizon humanoid tasks need diverse capabilities, such as accurate wrist tracking for manipulation, whole-body interaction to carry large objects, and precise foot placement on stairs. Many pretrained motion trackers exist, but each excels at only some. We introduce MATCHA, a scheduler that takes the best of existing trackers to finish a task as the user wants. A user or an LLM agent states what matters as weights over four objectives (world-frame body position, posture, wrist pose, box position and tilt), without naming a tracker. Because handovers between trackers succeed only from suitable states and disturbances can leave the robot behind its reference, MATCHA learns to pick, from the robot's state, which frozen tracker to run and where in the reference to start, rewinding it when the robot lags. On long tasks from clips unused in MATCHA's training, it completes 84.1% in IsaacSim and 68.5% in MuJoCo, 37.6 and 27.7 points above the strongest single tracker, and exceeds three adapted scheduling methods and a hand-written switch told where each activity begins. An LLM agent completes more tasks by stating weights than by picking trackers. On tabletop hand motion in simulation and on a real Unitree G1, the weights steer tracker selection and trade wrist against world-frame accuracy. Rewinding raises completion under strong backward pushes for all six training seeds. On the real G1, MATCHA completes 28 of 30 online runs, against 14 for the hand-written switch.",
+      "id": "2612.25066v1",
+      "title": "From Judge Scores to Assurance Evidence: Correcting and Reporting LLM-as-a-Judge Metrics",
+      "summary": "Third-party AI assurance has been the subject of many recent proposals and initiatives as AI system behavior has come under increasing public and legal scrutiny. Many evaluations that are the subject of assurance rely on an LLM-as-a-judge because the volume and complexity of AI outputs make full human review infeasible. LLM judges can misclassify outputs, but existing evaluations commonly report the judge's raw pass rates with a confidence interval that treats the judge as error-free. That raw rate is biased in a direction that is unknown without calibration, and the confidence interval omits the uncertainty in estimating the judge's error rates, which dominate uncertainty when calibration data are scarce. The resulting metric is evidence about the judge as much as about the system under evaluation and is not suitable evidence for assurance conclusions about system behavior. We restate an established correction for this biased estimator and show its consequences for assurance practice using a worked example, in which the correction moves a result across a deployment threshold and widens the confidence interval nearly sixfold. We then examine a sample of seven published LLM-as-a-judge evaluations, most of which do not report the per-class judge error rates needed to reproduce the correction. Reanalyzing JailbreakBench shows the judge-reported 34.0% attack success rate for GPT-4 corrects to 27.0% (95% CI 15.1% to 39.0%); the overall agreement rate without per-class error rates would have been consistent with corrected values from 22.6% to 45.6%. We propose a six-element minimum reporting standard for judge-based metrics and recommend that assurance practitioners treat metrics reported without it as insufficient evidence for conclusions about system behavior.",
       "authors": [
-        "Xialin He",
-        "Runpei Dong",
-        "Wentao Ni",
-        "Saurabh Gupta",
-        "Ruihan Yang"
+        "Max Rizzuto",
+        "Dinah Rabe",
+        "Khoa Lam",
+        "Benjamin Lange",
+        "Shea Brown"
       ],
-      "published": "2026-12-14T18:10:43Z",
-      "updated": "2026-12-14T18:10:43Z",
-      "url": "http://arxiv.org/abs/2612.22832v1",
-      "categories": [
-        "cs.RO"
-      ],
-      "matched_keywords": [
-        "LLM",
-        "Agent"
-      ]
-    },
-    {
-      "id": "2612.22831v1",
-      "title": "ConstructionBench: How Does Collaborative Visual Construction Scale?",
-      "summary": "Collaborating in the physical world requires agents to plan their work, keep track of progress, and coordinate their actions. How well do these abilities scale as AI agent teams grow? We introduce ConstructionBench, a benchmark where teams of AI agents work together to assemble jigsaw puzzles and 3D brick structures in a shared environment, where their actions can help or interfere with one another. Across frontier models, we find that larger teams generally build faster, but with diminishing returns. Doubling a jigsaw team from one to two agents yields a median 1.7$\\times$ speedup, compared with 1.2$\\times$ from 16 to 32 agents. Larger tasks benefit more from additional agents, but oversized teams can perform worse. Tasks requiring agents to move objects together take longer, but benefit more from additional agents than tasks without such constraints. ConstructionBench provides a foundation for studying how AI agents coordinate and build together in shared physical environments.",
-      "authors": [
-        "Jasin Cekinmez",
-        "Addison J. Wu",
-        "Thomas L. Griffiths",
-        "Zhuang Liu",
-        "Karthik Narasimhan"
-      ],
-      "published": "2026-12-14T18:10:32Z",
-      "updated": "2026-12-14T18:10:32Z",
-      "url": "http://arxiv.org/abs/2612.22831v1",
-      "categories": [
-        "cs.AI",
-        "cs.CV"
-      ],
-      "matched_keywords": [
-        "Agent"
-      ]
-    },
-    {
-      "id": "2612.22815v1",
-      "title": "An Interactive Simulation Benchmark for Sequential Diagnosis of Engineered Systems",
-      "summary": "Diagnosis has a long and challenging history in AI. It is also of critical importance in the context of maintenance of equipment failures, where sequential diagnosis, identifying root causes through iterative probing of the failed system, is especially difficult as each test changes the information state that determines what to do next. Despite its importance, there is no benchmark designed to evaluate artificial diagnostic assistants for sequential diagnosis. To address this gap, we introduce an interactive simulation benchmark for evaluating diagnostic assistants across the symbolic to neural spectrum. The benchmark is grounded in an analysis of diagnostic difficulty factors drawn from the AI and maintenance engineering literature. Unlike existing benchmarks, which focus on fault detection, passive monitoring, or non-sequential diagnosis, ours explicitly models the iterative action-observation loop of reactive maintenance and supports fully programmatic execution. The benchmark comprises five engineered systems and 135 annotated diagnostic scenarios covering a range of fault types and difficulty factors, an interactive simulation layer, and a metric suite spanning success rate, time cost, stability, and qualitative aspects of diagnostic quality. We also evaluate two assistants - a knowledge-graph-based neuro-symbolic assistant and an LLM-based assistant instantiated across multiple models - showcasing complementary challenges of each paradigm.",
-      "authors": [
-        "Francesco Compagno",
-        "Daira Pinto Prieto",
-        "Jan-Christoph Kalo",
-        "Paul Groth"
-      ],
-      "published": "2026-12-14T18:01:33Z",
-      "updated": "2026-12-14T18:01:33Z",
-      "url": "http://arxiv.org/abs/2612.22815v1",
+      "published": "2026-12-15T18:35:31Z",
+      "updated": "2026-12-15T18:35:31Z",
+      "url": "http://arxiv.org/abs/2612.25066v1",
       "categories": [
         "cs.AI"
       ],
@@ -375,64 +235,195 @@
       ]
     },
     {
-      "id": "2612.22806v1",
-      "title": "Operator Language Model: a world model of PDEs with the precision of numerical solvers",
-      "summary": "Partial differential equations (PDEs) express the laws of nature, which reach us in many forms: written descriptions, sparse measurements, and example solutions. Obtaining PDE solutions from these forms requires experts or large language models (LLMs) to write dedicated code for every problem, a costly and error-prone process. Here we introduce the operator language model (OLM), a world model of PDEs that obtains solutions across 30 families of equations directly from written descriptions, sparse measurements, or a few examples. Trained under a joint-embedding predictive architecture (JEPA), OLM learns an operator latent space that organizes itself by the characteristics of the equations without any labels. Since this space identifies the governing equation of each problem, OLM operates as a predictor-corrector: it returns a fast prediction, which a classical solver then corrects by imposing the identified equation, lowering the error from a few percent to as low as $10^{-11}$. This scheme can be read as a Bayesian update, in which the operator latent space is the prior over PDEs and the solver gives the posterior. As a result, OLM reaches solver precision at a small fraction of the time and cost of frontier LLM agents, identifies the equation even when it changes in time, recovers coupled fields that were never observed, and reconstructs experimental flows, from the wake of a cylinder to the motion of cerebrospinal fluid in the brain of a living mouse. These results suggest that AI for the physical world should embed its equations rather than only describe them, combining the reliability of numerical solvers with the accessibility of written descriptions and measurements.",
+      "id": "2612.25063v1",
+      "title": "Measuring AI Abilities to Conceal and Detect Off Task Actions",
+      "summary": "In this work, we evaluate 13 models as agents and 27 as monitors across 491 pairs of main and side tasks from SHUSHCAST and LinuxArena to track progress from August 2024 to July 2026. Agents receive a main task and a side task, while monitors are told only the main task and asked to detect off task actions. We fit a simple statistical model to 1.64 million observations across 367,000 (agent, monitor, task pair) combinations, with agent reasoning disabled, hidden from monitors, shown in summary, or shown in full. In the hidden and no reasoning conditions, agents are explicitly instructed to conceal the side task. Our statistical model estimates agent covert action ability and monitor ability, and predicts monitor AUROC from their difference, adjusted for task pair concealment difficulty. Predictions across individual combinations have an in-sample R-squared of 0.55. With reasoning hidden, both fitted abilities correlate positively with general capability measured by the Epoch Capabilities Index (R-squared of 0.90 for agents and 0.96 for monitors). Their estimated frontiers increase approximately linearly with release date (R-squared of 0.97 and 0.95, respectively). The monitor frontier grows at least as fast as the agent frontier in 96% of task bootstrap draws with fixed model rosters, and 85% when we also resample agents and monitors. Fitting on SHUSHCAST and testing on more realistic datasets gives uneven performance, with R-squared ranging from negative to 0.62, compared with in-sample R-squared of 0.58. Given these results and several other limitations in experimental realism, capability elicitation, and statistical modeling, we recommend interpreting our findings as broad trends within our experimental setup, with substantial uncertainty about whether these trends extend to agents pursuing their own misaligned goals or to monitoring systems used in deployment.",
       "authors": [
-        "Juan Diego Toscano",
-        "Qile Jiang",
-        "George Em Karniadakis"
+        "Neev Parikh",
+        "Bruce W. Lee",
+        "Thomas Broadley",
+        "Kei Nishimura-Gasparian",
+        "Reilly Haskins"
       ],
-      "published": "2026-12-14T17:57:26Z",
-      "updated": "2026-12-14T17:57:26Z",
-      "url": "http://arxiv.org/abs/2612.22806v1",
+      "published": "2026-12-15T18:34:35Z",
+      "updated": "2026-12-15T18:34:35Z",
+      "url": "http://arxiv.org/abs/2612.25063v1",
       "categories": [
-        "cs.LG",
+        "cs.AI"
+      ],
+      "matched_keywords": [
+        "Agent"
+      ]
+    },
+    {
+      "id": "2612.25052v1",
+      "title": "Digital personas, human biases: Measuring math-related gender biases and anxiety in LLMs",
+      "summary": "Purpose - Large language models (LLMs) can tackle math problems, yet evaluating model accuracy alone overlooks any potential stereotypes conveyed through LLMs' textual responses. Here, we investigate the cross-modal stability of some math-related gender biases in synthetic personas generated by 14 LLMs within the Math Education Digital Shadows framework. Design, methodology, approach - Across male- and female-coded personas, we compare: (i) psychometric responses (AMAS and MSEAQ); (ii) free associations captured via behavioural forma mentis networks; (iii) math-solving accuracy and confidence. A pooled regression compares the gender difference with the difference associated with explicit dislike of mathematics. Findings - Gender differences were limited across psychometric instruments: 6 of 28 model-scale comparisons were nominally significant. Female-coded personas expressed slightly more negative valence towards mathematics than male-coded personas (33.3% versus 30.0%; Cramer's V = 0.035), with no comparable difference for science. Explicit dislike of mathematics was associated with a substantially larger shift in anxiety-related responses than gender (8.6 versus 1.0 points), whereas mathematical accuracy and confidence showed no consistent gender separation. Originality, value - A cross-modal audit asks whether a conclusion survives when the representation changes. These findings show that math-related gender bias is not a fixed feature of LLMs: whether it emerges depends on which model is tested and, crucially, on how its responses are measured.",
+      "authors": [
+        "Luisa Porzio",
+        "Ali Aghazadeh Ardebili",
+        "Francesco Gariboldi",
+        "Anthony Tricarico",
+        "Massimo Stella"
+      ],
+      "published": "2026-12-15T18:29:18Z",
+      "updated": "2026-12-15T18:29:18Z",
+      "url": "http://arxiv.org/abs/2612.25052v1",
+      "categories": [
+        "cs.CY",
         "cs.AI",
-        "math.NA",
-        "physics.comp-ph"
-      ],
-      "matched_keywords": [
-        "LLM",
-        "Agent"
-      ]
-    },
-    {
-      "id": "2612.22804v1",
-      "title": "Wealth does not trickle down: a calibrated model of a century of wealth dynamics in the United States and France",
-      "summary": "The United States and France are among the wealthiest nations in the world. Yet wealth concentration, which fell for half a century, has risen again, above all in the United States. We calibrate a wealth-exchange model from statistical physics on their wealth shares from 1913 to 2020, and use it to ask how fast the distribution responds to policy and which forces concentrated wealth. Agents trade in pairs, earn wages and returns, save part of their income and see their assets revalued. Taxes, wages, saving rates and asset prices are taken from data, and eight parameters are fitted with approximate Bayesian computation. The model follows the fall of wealth concentration until 1980 and its rise afterwards. Policy acts at two speeds, fixed by the exchange dynamics, not by the policy itself. After a change, the distribution relaxes in two modes, in both countries: a fast one, within a decade, between the poorer half and the top 10-1%, and a slow one, over a generation, between the middle class and the top 1%. Since 1980, the richer the group, the faster its wealth grew: the poorer half of Americans gained 19%, the richest 0.01% twelvefold. The tide did not lift all boats. Nor did lower top tax rates trickle down. With top taxes protecting the poorer side of each exchange, as the economic evidence suggests, the model finds that the US tax cuts left the poorer half poorer, and that France would have done the same to its own poorer half by copying them. The fall of middle-class saving and the stock-market boom concentrated wealth as much. At the very top, measured effective tax rates reproduce the mid-century compression, but the model keeps the shape of the 1913 tail for a century, while the data change it within twenty years. Models calibrated on data can tell which levers matter and how long they take. They must also say where they fail.",
-      "authors": [
-        "Alejandro M. F. Rivas"
-      ],
-      "published": "2026-12-14T17:56:45Z",
-      "updated": "2026-12-14T17:56:45Z",
-      "url": "http://arxiv.org/abs/2612.22804v1",
-      "categories": [
-        "physics.soc-ph",
-        "cond-mat.stat-mech",
-        "econ.GN"
-      ],
-      "matched_keywords": [
-        "Agent"
-      ]
-    },
-    {
-      "id": "2612.22802v1",
-      "title": "KV-Cheese: Proactive Learned KV Eviction for Long-Horizon Agents",
-      "summary": "In long-horizon tool-using agents, exploratory reasoning and tool observations typically occupy over two-thirds of resident context, exhausting GPU memory and triggering prefix-cache thrashing in local multi-session serving. While architectural compression and quantization reduce per-token KV footprint, attention caches still grow with trajectory length, and training-free eviction heuristics often inflate model turns and tool calls even when final pass rate appears unchanged. We introduce KV-CHEESE, co-designing proactive learned KV eviction with a low-intrusion sparse serving runtime. A lightweight Dual-Delta controller tracks episode history and committed removals in constant-size recurrent memory, while the runtime preserves logical prefix reuse, continues decoding without re-prefill, and asynchronously reclaims freed physical slots. Across SWE-Bench Pro V2 while evicting roughly 60% of the KV cache, KV-CHEESE matches FULL-KV pass rate with modest trajectory overhead, avoiding most of the extra turns, tool calls, and context growth incurred by training-free eviction heuristics. In multi-turn serving, converting evicted KV directly into reusable capacity without re-prefill raises peak throughput by around 40% over an elastically pooled no-eviction baseline, nearly doubling FULL-KV peak throughput, and delivers nearly $3\\times$ higher full-batch solved-task throughput than FULL-KV on Hard-51.",
-      "authors": [
-        "Wenhui Sun",
-        "Ming Zhao",
-        "Jianhua Lu"
-      ],
-      "published": "2026-12-14T17:55:25Z",
-      "updated": "2026-12-14T17:55:25Z",
-      "url": "http://arxiv.org/abs/2612.22802v1",
-      "categories": [
         "cs.CL"
       ],
       "matched_keywords": [
+        "LLM"
+      ]
+    },
+    {
+      "id": "2612.25046v1",
+      "title": "Modeling Interaction-Aware Driving Behavior using Graph-Based Representations and Multi-Agent Reinforcement Learning",
+      "summary": "Modeling the driving behavior of traffic participants in highly interactive traffic situations, such as roundabouts, poses a significant challenge due to the complex interactions and the variety of traffic situations. To address this task, we propose a combination of graph-based representations of the environment with MARL. By utilizing a graph-based representation of the local environment of each vehicle, our approach efficiently accounts for road structures and a varying number of surrounding vehicles interacting with each other. Building upon this representation, MARL enables us to learn a driving policy based on a minimal set of principles: drivers want to move along the road while avoiding collisions and maintaining comfortable accelerations. Sharing the learned policy among all agents allows us to leverage PPO, a policy gradient RL algorithm. To evaluate our proposed model, we conduct experiments in a roundabout scenario from the INTERACTION dataset and compare it to a model learned via BC. The results demonstrate that our proposed model is capable of maneuvering through dense traffic, indicating that our graph-based representation is well suitable for modeling and understanding complex road layouts and interactions between agents.",
+      "authors": [
+        "Fabian Konstantinidis",
+        "Moritz Sackmann",
+        "Ulrich Hofmann",
+        "Christoph Stiller"
+      ],
+      "published": "2026-12-15T18:25:18Z",
+      "updated": "2026-12-15T18:25:18Z",
+      "url": "http://arxiv.org/abs/2612.25046v1",
+      "categories": [
+        "cs.RO"
+      ],
+      "matched_keywords": [
+        "RAG",
         "Agent"
+      ]
+    },
+    {
+      "id": "2612.25039v1",
+      "title": "Lossless Is Not a Benchmark Score: An Occurrence Contract and Storage Audit for Agent Memory",
+      "summary": "A memory plugin inside another agent's harness does not own the transcript: the host replays, retries, merges and restarts it. How can such a plugin show that it loses no message and stores no silent copy? Our answer: against a definition of one message occurrence and an audit of its store against the host's transcript. We give both for LCM-X, our Lossless Context Management (LCM) plugin for Hermes Agent, through v0.30.4. We state the retention half of losslessness as an occurrence contract: each occurrence in the host's transcript is stored, a replay creates none, and doubt favours a marked copy; some cases stay open. Against a stub host, its cases reproduced one known shipped loss: a changed reply without timestamp or message id was not stored. In twelve chats on a real gateway, every final-transcript row had a stored match, but retries, undos and outside deliveries often left visible second copies. A storage audit of v0.30.4 and v0.30.3 printed FAIL on 3 and 2 pairs of rows; a later hand check explained all five, and a log check found a distinct stored match for each of the 932 prompts sent per version in 938 calls. LCM-X's leaderboard rows cannot stand in for that audit: these v0.28.0-era rows ran no compaction and no host ingest path, and test full-text plus vector retrieval over raw messages and a 1,200-character prefix of each session, not LCM. Among reproduced scores, they placed second of 13 on LongMemEval (used in development), led OmniMemEval BEAM by 1.08 and 3.57 points whose uncertainty these data cannot estimate, and placed fifth to eighth on three others; with platform-side answering and scoring and a disclosed local embedder, they placed fourth of 20 and 65th of 89 on two AML Cycle 2 boards. Such scores need care: a text matcher found none of one PersonaMem-v2 category's 509 dev gold turns in the delivered context, and only one is verbatim in the ingested 32k histories.",
+      "authors": [
+        "Andrew Ryan"
+      ],
+      "published": "2026-12-15T18:20:59Z",
+      "updated": "2026-12-15T18:20:59Z",
+      "url": "http://arxiv.org/abs/2612.25039v1",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.IR"
+      ],
+      "matched_keywords": [
+        "RAG",
+        "Agent",
+        "Harness"
+      ]
+    },
+    {
+      "id": "2612.25038v1",
+      "title": "Multi-Agent Zero Trust Framework for Cyber Attacks Detection and Mitigation",
+      "summary": "Zero Trust Architecture (ZTA) requires continuous verification of users, devices, and active sessions to enforce least-privilege access. However, most existing access control approaches evaluate trust only at initial authorization, leaving active sessions vulnerable to post-authentication cyber attacks such as device posture drift, credential cloning, insider command injection, and sensor telemetry fabrication. Extending our prior Agentic-ZTA framework, this paper presents a Retrieval-Augmented Generation (RAG) grounded multi-agent architecture for continuous cyber attack detection and autonomous threat mitigation. A central Policy Engine (PE) agent orchestrates specialized core and supporting LLM agents that continuously monitor live session telemetry, retrieve relevant security policies, system logs, and cyber threat intelligence (CTI), and fuse risk assessments through a confidence-weighted trust algorithm to trigger automated containment actions. We evaluate the framework on a five-zone Internet of Battlefield Things (IoBT) coalition testbed across four MITRE ATT&CK-mapped post-authentication attack scenarios. Across 602 evaluation samples, Agentic-ZTA achieves 95.7% overall detection accuracy, 94.9% precision, 97.7% recall, and a 96.2% F1-score with a 6.9% false positive rate, demonstrating reliable, auditable, and autonomous post-authentication defense.",
+      "authors": [
+        "Shovan Roy",
+        "Lopamudra Praharaj",
+        "Maanak Gupta"
+      ],
+      "published": "2026-12-15T18:20:46Z",
+      "updated": "2026-12-15T18:20:46Z",
+      "url": "http://arxiv.org/abs/2612.25038v1",
+      "categories": [
+        "cs.CR",
+        "cs.AI",
+        "cs.LG",
+        "cs.MA",
+        "cs.NI"
+      ],
+      "matched_keywords": [
+        "LLM",
+        "RAG",
+        "Agent"
+      ]
+    },
+    {
+      "id": "2612.25028v1",
+      "title": "Parameter Sharing Reinforcement Learning for Modeling Multi-Agent Driving Behavior in Roundabout Scenarios",
+      "summary": "Modeling other drivers' behavior in highly interactive traffic situations, such as roundabouts, is a challenging task. We address this task using a MARL approach that learns a driving policy based on a minimal set of assumptions: drivers want to move forward and avoid collisions while maintaining low accelerations. Each agent's actions depend only on his observation of the local environment; no explicit communication between agents is possible. In order to teach the agents to safely interact with each other, and for example, respect right-of-way rules, we use parameter sharing: During training all vehicles are controlled by the same policy and the aggregated experiences are used to improve the policy. Moreover, parameter sharing enables us to use the efficient SAC algorithm for training. The approach is evaluated in a roundabout setting with different traffic densities. Furthermore, the ability of the model to generalize is assessed in an untrained roundabout. In both settings, success rates above 97% demonstrate that a safe and transferable policy is learned.",
+      "authors": [
+        "Fabian Konstantinidis",
+        "Moritz Sackmann",
+        "Oliver De Candido",
+        "Ulrich Hofmann",
+        "Jörn Thielecke"
+      ],
+      "published": "2026-12-15T18:16:01Z",
+      "updated": "2026-12-15T18:16:01Z",
+      "url": "http://arxiv.org/abs/2612.25028v1",
+      "categories": [
+        "cs.RO"
+      ],
+      "matched_keywords": [
+        "Agent"
+      ]
+    },
+    {
+      "id": "2612.24990v1",
+      "title": "Weight-Space In-Context Reinforcement Learning",
+      "summary": "Supervised in-context reinforcement learning (ICRL) agents--such as Algorithm Distillation (AD), Decision-Pretrained Transformers (DPT), and Recurrent Algorithm Distillation (RAD)--invoke a sequence model at every control step, even when consecutive actions rely on the same task information. We ask what happens when a context model trained purely on offline action trajectories produces an executable policy in weight space rather than a single action, and how long that policy can act independently between refreshes. In Weight-Space In-Context Reinforcement Learning, a frozen experience encoder maps raw interaction history (s,a,r) into the parameters of a lightweight native MLP policy--unifying Folded Concat, Foldable FiLM, and Residual Full-Weight Linear Hypernetworks without critics or saved teacher weights. Across 135 sealed unseen tasks in three continuous-control suites (5 meta-seeds), Periodic FiLM outperforms matched Action-DPT while achieving 47x-60x faster serial control (24x-44x including simulation), and also exceeds Streaming DPT, RAD (32x-38x faster serial control), Action-AD, and multi-task BC; on Meta-World ML1 reach-v3 (50 unseen goals), Frozen FiLM reaches 53.0% success versus 37.7% for RAD and 32.3% for DPT. We further uncover two surprising empirical phenomena: (i) optimal refresh frequency reverses across regimes--a single update suffices on stationary HalfCheetah-Dynamics, whereas frequent updates are vital for sparse-reward exploration; and (ii) Offline Likelihood-Control Misalignment, whereby standard validation-NLL checkpoint selection reverses the ranking between a full-weight generator and Action-DPT on HalfCheetah-Velocity. Finally, generated native policies initialize unmodified online PPO directly with zero extra distillation, beating post-hoc DPT distillation on all four continuation suites.",
+      "authors": [
+        "Dan Qiao"
+      ],
+      "published": "2026-12-15T17:55:45Z",
+      "updated": "2026-12-15T17:55:45Z",
+      "url": "http://arxiv.org/abs/2612.24990v1",
+      "categories": [
+        "cs.LG",
+        "cs.RO"
+      ],
+      "matched_keywords": [
+        "Agent"
+      ]
+    },
+    {
+      "id": "2612.24982v1",
+      "title": "Mixed-Dimensional Graph Coordination for Resource-Constrained Ground-Aerial Agricultural Teams",
+      "summary": "This paper presents a mixed-dimensional graph-based mission coordination framework for heterogeneous ground-aerial robot teams which performing energy- and payload-constrained agricultural field operations. First, The workspace is represented as a labeled metric graph and connector route nodes in a common planning state. Then, a centralized mission coordinator screens feasible service nodes using battery reserve and payload constraints as well as assigning graph partitions to active robots. It selects prioritized service targets, extracts graph prefixes along shortest paths, and interfaces these prefixes with ground and aerial graph corridor execution models. The framework also considers service dwell times, spray payload depletion and refill, battery discharge and charging, sortie limits, along with deterministic mode transitions among service, return, and charge states. Shortest paths are then passed to an agent-wise model predictive control (MPC) interface for the ground and aerial robots. The results demonstrate that the proposed framework can effectively coordinate heterogeneous agricultural robot teams while remaining suitable for mission-level planning in real time.",
+      "authors": [
+        "Sajad Ahmadi",
+        "Javad Mohammadpour Velni"
+      ],
+      "published": "2026-12-15T17:50:48Z",
+      "updated": "2026-12-15T17:50:48Z",
+      "url": "http://arxiv.org/abs/2612.24982v1",
+      "categories": [
+        "cs.RO",
+        "cs.MA",
+        "eess.SY"
+      ],
+      "matched_keywords": [
+        "Agent"
+      ]
+    },
+    {
+      "id": "2612.24976v1",
+      "title": "Beyond Stateless Composition: Disentangling Interface Compliance and Stateful Transfer in Cyclic Control Code Generation",
+      "summary": "Programmable logic controllers execute deterministic 10 ms scan loops in which persistent state latches carry physical interlocks, retry counters, and safety lockouts across cycles. Evaluating 29 model, post-training, and serving configurations over 1,150 Structured Text tasks and 743,687 native scan cycles uncovers two measurement illusions in executable code benchmarks. First, rigid entry-symbol matching masks intact stateful logic behind zero-score compile failures: binding the harness caller to the declared block symbol lifts GLM-5.3-FP8 from 47.3% to 97.3% and Kimi-K2.7-Code from 0.7% to 74.0% on stateful fault recovery at zero code edits. Second, matched full-parameter 7B post-training via execution-reward policy optimization and privileged-reference self-distillation exposes a stark compositional mirage: PLC-RL surges from 66.8% to 91.0% across 1,000 tasks composing 55 unseen primitive pairs, yet stalls at 2.8% on 150 stateful recovery tasks due to cross-scan latch resets and premature lockout exits. Naive task-count pooling still ranks PLC-RL at 79.5% above Qwen3.8-27B at 77.5%, obscuring an 82.6% versus 2.8% stateful gap.",
+      "authors": [
+        "Wei Zhang",
+        "Jian Yang",
+        "Mu Li",
+        "Yuanbo Wang",
+        "Aishan Liu"
+      ],
+      "published": "2026-12-15T17:48:49Z",
+      "updated": "2026-12-15T17:48:49Z",
+      "url": "http://arxiv.org/abs/2612.24976v1",
+      "categories": [
+        "cs.SE"
+      ],
+      "matched_keywords": [
+        "RAG",
+        "Harness"
       ]
     }
   ]
