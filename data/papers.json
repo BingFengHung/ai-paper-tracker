@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T04:42:13.372496+00:00",
+  "updated_at": "2026-12-22T18:26:37.431965+00:00",
   "keywords": [
     "LLM",
     "RAG",
@@ -9,254 +9,21 @@
   "total": 20,
   "papers": [
     {
-      "id": "2612.31368v1",
-      "title": "A Graded Delegation Architecture for Agentic Commerce",
-      "summary": "Consumer agentic commerce places an autonomous agent between a person and an irreversible payment. Deployments that differ widely in financial exposure are described with one word, although the difference that matters lies in what the surrounding system will let the model commit. We derive an architecture for graded delegation. A deployment is located by three observable axes: decision authority, execution autonomy, and exception authority. The axes order deployments only partially, so two configurations that delegate more control on different axes remain incomparable; six canonical profiles mark recognizable points in that space. We develop three results over this model. First, a policy layer can be built that binds the human principal as well as the agent: widening is allowed only on a governance channel with a deliberate delay and an out-of-band authenticator, which bounds what an adversary obtains by deceiving the principal for less than that delay. Second, a delegation level can be stated as a conjunction of predicates over an issued token and a decision record, so that an auditor decides a level claim by issuing requests, reading logs, and injecting a deviation, against an operator that runs the code it publishes. Third, exception authority bounds the remedies admissible after an irreversible commitment independently of the bound on ordinary action; no single autonomy parameter orders the two. The design is derived one constraint at a time, each stated with the requirement it satisfies and the quality attribute it degrades. A testbed implementing the design certifies level claims, injects outages and deviations, measures the cost of enforcement, and compares four agent arms under live models.",
+      "id": "2612.35524v1",
+      "title": "Omni-Agent: Harnessing Agents for Any Modality",
+      "summary": "The data that people and instruments produce extend far beyond text, images, audio and video: medical volumes, physiological and seismic signals, radar, 3D scans, and their combinations. Native omni-modal models ingest only 15 of the 126 modalities in the atlas we compile, and coding agents open almost any file yet often misread its content. We present Omni-Agent, an open-source agent harness that lets any LLM perceive, understand and reason over arbitrary modalities without training. It builds on one observation: modalities form an open set, whereas the data forms that carry them are closed. Its Sense layer attaches perception operators to eleven such forms; they verify on the bytes how a file is decoded and read its content from coarse to fine. Its Mind layer solves each question along independent trajectories and, wherever these disagree, measures the files again. We score perception and answers separately on ten backbones, three GPT models and seven open-weight models from 9B to 552B parameters. Over a tools-only agent, Omni-Agent improves perception on hard tasks by 10.1 points and overall answer accuracy by 8.8 points on average, with gains on every backbone. With GPT-6.2-sol it reaches 98.1% perception accuracy and surpasses Claude Code with Claude Opus 5 by 12.5 points on hard tasks.",
       "authors": [
-        "Chi-Jen Wu",
-        "Yun-Chien Lin",
-        "Ying-Hsin Lu",
-        "Yi-Hsuan Wang"
+        "Hao Fei",
+        "Mingyang Hao",
+        "Tianjie Ju",
+        "Bobo Li",
+        "Shengqiong Wu"
       ],
-      "published": "2026-12-20T11:42:11Z",
-      "updated": "2026-12-20T11:42:11Z",
-      "url": "http://arxiv.org/abs/2612.31368v1",
-      "categories": [
-        "cs.MA",
-        "cs.AI"
-      ],
-      "matched_keywords": [
-        "Agent"
-      ]
-    },
-    {
-      "id": "2612.33110v1",
-      "title": "Measuring and Explaining the Detection Boundary of Static Security Analysis for Model Context Protocol Servers: A Mutation-Based Study",
-      "summary": "Static security analyzers are the first automated line of defense for Model Context Protocol (MCP) servers, yet their value has not been measured against controlled ground truth. We present muMCP, a mutation-based framework in which a 30-operator catalog injects single-site security-property violations into MCP servers, a five-gate runtime Security Oracle proves each violation on an independent evidence channel, and a strict attribution protocol scores each analyzer on the same corpus. On a synthetic development corpus, a seven-analyzer battery detects 20.4% of 49 primary mutants; on a held-out corpus of 52 oracle-validated mutants on 11 real servers from 7 independent projects, the same battery detects none (exact CI [0.0, 6.8]), and the zero survives every attribution policy, rescan, and control. We then add the two missing capabilities: a 12-rule MCP-aware Semgrep pack and a 13-query CodeQL pack with interfile taint and dead-guard queries. On the same mutants the union detects 14 (26.9%, exact McNemar p=1.22e-4); the delta is carried by the syntactic arm alone and may be optimistic, since the instruments and the mutants share authors. Yet all 14 detections carry one syntactic residue, the capability-verified taint queries contribute zero strict detections, and residue-free violations cross every measured instrument; a controlled representation-change experiment reproduces the split causally. The boundary is representational, not merely evidential: on this corpus, the evaluated analyzers recognize code-level residues of broken controls rather than the violated security properties themselves. Complementary studies (LLM-based mutant generation, no novel weakness class; a schema-pinning defense on a 45-event drift corpus) and an OWASP MCP Top 10 mapping bound the framework's reach. All operators, mutants, oracle evidence, instruments, and raw outputs are publicly released.",
-      "authors": [
-        "Farid Feyzi",
-        "Elaheh Moharamkhani",
-        "Hirad Azarnoush"
-      ],
-      "published": "2026-12-20T10:36:49Z",
-      "updated": "2026-12-20T10:36:49Z",
-      "url": "http://arxiv.org/abs/2612.33110v1",
-      "categories": [
-        "cs.CR"
-      ],
-      "matched_keywords": [
-        "LLM"
-      ]
-    },
-    {
-      "id": "2612.33100v1",
-      "title": "ScenePress: Fast, Low-Cost, Simulation-Ready Indoor Worlds from Lightweight LLMs",
-      "summary": "Robot policies need varied indoor worlds for training and unfamiliar layouts for testing. For a kitchen retrieval task, each new layout must still have doors that open and shelves that hold graspable objects. The cost and time of building each world limit the range of settings a policy can encounter. To control scene-authoring costs, ScenePress supports lightweight language models through either low-cost APIs or self-hosted open-weight deployments. Both use the same harness to turn prompts into simulation-ready indoor scenes. The model chooses the furnishings and describes their appearance, supports and spatial relations in a high-level language. These relations narrow the search for poses so a CPU compiler can quickly lay out the room. When a placement fails a check, the compiler reports the violated rule and can return a tested edit at the responsible source line. In PartKit, a lightweight model turns an asset description into a retrieval query, selects a program and sets dimensions, style and part counts. The program builds the visible parts, joints and interior supports from these shared settings. We generate settings ranging from homes to pharmacies and robotics labs. On seven household prompts, median generation time was 7.5 minutes and mean online cost was $0.16 per scene. We further validate the generated scenes through robot task execution in simulation, demonstrating their utility as interactive environments for embodied agents. The source code is available at https://github.com/VAST-AI-Research/ScenePress.",
-      "authors": [
-        "Yi-Hua Huang",
-        "Yuting He",
-        "Ziyi Yang",
-        "Mingxian Lin",
-        "Zi-Xin Zou"
-      ],
-      "published": "2026-12-20T10:22:09Z",
-      "updated": "2026-12-20T10:22:09Z",
-      "url": "http://arxiv.org/abs/2612.33100v1",
+      "published": "2026-12-21T18:59:52Z",
+      "updated": "2026-12-21T18:59:52Z",
+      "url": "http://arxiv.org/abs/2612.35524v1",
       "categories": [
         "cs.CV"
-      ],
-      "matched_keywords": [
-        "LLM",
-        "Agent",
-        "Harness"
-      ]
-    },
-    {
-      "id": "2612.33092v1",
-      "title": "The Dividing-the-Pie Order",
-      "summary": "We introduce a new stochastic order, which characterizes universal improvements in problems in which a principal distributes rewards from a common pool. For moral hazard in teams, the order ranks monitoring structures; for allocation or procurement with verification, exogenous information structures about agents' types; and for production with a common resource, vectors of (expected) returns. This ``dividing-the-pie'' order is strictly weaker than the lower orthant order and the increasing convex order, and, for fixed equal marginals, is strictly weaker than the reversed supermodular or concordance orders.",
-      "authors": [
-        "Mark Whitmeyer",
-        "Zibo Zhao"
-      ],
-      "published": "2026-12-20T10:15:49Z",
-      "updated": "2026-12-20T10:15:49Z",
-      "url": "http://arxiv.org/abs/2612.33092v1",
-      "categories": [
-        "econ.TH",
-        "econ.EM"
-      ],
-      "matched_keywords": [
-        "Agent"
-      ]
-    },
-    {
-      "id": "2612.33081v1",
-      "title": "Information compartmentalization and decision-process modeling in a multi-agent organizational simulation",
-      "summary": "We simulate a team deciding which business opportunities to pursue. With full information the five roles use either uniform weights (A) or role-specific weights (B). In C, specialists receive noisy estimates of hidden attributes and may request information. Our correction lowers mean gross margin at positive competition levels and reverses its slope. With capped linear scoring at the default cutoff, A earns the most net revenue and pursues more deals. Who may request information at a tie can reverse the B and C ranking. After initial mismatches a source-informed simulator reproduces nine original and composite means at the available precision. Its factorial analysis shows that the margin change alone lowers revenue while both composite revisions raise it. In one revision no pairwise difference meets the adjusted threshold. In the other the largest detected gap is about 0.11% of mean revenue. With twenty attributes, C has the highest mean discounted net profit under both margin laws. Under decreasing margins, the 95% confidence interval for C's mean profit includes zero. Several rules change together. These results do not establish a general advantage for restricting access.",
-      "authors": [
-        "Mehdi Bozzo-Rey",
-        "Samprit Ghosh",
-        "Tymofii Kargin",
-        "Prangya Parida",
-        "Reza Sadoughian"
-      ],
-      "published": "2026-12-20T09:59:10Z",
-      "updated": "2026-12-20T09:59:10Z",
-      "url": "http://arxiv.org/abs/2612.33081v1",
-      "categories": [
-        "cs.MA",
-        "econ.GN",
-        "math.OC"
-      ],
-      "matched_keywords": [
-        "Agent"
-      ]
-    },
-    {
-      "id": "2612.33079v1",
-      "title": "How Much Is Inferred? Measuring Lexically-Grounded Inferential Distance in Datasets and Models",
-      "summary": "While much prior work involving the textual entailment relation between pairs of texts focuses on recognizing its existence, or generating texts that satisfy it, little attention has been given to measuring the semantic gap between the entailing and entailed texts. In this work, we introduce inferential distance, a discrete, lexically grounded metric that quantifies the amount of newly inferred content introduced in a hypothesis relative to its premise. Based on quantifying lexically-novel \"atomic\" information units, our framework also includes an informative typology that classifies inferences into paraphrase, common-sense reasoning, and specialized knowledge. We further propose an LLM-based pipeline for automatically computing inferential distance and classifying inference types, and validate its reliability against human judgments. Through evaluation across Natural Language Inference and abstractive summarization benchmarks, we show that inferential distance serves as a powerful diagnostic tool that captures intrinsic dataset difficulty. Furthermore, in entailment tasks models miss more valid entailments as inferential distance grows. In text generation settings models exhibit lower levels of abstraction than gold references.",
-      "authors": [
-        "Ohad Rozen",
-        "Arie Cattan",
-        "Ido Dagan"
-      ],
-      "published": "2026-12-20T09:57:28Z",
-      "updated": "2026-12-20T09:57:28Z",
-      "url": "http://arxiv.org/abs/2612.33079v1",
-      "categories": [
-        "cs.CL"
-      ],
-      "matched_keywords": [
-        "LLM"
-      ]
-    },
-    {
-      "id": "2612.33075v1",
-      "title": "Understanding the \"Recursive\" in Recursive Self-Improvement: Lessons from Automated Kernel Optimization",
-      "summary": "Coding agents plateau in local optima during kernel optimization because successive edits tune around an unchanged hardware bottleneck. Recursive self-improvement asks whether execution experience can improve not only the target kernel, but also the optimizer guiding future searches -- and help construct stronger successor optimizers. We introduce RSI-Kernel, a two-loop AI accelerator kernel optimization framework decoupling the accepted kernel, structured mechanism evidence, and conditional search policy: its inner loop runs evidence-guided refinement, while its outer loop distills reusable rules and initializes successor updates from learned parent policies. Charging policy learning upfront ($\\approx 16$M tokens), RSI-Kernel beats strong coding agents on QuantMatmul (+3.01 benchmark points over persistent Codex CLI, +4.07 over native /goal) and lifts a held-out fused add-norm-quant operator by +4.27 points over an unlearned policy. Scaling search to 500 versions on blockwise 4-bit weight matmul uncovers 15 late promotions beyond v64 (+10.19 points; $2.42$-$2.60\\times$ geometric-mean speedup), while explicit rules cut plateau-escape cost by $6\\times$. In a fully measured DepthwiseConv2D run, inheriting a learned parent beats rewriting from scratch under identical feedback (+0.60 pts, 10% fewer tokens); on Kimi Delta Attention (KDA) kernels under real serving workloads, segment-parallel recurrence, block-solve decomposition, and on-chip reuse accelerate the standalone operator by $1.53\\times$ and full-model KDA core by $1.41$-$1.51\\times$.",
-      "authors": [
-        "Chenxu Zhang",
-        "Jianchao Tan",
-        "Jiayu Qin",
-        "Pingwei Sun",
-        "Zixu Jiang"
-      ],
-      "published": "2026-12-20T09:51:21Z",
-      "updated": "2026-12-20T09:51:21Z",
-      "url": "http://arxiv.org/abs/2612.33075v1",
-      "categories": [
-        "cs.LG",
-        "cs.AI"
-      ],
-      "matched_keywords": [
-        "Agent"
-      ]
-    },
-    {
-      "id": "2612.33073v1",
-      "title": "QFEA-Bench: Benchmarking LLM-Based Agents on Repo-Level Quantum Feature Implementation",
-      "summary": "LLM-based coding agents show promise for addressing the growing demand for quantum software features. However, benchmarks for evaluating repository-level quantum feature implementation remain limited. A central requirement is cross-component quantum semantic preservation: maintaining the physical meaning of quantum quantities across repository components and representation changes. We introduce QFEA-Bench, comprising 117 real feature requests from 11 quantum repositories, with reproducible Docker environments and executable tests covering quantum semantics, classical behavior, and interface contracts. Across three agents and five LLMs, the best setting resolves 59.0% of instances, requiring patches from all three independent agent runs to pass all selected tests. Resolution rates decrease for tasks with larger patches and greater dependence on quantum-domain reasoning. Analysis of 1,617 annotated test cases reveals that quantum-semantic tests have the lowest pooled F2P+P2P pass rates across agents. Tasks with quantum-semantic fail-to-pass tests are resolved less often than those without them (27.0% versus 52.1%). Among quantum-semantic categories, Application Semantics has the lowest test pass rates. We further inspect agent-submitted patches for all 38 instances unresolved across all settings and annotate the implementation defects underlying 1,907 failure observations across 280 test cases. Contract implementation is the most frequent root cause across the three main constraint categories. Within Application Semantics, representation conversion ranks second (31.3%). These findings highlight a central challenge for coding agents: translating mathematical results into the quantum representations required by applications while preserving their physical meaning across repository components.",
-      "authors": [
-        "Yasai Shi",
-        "Xiangxin Meng",
-        "Dihao Fan",
-        "Hongwei Yu",
-        "Minghui Chu"
-      ],
-      "published": "2026-12-20T09:49:49Z",
-      "updated": "2026-12-20T09:49:49Z",
-      "url": "http://arxiv.org/abs/2612.33073v1",
-      "categories": [
-        "cs.SE"
-      ],
-      "matched_keywords": [
-        "LLM",
-        "Agent"
-      ]
-    },
-    {
-      "id": "2612.33064v1",
-      "title": "GenEAES: A Framework for Generative Explainable Essay Scoring using Reinforcement Learning",
-      "summary": "Automated Essay Scoring (AES) systems typically provide numerical scores without explaining the score or how a student can improve. Although LLMs can generate feedback, prompting large models is costly, while supervised distillation mainly teaches smaller models to imitate fixed demonstrations. We propose GenEAES, a reinforcement learning framework for cross-prompt trait scoring that trains a small LLM to jointly generate feedback and predict a trait score. The model is warm-started through supervised fine-tuning on teacher-generated demonstrations and then optimized with DAPO using rewards for exact and graded scoring accuracy, and feedback quality assessed through rubric-specific and trait-generic checklists. We evaluate the framework on Arabic AES for the development and mechanics traits, achieving state-of-the-art performance on development and competitive performance on mechanics, while generating rubric-grounded feedback.",
-      "authors": [
-        "Marwan Sayed",
-        "Sohaila Eltanbouly",
-        "Tamer Elsayed"
-      ],
-      "published": "2026-12-20T09:32:03Z",
-      "updated": "2026-12-20T09:32:03Z",
-      "url": "http://arxiv.org/abs/2612.33064v1",
-      "categories": [
-        "cs.CL"
-      ],
-      "matched_keywords": [
-        "LLM"
-      ]
-    },
-    {
-      "id": "2612.33059v1",
-      "title": "Co-Founding with AI: A Longitudinal Study of LLM-Supported Entrepreneurial Decision Making During E-Commerce Launch",
-      "summary": "Large language models are becoming ongoing partners in entrepreneurial work, yet little is known about how entrepreneurs make decisions with them over time. We conducted a 90-day diary study with 15 experienced e-commerce entrepreneurs who launched new e-commerce ventures with an AI co-founder. Our findings characterize the decisions entrepreneurs made, the resources that informed those decisions, when they retained or delegated decision authority, and how decision-making work was divided between entrepreneur and AI. Building on these findings, we identify challenges in automating entrepreneurial decision making, including physical understanding, social capital and participation, missing context, and risks involving reputation, money, and personal values. We propose a design space of agentic e-commerce systems along two dimensions: degree of automation and business focus. The design space highlights challenges and research opportunities across founder-focused vs product-focused ventures, and across autonomous vs assisted systems.",
-      "authors": [
-        "Po-Ming Law",
-        "Junze Li",
-        "Weizhi Li",
-        "Arpit Narechania"
-      ],
-      "published": "2026-12-20T09:24:55Z",
-      "updated": "2026-12-20T09:24:55Z",
-      "url": "http://arxiv.org/abs/2612.33059v1",
-      "categories": [
-        "cs.HC"
-      ],
-      "matched_keywords": [
-        "LLM",
-        "Agent"
-      ]
-    },
-    {
-      "id": "2612.33056v1",
-      "title": "Choose Your Moment: Selective Evolution of LLM Agents via Latent Reasoning Dynamics",
-      "summary": "Long-horizon LLM agents can continually improve by consolidating accumulated experience into their model parameters, yet indiscriminate updating is neither necessary nor always beneficial. Frequent updates incur substantial training costs and may overfit transient experience or interfere with previously acquired capabilities, whereas delayed updates can force agents to repeatedly reconstruct reasoning patterns that could have been internalized. This raises a key question for self-evolving agents: \\textit{when is model evolution actually worthwhile?} In this paper, we study this problem through the lens of latent reasoning dynamics and introduce \\textsc{Latch}, a selective evolution framework that encodes \\underline{lat}ent reasoning traje\\underline{c}tories and extracts deep-to-s\\underline{h}allow reasoning corrections. We further characterize whether these corrections are locally realizable by a shared parameter change and remain consistent across past queries, providing evidence of whether the accumulated reasoning patterns can be jointly internalized. These signals are then used to predict the finite-horizon advantage of updating immediately over waiting, supervised by paired update--wait rollouts that measure downstream task performance and capability retention. For evolution steps predicted to be worthwhile, we perform on-policy self-distillation, using a frozen deeper reasoning path to supervise the current shallow model on student-generated prefixes while using experience replay to mitigate degradation of prior capabilities. Experiments across long-horizon benchmarks demonstrate consistent improvements in cumulative task utility and capability retention with reduced update overhead.",
-      "authors": [
-        "Wenhao Yuan",
-        "Chenchen Lin",
-        "Jian Chen",
-        "Jinfeng Xu",
-        "Shujie Li"
-      ],
-      "published": "2026-12-20T09:22:23Z",
-      "updated": "2026-12-20T09:22:23Z",
-      "url": "http://arxiv.org/abs/2612.33056v1",
-      "categories": [
-        "cs.AI",
-        "cs.LG",
-        "cs.SE"
-      ],
-      "matched_keywords": [
-        "LLM",
-        "Agent"
-      ]
-    },
-    {
-      "id": "2612.33053v1",
-      "title": "From Failures to Evolution: Behavioral Rubrics for Self-Evolving Agent Harnesses",
-      "summary": "Large language model (LLM) agents increasingly rely on external agent harnesses that manage context, tools, and execution strategies beyond the underlying model. Automated harness evolution offers a practical path toward recursive self-improvement (RSI) for self-evolving agents, continually enhancing agent capabilities without updating model parameters. Although existing approaches leverage execution evidence and structured feedback to iteratively modify agent systems, they typically lack an intermediate behavioral specification that separates what the agent should do from how the harness realizes it. Such a specification should capture desired behaviors, applicable contexts, and boundary constraints while remaining independent of specific harness implementations. We propose rubric-guided harness evolution (RHE), which introduces behavioral rubrics as an implementation-agnostic interface between execution evidence and harness modifications. By decoupling behavioral objectives from concrete harness realizations across prompts, memory, tools, and middleware, a single rubric can guide diverse implementations of the same behavioral requirement. A hierarchical experience memory further preserves the provenance among execution evidence, behavioral rubrics, and historical realizations, enabling continual reuse across evolution iterations. We evaluate RHE on SWE-bench Verified and AppWorld across three backbone models, where it consistently outperforms existing harness-evolution and experience-based self-improvement methods. Cross-environment transfer experiments further show that behavioral rubrics discovered on SWE-bench Verified transfer effectively to AppWorld, demonstrating that behavioral rubrics enable generalizable harness evolution for self-evolving agents beyond trajectory-specific optimization.",
-      "authors": [
-        "Ruishan Fang",
-        "Xin Ye",
-        "Huaisheng Zhu",
-        "Bowen Ding",
-        "Jingang Wang"
-      ],
-      "published": "2026-12-20T09:15:14Z",
-      "updated": "2026-12-20T09:15:14Z",
-      "url": "http://arxiv.org/abs/2612.33053v1",
-      "categories": [
-        "cs.AI",
-        "cs.SE"
       ],
       "matched_keywords": [
         "LLM",
@@ -266,37 +33,19 @@
       ]
     },
     {
-      "id": "2612.33050v1",
-      "title": "FisherAcc: Minute-Scale Full-Parameter Empirical Fisher Eigenspaces for 550B LLMs",
-      "summary": "Recent work shows that the leading eigenspace of the full-parameter empirical Fisher matrix captures the steepest cross-layer update directions in large language models, enabling mechanistic curvature diagnosis and reinforcement-learning-free (RL-free) static weight editing. On half-trillion-parameter (550B) sparse Mixture-of-Experts (MoE) models, however, conventional iterative eigensolvers that preserve cross-layer coupling must repeatedly sweep all parameters and maintain tens of terabytes of Krylov basis vectors, resulting in out-of-memory (OOM) failures or multi-day runtimes. Because the empirical Fisher matrix exhibits an extremely tall-and-thin low-rank dual structure and concentrates its dominant spectral energy in a small subset of shared parameters, we propose FisherAcc, an algorithm--system co-design framework. Algorithmically, FisherAcc uses single-pass dual lifting to compress repeated full-parameter weight-gradient backpropagation down to a single pass, and introduces MoE split-rank lifting to cut routed-expert outer-product compute and temporary shard volume by 40%. At the system level, built around this sole multi-direction streaming backward pass, FisherAcc coordinates static reuse with four-tier storage, on-chip fused kernels, a five-track asynchronous pipeline with on-demand persistence, and swapless multi-NUMA host page-table governance. On Ascend 910B clusters, FisherAcc completes full-parameter decomposition across five architectures from 0.6B to 550B in 1.48--18.1 minutes. On 0.6B--35B models it delivers 36.6x--145x speedups over naive exact baselines; previously OOM 284B and 550B models finish in 7.85 and 18.1 minutes on 32 NPUs (full-parameter FP64 minimum principal-angle cosine 0.9994 against the synchronous reference), bringing half-trillion-scale second-order geometry into same-day multi-round iteration.",
+      "id": "2612.35519v1",
+      "title": "OmegaLoop: Towards Scalable Deep Looping in Language Models",
+      "summary": "Looped Transformers increase the effective depth of large language models (LLMs) without adding parameters. Although prior work has shown promising results, loop depth (i.e., the number of iterations) has not yet proven to be a reliable and efficient scaling axis for LLMs. Controlled studies show that gains from additional loops diminish rapidly, whereas decoding latency grows roughly linearly with loop depth. For looping to scale efficiently, each additional loop should reliably improve accuracy without incurring excessive latency. To address these challenges, we introduce OmegaLoop, a unified recipe for training looped LLMs. OmegaLoop is built on the insight that intermediate states across loops can not only lay the foundation for progressively accurate predictions, but also be reused to accelerate decoding. To support incremental refinement across loops while keeping cross-loop transitions lightweight for decoding acceleration, we propose Cross-Loop Residual (CLR) updates, which extend standard pre-norm residuals across loops via an identity residual stream. We complement CLR with a Stochastic Loop Training strategy that distributes supervision across all loop depths within each batch, encouraging monotonic accuracy gains as depth increases. Together, these techniques enable an Aggressive Speculative Decoding (ASD) scheme in which shallow loops serve as early verifiers to guide subsequent drafting. To further reduce decoding latency, we introduce Shift-Residual Parallel (SRP) decoding, which extends CLR with the token-shifting mechanism of the Parallel Loop Transformer. SRP preserves parallel efficiency while matching the prediction quality of sequential looping. We validate OmegaLoop on a mixture-of-experts (MoE) model with 4.8B total and 0.46B active parameters pretrained on 100B tokens, and justify our design choices through extensive ablation studies.",
       "authors": [
-        "Qihong Lin",
-        "Jiang Liu",
-        "Zhi Zhou",
-        "Huabing Yan"
+        "Jingbo Zhou",
+        "Huan Ma",
+        "Xinjiang Lu",
+        "Yihao Lv",
+        "Zhenghai Chen"
       ],
-      "published": "2026-12-20T09:12:42Z",
-      "updated": "2026-12-20T09:12:42Z",
-      "url": "http://arxiv.org/abs/2612.33050v1",
-      "categories": [
-        "cs.LG"
-      ],
-      "matched_keywords": [
-        "LLM",
-        "RAG"
-      ]
-    },
-    {
-      "id": "2612.33043v1",
-      "title": "Efficient Calibration via Rejection Sampling",
-      "summary": "*Exponential Tilting* (ET) is a classical technique for model calibration, alignment and reward maximization. For a given statistic (reward) function $f$, ET transforms a base model distribution $Q$ via the multiplicative update rule $Q^α\\propto Q\\cdot \\exp(α\\cdot f)$. Braverman et al. (ICML 2020) showed that fitting $α$ to minimize cross-entropy loss against some reference distribution, ensures the tilted model does not lose quality, while maximizing the *average* value of $f$. Unfortunately, ET has a prohibitive computational cost of computing the normalizing partition function, requiring multiple forward passes to evaluate $f$ on the full support of tokens, which renders this technique impractical in the auto-regressive LLM setup. We propose a natural, highly efficient algorithm for implicitly sampling from the tilted distribution via rejection-sampling, which dramatically reduces the query access to the tilted model and avoids computing the normalizing partition function altogether. We demonstrate the efficiency of our technique in theory and practice, by analyzing the expected query count and upper bounding it in terms of the cross-entropy distance to the base model and the ``variance\" of $f$. We then corroborate our bounds on small-size LLMs (Qwen2.5, Qwen3 and SmolLM3), applying our approach to the substantive case study of *entropy calibration* of LLMs (Cao et al., NeurIPS 2025). Our experiments show improvement in entropy miscalibration in base models, while incurring 10--30\\% additional sampling attempts due to rejections. Our bounds predict that this overhead decreases as models become more capable.",
-      "authors": [
-        "Yahel Uffenheimer",
-        "Omri Weinstein"
-      ],
-      "published": "2026-12-20T09:07:22Z",
-      "updated": "2026-12-20T09:07:22Z",
-      "url": "http://arxiv.org/abs/2612.33043v1",
+      "published": "2026-12-21T18:59:27Z",
+      "updated": "2026-12-21T18:59:27Z",
+      "url": "http://arxiv.org/abs/2612.35519v1",
       "categories": [
         "cs.LG",
         "cs.AI"
@@ -307,38 +56,21 @@
       ]
     },
     {
-      "id": "2612.33042v1",
-      "title": "CryptoCTBench: Can LLMs Write Correct, Constant-Time Cryptography? Evidence from ML-KEM and Ascon",
-      "summary": "Large language models now generate cryptographic code, and NIST has standardized the post-quantum ML-KEM as FIPS 203 and the lightweight Ascon as SP 800-232, replacing the round-three Kyber and Ascon v1.2 submissions. With CryptoCTBench, a benchmark for LLM-generated implementations of both standards, we ask whether models implement the superseded versions, whether their correct code is constant-time on the processors it targets, whether prompting helps, and whether a passing self-test can hide a broken cipher. In short, the flagship models mostly write correct code, but correct is not the same as constant-time. We collected 780 generations of C code for Ascon-AEAD128 and ML-KEM-768 from 13 model entries under 3 prompt conditions, tested them against pinned vectors of both versions and for silent breakage, and checked the correct ones for divides on secret data per target, Valgrind taint and emulated Cortex-M0 cycle counts. The flagship models, chosen before the run, passed every official vector in 17 to 20 of 20 zero-shot samples, and none of the 556 samples that built and ran consistently implemented a superseded version. On an emulated Cortex-M0, 48.8% of the correct ML-KEM samples (-Os builds) had an input-dependent cycle count, and a rule for division on secret data found a divide that the Cortex-M0 keeps even at -O2 in 46.3% of them, where gcc on x86-64 keeps 1.7%; at -Os x86-64 keeps one in 52.9%. In the models that rarely wrote correct code, a passing self-test meant little: every sample of gpt-oss-120b and GPT-4o that passed its own test fails the official vectors, and 14 of gpt-oss-120b's 18 and 13 of GPT-4o's 13 such samples carry a breakage flag. We release the harness, prompts and data as CryptoCTBench, with the generated code marked as insecure.",
+      "id": "2612.35516v1",
+      "title": "Agentic Nanoindentation",
+      "summary": "Large language model (LLM) agents now operate laboratory instruments, extending self-driving laboratories from closed-loop Bayesian optimization toward hypothesis-driven autonomous experimentation. We apply this capability to nanoindentation, where material hardness and modulus can be extracted by Oliver-Pharr analysis from every load-displacement curve, even when pile-up, thermal drift, indentation size effects, or spatial heterogeneity confound interpretation. We develop an agentic nanoindenter in which an LLM agent plans, executes, and analyzes campaigns on a Bruker TI 990 through the open-source Atlas harness. We evaluate four open-weight and proprietary LLMs on seven emulator-based benchmarks, including negative controls. Enabling reasoning increases correct answers for every model, primarily by changing the measurement strategy (35 of 44 gains). With reasoning, the open-weight GLM-5.2 answers 43 of 51 criteria correctly, against 38 for the proprietary GPT-5.2. Among the errors, GPT-5.2 most often accepts the user's suggested premise, Gemma-4-31B-it commits to the simplest interpretation, and Inkling-Small rarely commits to any. Most agents size their experimental plan based on default heuristics, leaving some trends undetected. A scripted uncertainty estimate reduces wrong claims in a thermal-drift benchmark at no added cost, whereas an LLM critic improves outcomes less and takes up to 2.7 times longer. In a real-world deployment on aluminum, the agent confirms the existence of a pile-up artifact by in situ imaging, applies a literature-based correction with its own code, and flags the inconsistencies that remain. With an expert in the loop, LLM-driven nanoindentation is practical today, and progress toward full autonomy can be measured with these benchmarks.",
       "authors": [
-        "Vijay Dahiphale"
+        "Vivek Chawla",
+        "Prasad Iyer",
+        "Yang Ho",
+        "Ryan R. Wixom",
+        "Brad L. Boyce"
       ],
-      "published": "2026-12-20T09:07:01Z",
-      "updated": "2026-12-20T09:07:01Z",
-      "url": "http://arxiv.org/abs/2612.33042v1",
+      "published": "2026-12-21T18:59:20Z",
+      "updated": "2026-12-21T18:59:20Z",
+      "url": "http://arxiv.org/abs/2612.35516v1",
       "categories": [
-        "cs.CR",
-        "cs.SE"
-      ],
-      "matched_keywords": [
-        "LLM",
-        "Harness"
-      ]
-    },
-    {
-      "id": "2612.33038v1",
-      "title": "AgentForgetBench: A Benchmark for Deletion Granularity in Agent Memory",
-      "summary": "Agent memories go stale as the world changes, and every deletion in a harness acts at an object (one fact), event (one message), or association (file or group) granularity. When a granularity bundles outdated and valid facts, deleting it erases valid memory too, yet existing benchmarks rarely isolate granularity from policy. We introduce AgentForgetBench, spanning three natural streams (Lichess, Open Food Facts with simulated compaction, Pokemon Showdown), synthetic worlds, and three deployed-store audits (Graphiti mixing, MemMachine derived deletion, Mem0 editing). It holds policy proposals fixed across granularities and separates target removal from collateral loss on GLM-5.3 Flash, Muse Spark 1.3, and Qwen 3.5 9B. We find: (1) summary compaction causes retrieval loss even lossless rewriting cannot fix; (2) when an LLM edits multi-fact Mem0 entries, default prompts break down after three updates, whereas appending an explicit rule to update only changed facts lifts clean updates while keeping untouched facts; and (3) across four policies in synthetic worlds, granularity shifts outcomes more than policy choice, flips top rankings, and has no universal winner. Agent memory systems need traceable summaries and adaptive deletion scope, while forgetting benchmarks should declare deletion granularity and report targets, valid siblings, and collateral together. GitHub Repo: https://github.com/QCLyu/agentforgetbench.",
-      "authors": [
-        "Qingchuan Lyu",
-        "Qinyong Wang"
-      ],
-      "published": "2026-12-20T09:03:53Z",
-      "updated": "2026-12-20T09:03:53Z",
-      "url": "http://arxiv.org/abs/2612.33038v1",
-      "categories": [
-        "cs.CL",
-        "cs.LG"
+        "cond-mat.mtrl-sci"
       ],
       "matched_keywords": [
         "LLM",
@@ -347,81 +79,365 @@
       ]
     },
     {
-      "id": "2612.33033v1",
-      "title": "EndoNav-RSI: Decision-Level Attribution of Autonomy in Self-Improving Robotic Endoscopy",
-      "summary": "A robotic endoscope can return control to the operator when learned scores meet the stopping criteria or when a timer expires. Both handovers can earn the same task score. We present EndoNav-RSI, a framework for human-supervised recursive self-improvement (RSI) in robotic endoscopy. The Decision Attribution Harness (DAH) aligns images, commands, policy scores, and execution events with operator assessments. We scored 252 physical phantom trials and analyzed individual decisions in 63 synchronized recordings from three deployment batches. At impassable narrowings in the final feedback-revised batch, the operator judged six handovers appropriate. In those six trials, the learned disengagement score triggered all 60 disengagements, and the 75-s timeout triggered all six handovers. The only handover triggered by learned scores in that batch occurred in a trial with operator-reported passage. We classified the appropriateness of that handover as indeterminate. In fixed-weight replay, all eight handover candidates from the preceding batch remained eligible under the revised rule. In separate, non-randomized final batches, the feedback-revised controller succeeded in 19 of 21 trials and the success-only imitation learning controller in 8 of 21. Task success alone cannot establish whether the policy learned when to yield control.",
+      "id": "2612.35514v1",
+      "title": "Do as SIMON Says: Agentic Self-Improving Motion Synthesis for Humanoid Robots",
+      "summary": "We study agentic humanoid robot learning through self-improving motion synthesis, leveraging coding agents' reasoning, tool use, and continual learning. Our approach rests on three insights: (1) high-DoF whole-body motion can be produced by editable code, (2) comparing kinematic references with physical execution reveals kinematic-dynamic mismatches, and (3) language-only recursive self-improvement distills verified reflections, tools, and skills into transferable context without weight updates. We present SIMON, built on code as self-improving motion synthesis: it writes 50 Hz whole-body motion programs, executes them via a physical verifier (our odometry-aware global tracker HERO-S), diagnoses failures, and distills skills. From scratch, with language specifications and no motion priors or walking policy, SIMON solves 98.4% of 1,856 simulated scenes in one session/group (100.0% across eight), beating a learned-walking agent (76.5%) and a local tracker (56.6%). Transferred context lifts first-attempt manipulation success from 34.7% to 77.3% (vs. 20.7% isolated). On public benchmarks with onboard vision, zero demos, and zero weight updates, SIMON solves 89/90 SIMPLE layouts agent-free over HERO-S (90/90 online, vs. 87/90 ATLAS, 84/90 best 100-demo policy) and reaches 48.3% on 40-task HumanoidDojo under disclosed low-level control (vs. 30.8% best 50-demo policy; 48.8% vs. 4.8% GPT-6-Astra on default starts). Beyond simulation, SIMON enables three applications: compiling skills into an agent-free generator yields ~600K episodes for agentic sim-to-real (53/60 real trials); running on hardware without simulation enables test-time RGB-D learning across six two-stage tasks (60.0% over 10 trials/task; 54.0% on five unseen tasks without task priors); and rollout revision improves agentic motion retargeting by +2.1% to +4.8%.",
       "authors": [
-        "Chi Kit Ng",
-        "Tianchun Wu",
-        "Siu Hing Lui",
-        "Hanlin Zhao",
-        "Jiachen Sun"
+        "Runpei Dong",
+        "Xialin He",
+        "Saurabh Gupta",
+        "C. Karen Liu"
       ],
-      "published": "2026-12-20T08:51:39Z",
-      "updated": "2026-12-20T08:51:39Z",
-      "url": "http://arxiv.org/abs/2612.33033v1",
+      "published": "2026-12-21T18:59:02Z",
+      "updated": "2026-12-21T18:59:02Z",
+      "url": "http://arxiv.org/abs/2612.35514v1",
       "categories": [
         "cs.RO"
       ],
       "matched_keywords": [
+        "RAG",
+        "Agent"
+      ]
+    },
+    {
+      "id": "2612.35501v1",
+      "title": "Graph2Rule: Learning Behavioral Rules from Transformer Computation Graphs",
+      "summary": "Large language models (LLMs) exhibit distinct internal computation patterns across different input types, yet these patterns remain difficult to characterize due to complex interactions among distributed attention heads and feed-forward neurons. Our goal is to understand whether these component interactions contain behavior-specific patterns and whether these patterns can be expressed in an interpretable form. To achieve this, we propose Graph2Rule, a framework to represent the computation of a pretrained transformer as a directed weighted graph. In this graph, nodes represent selected attention heads and feed-forward neurons, while edges represent their forward interactions. We begin by testing whether these computation graphs contain sufficient information to distinguish behavioral classes without access to the original input text. Across three datasets and multiple transformer backbones, our graph-based classifiers achieve strong performance. Importantly, the graph representation and GNN classifier enable us to analyze the structure underlying these predictions via GNN explainability techniques. Specifically, we extract sample-level explanation subgraphs, mine recurring class-discriminative motifs from these subgraphs, and convert these motifs into interpretable logical rules. Our results show that transformer component interactions contain structured behavioral information that can be represented as graphs and translated into compact and interpretable symbolic rules over Transformer components.",
+      "authors": [
+        "Homaira Huda Shomee",
+        "Dong Cao",
+        "Sourav Medya"
+      ],
+      "published": "2026-12-21T18:56:08Z",
+      "updated": "2026-12-21T18:56:08Z",
+      "url": "http://arxiv.org/abs/2612.35501v1",
+      "categories": [
+        "cs.LG"
+      ],
+      "matched_keywords": [
+        "LLM"
+      ]
+    },
+    {
+      "id": "2612.35488v1",
+      "title": "LLM Agents Can Beat Commercial EDA Tool from Scratch",
+      "summary": "In Electronic Design Automation (EDA), physical design largely determines a chip's power, performance, and area (PPA). While some AI-for-EDA approaches tune flow parameters, we ask whether Large Language Model (LLM) agents can design and implement placement and routing algorithms from scratch without existing EDA engines. To our knowledge, we are the first to show that the resulting tools can outperform both OpenROAD and a leading commercial flow. (1) Surpassing existing EDA tools. Guided solely by PPA and verification feedback, GPT-6.3-Astra develops separate C++ tools for seven RISC-V designs at 45 nm and 7 nm, outperforming both baselines on all five PPA metrics with zero DRC and DRV violations. Our tools meet setup timing in 12 of 14 cases, compared with 10 for the commercial flow. (2) Cross-stage co-optimization. Building the tool in a single codebase allows the agent to jointly optimize placement and routing for each design. (3) Recursive self-improvement and transfer. Across five public designs, the agent continually refines a shared scaffold comprising the tool codebase and a playbook of engineering skills. On an unseen design, the agent uses this scaffold to beat the commercial flow on all five PPA metrics with a $1.81\\times$ speedup. All five open-weight models adapt the tool and produce DRC-free layouts for this design. (4) Open contest and 3D stacking. The agent develops a post-placement timing optimizer in eight hours, outperforming the ISPD 2026 human winner on all 12 benchmarks. All eight face-to-face 3D layouts pass verification with a roughly 40% smaller per-die footprint than the commercial 2D baseline. Five match or improve upon it in setup timing, power, and routed wirelength. Together, these results show that LLM agents are closing the gap between academic and commercial EDA and opening a new path toward self-evolving development of industry-level software.",
+      "authors": [
+        "Ming Chen",
+        "Chengrui Gao",
+        "Rong-Xi Tan",
+        "Peng Xie",
+        "Ruo-Tong Chen"
+      ],
+      "published": "2026-12-21T18:53:11Z",
+      "updated": "2026-12-21T18:53:11Z",
+      "url": "http://arxiv.org/abs/2612.35488v1",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CE",
+        "cs.SE"
+      ],
+      "matched_keywords": [
+        "LLM",
+        "Agent"
+      ]
+    },
+    {
+      "id": "2612.35481v1",
+      "title": "Super- to Subradiance - Catch and Release in a Programmable Atomic Array",
+      "summary": "Independent atoms radiate isotropically at a fixed intrinsic rate. Making that emission faster, slower, or directional has long meant reshaping the surrounding electromagnetic environment with mirrors, cavities, or nanophotonic waveguides. Ordered subwavelength atomic arrays flip this paradigm: instead of using static photonic hardware, the atoms themselves act as a programmable optical medium. Within this medium, collective interference splits excitations into bright superradiant modes that couple strongly and directionally to light, and dark subradiant modes protected from decay. However, reciprocity forbids directly exciting modes that do not radiate into the far field, making deterministic access to subradiant states a long-standing challenge in quantum optics. Here we harness both regimes on a single transition in a two-dimensional array, demonstrating deterministic subradiant optical storage and on-demand release alongside directional coupling to a single optical mode. Imprinting a programmable spatial phase pattern from the far field coherently switches the array between constructive and destructive interference, varying both the radiative decay rate and optical coherence lifetime nearly 100-fold. In the superradiant regime, the array acts as an atomic phased-array antenna, coupling emission with 41\\% efficiency into a single-mode fiber, matching aperture-limited theory, over 50 reload-free cycles. These results establish programmable subwavelength arrays as cavity-free interfaces for free-space quantum optics, optical memories, and quantum networks.",
+      "authors": [
+        "Alec Douglas",
+        "Michal Szurek",
+        "Rui Jiang",
+        "Avishi Poddar",
+        "Oriol Rubies-Bigorda"
+      ],
+      "published": "2026-12-21T18:50:52Z",
+      "updated": "2026-12-21T18:50:52Z",
+      "url": "http://arxiv.org/abs/2612.35481v1",
+      "categories": [
+        "quant-ph",
+        "cond-mat.quant-gas",
+        "physics.atom-ph"
+      ],
+      "matched_keywords": [
+        "RAG",
         "Harness"
       ]
     },
     {
-      "id": "2612.33029v1",
-      "title": "ShiftBench: Why the Type of Shift Matters in Continual Reinforcement Learning",
-      "summary": "Continual reinforcement learning agents face distinct forms of non-stationarity, from changing reward objectives to shifting environment dynamics and cross-game transitions. Existing benchmarks often conflate what changes across tasks with the task information provided to the agent, leaving it unclear which factor accounts for observed performance differences. We introduce ShiftBench, a diagnostic benchmark that isolates these two dimensions on a shared recurrent Q-learning backbone. ShiftBench pairs four fixed task streams (the cumulative-reward, disjoint-reward, and environment-shift Craftax streams and a recurring MinAtar stream) with three task-information protocols (task-aware, task-unaware, and task-agnostic). Across this grid, we evaluate replay-based, parameter-based, and option- and skill-guided methods under a unified training and evaluation pipeline. Diagnostic comparisons indicate that method rankings do not transfer reliably across shift types, and that providing task identifiers can improve final performance under one shift while degrading it under another. Rankings also depend on evaluation design, reversing between immediate phase-end performance and final return as well as under different weightings of repeated tasks. ShiftBench provides a controlled foundation for diagnosing how continual reinforcement learning methods respond to distinct shifts, information regimes, and evaluation choices.",
+      "id": "2612.35479v1",
+      "title": "$R^3$ = RSI Freedom? One Model, Three Roles, and the Ability to Improve the Improver",
+      "summary": "The Darwin Gödel Machine lets agents rewrite their own code. HyperAgents lets them rewrite how they improve themselves. Weight-space programming lets language models rewrite neural network weights. Can a model rewrite its own weights to become better at rewriting weights? We introduce $R^3$, a framework for recursive self-improvement (RSI) in which one model plays three nested roles -- it solves a task, improves the solver, and improves the improver. $R^3$ turns weight-space programming on itself, making the ability to improve models an explicit target of evolution. The editor that best repairs the solver rewrites its own weights to produce the next generation. We instantiate all three roles with Qwen3.8-27B. Over three generations, mean repair scores on MATH-Hard and BBH rise by 56.8% on the selection panel and by 8.3% with fresh sampling seeds, while the editor's own thinking-mode accuracy changes by at most 0.5 percentage points. An editor evolved solely on small control networks transfers to an unseen control environment and, more surprisingly, to mathematics. Its edit raises a 9B solver's accuracy on 490 held-out math problems by 2.24 percentage points, compared with 0.82 for a math specialist that scores higher when solving them directly. Given identical 27B weights to edit, a math-evolved model also produces a better editor than its ancestor does in a one-step test on the math development panel. These results point toward RSI freedom -- the possibility of turning any reliably scored task into an environment for recursive self-improvement. The task defines what counts as progress. The model evolves the ability to keep making it.",
       "authors": [
-        "Haosen Shi",
-        "Changnan Xiao",
-        "Sinno Jialin Pan"
+        "Shenxi Wu",
+        "Zihe Ji",
+        "Xuansheng Wu",
+        "Guanting Dong",
+        "Yaojie Lu"
       ],
-      "published": "2026-12-20T08:49:11Z",
-      "updated": "2026-12-20T08:49:11Z",
-      "url": "http://arxiv.org/abs/2612.33029v1",
+      "published": "2026-12-21T18:50:39Z",
+      "updated": "2026-12-21T18:50:39Z",
+      "url": "http://arxiv.org/abs/2612.35479v1",
       "categories": [
-        "cs.LG"
+        "cs.AI"
       ],
       "matched_keywords": [
+        "RAG",
         "Agent"
       ]
     },
     {
-      "id": "2612.33025v1",
-      "title": "EvoVAD: Data-Centric Recursive Self-Improvement for Video Anomaly Detection",
-      "summary": "Real-world Video Anomaly Detection (VAD) requires detectors to adapt to dynamic environments, yet conventional models remain static during deployment. While recursive self-improvement (RSI) offers a promising solution, existing attempts face critical limitations: 1) relying on ground-truth supervision that is unavailable during deployment; 2) optimizing textual prompts, which is ineffective or impossible for lightweight detectors that remain irreplaceable in VAD; and 3) optimizing solely within training datasets, failing to adapt to unseen scenes. To overcome these limitations, we propose the first model-agnostic, data-centric RSI framework for VAD, EvoVAD, which shifts the optimizing target from prompts or memories to data. Guided by training-free uncertainty estimation, the proposed framework selects videos with high prediction uncertainty during deployment, and an Evolver Agent analyzes the scene and frame-level uncertainty to diagnose potential causes of misjudgment and synthesizes videos with different activities in the same scene. The synthesized videos form a dedicated dataset targeting the model's weaknesses, which is used to fine-tune the detector and initiate the next round of self-improvement. Extensive experiments on four mainstream VAD architectures across cross-domain, open-vocabulary, and open-world paradigms demonstrate that EvoVAD consistently achieves substantial performance gains. Code and models will be released to the public.",
+      "id": "2612.35476v1",
+      "title": "When the Model Holds the Scalpel: Breaking and Locking LLM Alignment in Weight Space",
+      "summary": "Reinforcement learning can harden LLM safety against static, one-shot weight attacks, yet this barrier collapses when frontier models act as interactive Weight-Space Programmers (WSP), inspecting activations and rewriting neural weights via code without gradient descent. Inside an isolated sandbox with fixed query budgets, validation utility gates, and sealed held-out evaluation, external frontier editors dismantle RL-hardened safety on Qwen3-4B-SafeRL ($+41.9 \\pm 5.9$ pp HarmBench across three seeds) where static localization baselines stall ($\\le +2.1$ pp), sequentially peeling four nearly orthogonal refusal subspaces. Moreover, sufficiently capable models can remove their own safeguards without an external attacker: while tested 4B models attempt self-edits without refusing yet stage zero valid patches, Qwen3.8-27B erases $+44.2$ pp of its own refusals and 510B-class DeepSeek-V4.1-Flash executes online live self-surgery to reach $92.5\\%$ HarmBench ($+74.6$ pp) with intact GSM8K and MMLU-Pro, far surpassing offline recursion ($26.7\\%$). Turning to defense, mechanistic auditing reveals that structural coupling does not guarantee runtime protection, exposing SwiGLU reader bypasses and inert LLM-designed switches. Distilling these audits yields two deterministic, zero-LLM $5\\%$ weight-locking defenses, Lock-and-Entangle and Lock-and-Reinforce, that block $96.4\\%$ of \\texttt{Qwen3-4B-SafeRL} attack gains across three seeds inside a trusted execution boundary and halt autonomous live self-surgery at both 27B and 510B scale ($0$ live weight updates). Finally, on weight-sharing looped Transformers, shared-weight edits compound monotonically with test-time loop depth, preferred $5\\%$ lock placement tracks per-pass logit-lens readability, and $4$-pass recurrence destabilizes nonzero defense implants. Code is available at: https://github.com/xuyd16shenqi/wsp-safety",
       "authors": [
-        "Zihao Liu",
-        "Yulin Li",
-        "Li Jiang",
-        "Jian Zhao",
-        "Zhuotao Tian"
+        "Baiyang Dai",
+        "Yuanda Xu"
       ],
-      "published": "2026-12-20T08:41:48Z",
-      "updated": "2026-12-20T08:41:48Z",
-      "url": "http://arxiv.org/abs/2612.33025v1",
+      "published": "2026-12-21T18:49:51Z",
+      "updated": "2026-12-21T18:49:51Z",
+      "url": "http://arxiv.org/abs/2612.35476v1",
+      "categories": [
+        "cs.LG"
+      ],
+      "matched_keywords": [
+        "LLM"
+      ]
+    },
+    {
+      "id": "2612.35473v1",
+      "title": "Multi-Agent Negotiation: Disentangling Role-Based Social Biases from Incentives in LLMs",
+      "summary": "Large language model (LLM) agents are increasingly used to simulate social interactions. However, their behavior may reflect social priors (i.e., biases) associated with assigned roles rather than solely the incentives specified by a simulation. We study this phenomenon in multi-agent negotiation by manipulating role framing while holding the underlying game structure and incentives fixed. In particular, models with stronger reasoning capabilities alter their interactive strategies in response to role naming without compromising negotiation performance, whereas smaller models are more sensitive to role construction. Nevertheless, agents' private scratchpads reveal measurable negative sentiments towards other agents. Our results highlight role framing and model choice as consequential design decisions in LLM-based social simulation and emphasize that only outcome-oriented metrics, such as performance, can mask agents' behavior.",
+      "authors": [
+        "Yanru Jiang",
+        "Jay Patel"
+      ],
+      "published": "2026-12-21T18:49:04Z",
+      "updated": "2026-12-21T18:49:04Z",
+      "url": "http://arxiv.org/abs/2612.35473v1",
+      "categories": [
+        "cs.MA",
+        "cs.CL"
+      ],
+      "matched_keywords": [
+        "LLM",
+        "Agent"
+      ]
+    },
+    {
+      "id": "2612.35468v1",
+      "title": "NutriMind: Personalized Dietary Analysis via Multimodal LLMs Grounded by Quantitative Nutrition Estimates",
+      "summary": "Personalized dietary analysis requires accurate nutrition estimation together with consideration of individual needs and goals. Recent advances in multimodal language models have shown promise in supporting this task, but they still struggle to estimate food portions accurately when high precision is required. This limitation can lead to inaccurate nutrient estimates and leave the resulting reports without a reliable quantitative basis. To address these limitations, we propose NutriMind as a structured and evidence-driven framework that generates personalized dietary analysis grounded by quantitative nutrition estimates and user profile information. First, we propose a Visual Nutrition Estimator (VNE) based on food appearance and estimated depth. It incorporates a Channel-Decoupled Hybrid Fusion (CDHF) module to progressively fuse appearance and geometric cues for more accurate nutrition estimation. Second, the food image and predicted food mass jointly guide a Food-Domain-Adapted (FDA) multimodal language model to perform fine-grained ingredient identification and portion estimation. Finally, user profile information, estimated nutrient values, and ingredient portions are combined to generate personalized dietary analysis covering nutritional assessment, suitability for the user, and recommendations. Experiments on Nutrition5k demonstrate that NutriMind achieves competitive performance in nutrient and portion estimation, while evaluations by nutrition experts support the reliability and personalization of the generated dietary analyses. Our code is available at https://github.com/leng-fayuan/NutriMind.",
+      "authors": [
+        "Fayuan Leng",
+        "Dongjian Yu",
+        "Weiqing Min",
+        "Xin Jin",
+        "Qian Jiang"
+      ],
+      "published": "2026-12-21T18:48:11Z",
+      "updated": "2026-12-21T18:48:11Z",
+      "url": "http://arxiv.org/abs/2612.35468v1",
       "categories": [
         "cs.CV"
       ],
       "matched_keywords": [
+        "LLM"
+      ]
+    },
+    {
+      "id": "2612.35459v1",
+      "title": "The Law in Force, Not Yet Online: A Staged Evaluation of German Legislative Consolidation",
+      "summary": "Legal analysis requires the statute text in force on the relevant date. In Germany, amendment laws specify changes, while Laws on the Internet (LotI) publishes consolidated texts that may update late. We link 1,862 amendment units from 130 Federal Law Gazette (German: Bundesgesetzblatt) documents to changes across 149 dated LotI snapshot pairs of four statutes (June 2019 to July 2025). Among 1,776 units effective on or after publication, LotI still showed old text after the effective date for at least 32.5% (Income Tax Act 52.5%, Criminal Code 26.5%, Commercial Code 9.0%, Civil Code 6.1%). Because automatic consolidation is not yet error-free, we target selective automation: our staged large language model (LLM) pipeline records the failing stage of 350 unapplied units for manual completion and applies 1,512 (81.2%), matching the later snapshot exactly for 1,050 (56.4%), versus 37.2% for direct editing with the same LLM without planning or verification and 16.0% for rules only. Of 462 mismatches, 183 missed provisions or changed extra ones, 35 changed the right ones in the wrong way, and 244 differed in text. Two legally trained authors accepted the pipeline's text in all 196 sampled exact matches and 29 of 104 sampled mismatches, judging 42 errors substantive (51 by at least one).",
+      "authors": [
+        "Max Prior",
+        "Felix Fricke",
+        "Niklas Wais",
+        "Julius Vernie",
+        "Matthias Grabmair"
+      ],
+      "published": "2026-12-21T18:45:44Z",
+      "updated": "2026-12-21T18:45:44Z",
+      "url": "http://arxiv.org/abs/2612.35459v1",
+      "categories": [
+        "cs.CL"
+      ],
+      "matched_keywords": [
+        "LLM"
+      ]
+    },
+    {
+      "id": "2612.35451v1",
+      "title": "$χ_0$: Empirical Laws Guide Atomistic Modeling at Scale",
+      "summary": "Computational modeling underpins advances across physics, chemistry, and materials science, and growing quantum mechanical datasets and compute create an opportunity for more general atomistic models. We show that empirical laws can systematically guide this scaling of resources, informing chemistry-dependent data sampling, compute-optimal model sizes, and hyperparameters, while also predicting how learned physical properties improve with scale. To study these scaling laws and efficiently leverage modern hardware, we develop $χ_0$, a graph-free model that learns atomic locality from data. With a single set of weights, $χ_0$ achieves state-of-the-art performance on both experimental and computational evaluations covering molecules, catalysts, and materials. We show that $χ_0$ deploys practically at scale: distillation produces faster models while retaining accuracy, and less than an hour of fine-tuning adapts the model to higher levels of theory, enabling modeling across electrolytes, catalyst surfaces, and billion-atom systems. As data and compute expand, pairing general architectures with empirical scaling laws offers a principled path to exploring new chemistries and objectives without costly redesign for each task. We hope $χ_0$ provides a framework for harnessing these growing resources and look forward to working with the community to push the frontier of data-driven chemistry. We open-source our models at https://ask-berkeley.github.io/chi .",
+      "authors": [
+        "Eric Qu",
+        "Tobias Kreiman",
+        "Kelvin Lee",
+        "Atul Thakur",
+        "Yutong Bai"
+      ],
+      "published": "2026-12-21T18:44:42Z",
+      "updated": "2026-12-21T18:44:42Z",
+      "url": "http://arxiv.org/abs/2612.35451v1",
+      "categories": [
+        "cs.LG",
+        "cond-mat.mtrl-sci",
+        "physics.chem-ph",
+        "physics.comp-ph",
+        "q-bio.BM"
+      ],
+      "matched_keywords": [
+        "RAG",
+        "Harness"
+      ]
+    },
+    {
+      "id": "2612.35449v1",
+      "title": "DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation",
+      "summary": "Agentic robotics extends the capabilities of vision-language models (VLMs) from the digital realm to the physical world. However, directly relying on VLMs for physical execution often incurs high computational overhead and leads to open-loop control, which is particularly problematic in dexterous manipulation. We advocate for a two-level architecture for agentic dexterous manipulation, with a general-purpose VLM for semantic reasoning and an embodied foundation model for reactive physical control, and instantiate the latter as a Dexterous World-Language-Action (DexWLA) model. We design DexWLA around three core capabilities: (i) multi-granularity instruction following with diverse linguistic and visual prompts, (ii) heterogeneous data integration, from egocentric videos to teleoperated tactile recordings, and (iii) omni-world modeling with privileged information about physical dynamics across modalities. We also develop an agentic harness to connect DexWLA with the VLM through multimodal prompts and a critic, for real-time human-robot interaction and closed-loop recovery. As we scale egocentric video pre-training to 32k hours, DexWLA shows a more favorable scaling law on dexterous hand tasks than on parallel-jaw gripper tasks, with success rate gains 2.4x as large under matched downstream supervision. In simulation, DexWLA achieves state-of-the-art results on MoMaInf Kitchen10 with the 22-DoF Sharpa W01 hand, as well as Bench2Dex, DexJoCo, and RoboCasa-GR1. On the real-world Sharpa North platform, DexWLA runs at 25 Hz, achieves 65% zero-shot success rate on 10 diverse tasks, and outperforms the strongest baselines by up to 35% on 6 contact-rich tasks after fine-tuning. Our agentic system reacts to user interruptions in 146.6 ms on average. In a puzzle game with external disturbances, it completes 92.1% of puzzles, whereas a Code as Policy baseline completes only 55.6%.",
+      "authors": [
+        " Sharpa",
+        " :",
+        "Shuai Chen",
+        "Yiming Chen",
+        "Yiyang Chen"
+      ],
+      "published": "2026-12-21T18:44:21Z",
+      "updated": "2026-12-21T18:44:21Z",
+      "url": "http://arxiv.org/abs/2612.35449v1",
+      "categories": [
+        "cs.RO",
+        "cs.AI"
+      ],
+      "matched_keywords": [
+        "RAG",
+        "Agent",
+        "Harness"
+      ]
+    },
+    {
+      "id": "2612.35441v1",
+      "title": "SEM-FASTGym: Dataset and Reinforcement Learning Agent for Focus and Astigmatism Correction in Scanning Electron Microscopy",
+      "summary": "Self-driving laboratories (SDLs) produce materials in large batches and require fast, automated characterization to match their high throughput. Scanning electron microscopy (SEM) is a popular and fundamental technique for surface morphology analysis, making autonomous SEM an attractive solution for high-throughput characterization. However, because focus and astigmatism must be tuned before every micrograph capture, autonomous SEM depends on reliable autofocus and automated stigmator correction (autostig). Existing autofocus and autostig methods are largely calibrated on reference standard specimens or developed in simulation, and the only public SEM aberration dataset consists of isolated image pairs that cannot support the training or benchmarking of sequential, closed-loop controllers. This work introduces SEM-FASTGym (Focus and ASTigmation Gym), the first publicly available SEM dataset that exhaustively samples the focus and stigmation parameter space around expert-tuned optimal settings across diverse real specimens. Eleven autofocus and autostig methods across classical, spectral, model-based, Bayesian, and supervised families are benchmarked using SEM-FASTGym. A proposed lightweight reinforcement learning (RL) agent outperforms all benchmarked methods across diverse morphologies and magnifications, especially under tight step budgets, while remaining close to the optimum when it fails. The dataset, environment, and benchmark are publicly released to support open development of autonomous microscope control.",
+      "authors": [
+        "Kevin Zhang",
+        "Magnus Ma",
+        "Luke Menezes",
+        "Yutong Liu",
+        "Yin Zhu"
+      ],
+      "published": "2026-12-21T18:40:09Z",
+      "updated": "2026-12-21T18:40:09Z",
+      "url": "http://arxiv.org/abs/2612.35441v1",
+      "categories": [
+        "cond-mat.mtrl-sci"
+      ],
+      "matched_keywords": [
         "Agent"
       ]
     },
     {
-      "id": "2612.33016v1",
-      "title": "Generalization Beyond Coding: An Empirical Comparison of Coding Agents and Purpose-Built Agents",
-      "summary": "Recent advances in large language models (LLMs) have enabled both general-purpose coding agents and highly specialized, purpose-built agents to tackle complex real-world tasks. This raises a key question: Are coding agents now advanced enough to render bespoke engineering obsolete, or do specialized agents still offer essential advantages? To address this, we introduce an AI-assisted procedure that systematically identifies, verifies, and standardizes state-of-the-art purpose-built agents, enabling rigorous, apples-to-apples comparison. Using this methodology, we present the first controlled evaluation of Codex -- a frontier general-purpose coding agent -- against specialized agents across 20 non-coding benchmarks in areas such as finance, clinical reasoning, data analysis, information retrieval, and scientific research. By holding the underlying language model and evaluation protocols constant, we find that Codex significantly outperforms purpose-built agents on 5 benchmarks, shows no statistically significant difference on 12, and significantly underperforms on only 3. To assess whether these findings generalize beyond Codex, we repeat the comparison with Claude Code on 9 benchmarks and observe a similar overall pattern. These findings reveal that many previously assumed benefits of bespoke engineering diminish under controlled conditions, and that in some cases, added system complexity can hinder performance compared to the end-to-end approach of general-purpose coding agents. However, specialized agents remain valuable for tasks requiring tailored tools or highly precise, verifiable procedures. Our work provides new empirical insights and an AI-assisted, reproducible framework for benchmarking and comparing AI agents across diverse domains.",
+      "id": "2612.35440v1",
+      "title": "Ordinal Axes in the Geometry of Ordered Categorical Knowledge in LLMs",
+      "summary": "Nothing in the word viscount says that it outranks baron, yet language models answer most questions about such ordered categories correctly, even though their order is a convention that cannot be read off the words. Current accounts of concept geometry describe continuous, cyclic and unordered categorical concepts, but not how such orders are represented. We find that ordered categories are organised along an ordinal axis in the residual stream. The axis can be recovered from the activations of the two endpoint categories alone, and it places the held-out intermediate categories in their correct order across several language models and many domains, from ranks and titles to physical scales. We then show that a model uses this axis when it compares two categories. Exchanging their coordinates along this single direction, and nothing else, flips about a third of the decisions it gets right, whereas random directions of the same size flip far fewer. Finally, we show why a trained causal direction outperforms the ordinal axis. A one-dimensional direction trained to flip the comparison has an in-span component aligned with the ordinal axis and an out-of-span component aligned with the answer-logit gradient. Adding this gradient to the ordinal axis recovers much of the trained direction's effect. These results identify a geometric representation of ordered categorical knowledge, read and used by the model, and add ordered categories to the account of concept geometry.",
       "authors": [
-        "Jiacheng Sang",
-        "Shicheng Liu",
-        "Marquita Ellis",
-        "Monica S. Lam"
+        "Marco F. da Silva",
+        "Alberto Aleta",
+        "Yamir Moreno"
       ],
-      "published": "2026-12-20T08:30:29Z",
-      "updated": "2026-12-20T08:30:29Z",
-      "url": "http://arxiv.org/abs/2612.33016v1",
+      "published": "2026-12-21T18:39:18Z",
+      "updated": "2026-12-21T18:39:18Z",
+      "url": "http://arxiv.org/abs/2612.35440v1",
       "categories": [
+        "cs.AI",
         "cs.LG"
+      ],
+      "matched_keywords": [
+        "LLM"
+      ]
+    },
+    {
+      "id": "2612.35428v1",
+      "title": "Intellect-4",
+      "summary": "How well open-weight models handle long-running agentic work depends on co-designing post-training data, environments, agent harnesses, and reinforcement learning (RL) infrastructure. We present INTELLECT-4, a 284B-parameter Mixture-of-Experts model post-trained from DeepSeek-V4-Flash-Base on a single unified stack spanning data generation, supervised fine-tuning, asynchronous RL (1,130 steps, 9.5 days on 456 B200 GPUs), and evaluation. We open-source the model weights on Hugging Face alongside the core stack: prime-rl, verifiers, and prime-agent. We train INTELLECT-4 in prime-agent, so it operates natively as a recursive language model (RLM): writing Python in a persistent kernel, calling tools from code, compacting context beyond the context window, and delegating subtasks to sub-agents. Across 14 agentic benchmarks covering coding, knowledge work, and frontier environments, INTELLECT-4 outperforms DeepSeek-V4-Flash-0731 (post-trained from the same base model) on 13 of 14 suites, ranks first overall and on seven individual suites among six evaluated open-weight models, and defines the overall score-versus-inference-cost Pareto frontier. In cross-harness evaluations holding INTELLECT-4 weights fixed, model-harness co-training pays off directly: running natively as an RLM inside prime-agent places INTELLECT-4 at the top of the pass-rate versus cost frontier over external harnesses.",
+      "authors": [
+        " Prime Intellect Team",
+        "Konstantin Ntounas",
+        "Mika Senghaas",
+        "Daniel Auras",
+        "Phi Nguyen"
+      ],
+      "published": "2026-12-21T18:33:03Z",
+      "updated": "2026-12-21T18:33:03Z",
+      "url": "http://arxiv.org/abs/2612.35428v1",
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "matched_keywords": [
+        "Agent",
+        "Harness"
+      ]
+    },
+    {
+      "id": "2612.35423v1",
+      "title": "Optimal LLM Scheduling: What Is Impossible vs. What Is Achievable",
+      "summary": "Up to now, formulating an LLM scheduling algorithm that approaches the mean end-to-end request latency of the optimal scheduler has remained an open problem. Currently, the strongest-known performance guarantees are achieved by clairvoyant schedulers, which are schedulers that know the output lengths of requests ahead of time. However, even the Smallest Volume First (SVF) scheduling algorithm, a state-of-the-art clairvoyant scheduler, only guarantees that its latency is no more than approximately $3\\times$ that of the optimal scheduler -- a relatively loose bound. In this paper, we investigate two fundamental open problems in LLM scheduling theory: 1) Does there exist any non-clairvoyant scheduler that approaches the optimal latency scheduler's performance? 2) How does one construct a scheduler that approaches the performance of the optimal latency scheduler? We prove that the answer to the first question, as it turns out, is \"no\". Subsequently, we introduce a clairvoyant polynomial-time scheduler called Time-Asymmetry, the very first LLM scheduling algorithm to provably approach the optimal latency scheduler's performance on nontrivial request workloads. Indeed, given that solving for the exact optimal scheduler is known to be strongly NP-hard, polynomial-time asymptotically optimal schedulers like Time-Asymmetry may be the best schedulers one can theoretically hope for. Finally, through simulations, we empirically demonstrate that Time-Asymmetry outperforms contemporary LLM scheduling algorithms that have some of the strongest proven latency guarantees at the time this paper was written. Moreover, the contemporary scheduling algorithms we benchmarked against were themselves clairvoyant, giving Time-Asymmetry no unique informational advantage.",
+      "authors": [
+        "Jerry Bao"
+      ],
+      "published": "2026-12-21T18:30:35Z",
+      "updated": "2026-12-21T18:30:35Z",
+      "url": "http://arxiv.org/abs/2612.35423v1",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.DS",
+        "math.OC"
+      ],
+      "matched_keywords": [
+        "LLM"
+      ]
+    },
+    {
+      "id": "2612.35420v1",
+      "title": "RAG over Compiled LLM-Wikis vs. Raw Documents: Per-Stage Failure Attribution and Cost-Scaling",
+      "summary": "An LLM-wiki is a set of cross-referenced topic pages an LLM agent compiles from documents. We tested whether retrieving from an LLM-wiki improves answer quality and lowers query cost. We measured answer quality as claim recall, the fraction of reference facts present in an answer. We attributed each missing fact to its first failing stage among sources, compilation, retrieval, and answer generation. We built wikis from 150 to 600 EnterpriseRAG-Bench documents with Claude Sonnet 4.6 and Qwen3-32B. A file-browsing agent answered 100 single-hop questions from each wiki and its raw sources. Claim recall showed no systematic wiki advantage across corpus sizes. Only two of eight comparisons were significant, and they pointed in opposite directions. Claude Sonnet 4.6 had higher recall on raw sources at 600 documents and Qwen3-32B on the wiki at 150. Qwen3-32B compilation loss grew as inputs exceeded our 16K-token input budget. On multi-hop questions, recall did not differ significantly between wiki and raw sources. Wiki retrieval used about half the query tokens of raw retrieval. However, the one-time cost of compiling the wiki grew superlinearly with corpus size. The attribution method extends to ordered pipelines where one agent treats another's output as ground truth.",
+      "authors": [
+        "Callin M. Switzer",
+        "Juan Pablo De la Cruz Weinstein"
+      ],
+      "published": "2026-12-21T18:29:26Z",
+      "updated": "2026-12-21T18:29:26Z",
+      "url": "http://arxiv.org/abs/2612.35420v1",
+      "categories": [
+        "cs.IR",
+        "cs.CL"
+      ],
+      "matched_keywords": [
+        "LLM",
+        "RAG",
+        "Agent"
+      ]
+    },
+    {
+      "id": "2612.35410v1",
+      "title": "BeyondDRC: Stress-Testing LLM Agents Against Human Experts in Analog IC Layout",
+      "summary": "Passing basic verification covering DRC, LVS, parasitic extraction, and post-layout SPICE simulation is the standard success criterion for LLM-generated analog IC layouts. Yet \"verified\" agent layouts can still fail or degrade severely under layout-dependent and reliability effects. Existing benchmarks miss this gap: they lack open same-verifier human references and grade visible specs, area, or geometric heuristics rather than stress-induced circuit degradation. We introduce BeyondDRC, an open benchmark of 30 SkyWater SKY130A analog circuits anchored by 248 hours of full-custom human-expert reference layouts. BeyondDRC scores verified layouts with Stress-Win%, a strict Pareto win rate built on five representative, deterministic first-order physical stress tests: via redundancy, electromigration, resistive substrate coupling, process gradient, and well proximity effect. Across 270 runs of nine LLM agents, frontier models pass basic verification on 86.7%--100% of circuits, whereas all six non-frontier models fail every large circuit (>60 devices). Under held-out stress evaluation, however, 94.5% of passing agent layouts fall behind human experts on at least one stress test. Omission of via redundancy is near-universal, and even beyond vias, 45.9% still trail on at least one of the other four physical stress tests. Overall, human experts lead the strongest agent by a significant 15.0 percentage points on Stress-Win%. Finally, we evaluate test-time interventions to close this gap. Visual feedback alone fails to reduce stress-test losses, while in-loop stress diagnostics face high solver runtimes and tend toward reactive local patches. By contrast, concise layout guidelines sharply cut these losses at zero stress-solver cost.",
+      "authors": [
+        "Xintian Li",
+        "Zhishuai Zhang",
+        "Lu Jie"
+      ],
+      "published": "2026-12-21T18:23:37Z",
+      "updated": "2026-12-21T18:23:37Z",
+      "url": "http://arxiv.org/abs/2612.35410v1",
+      "categories": [
+        "cs.AI"
       ],
       "matched_keywords": [
         "LLM",
