@@ -1,0 +1,27 @@
+name: Service Worker Regression Tests
+
+on:
+  pull_request:
+    paths:
+      - sw.js
+      - scripts/test-sw.cjs
+      - .github/workflows/test-sw.yml
+  push:
+    branches: [main]
+    paths:
+      - sw.js
+      - scripts/test-sw.cjs
+      - .github/workflows/test-sw.yml
+
+permissions:
+  contents: read
+
+jobs:
+  service-worker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run service worker regression tests
+        run: node --test scripts/test-sw.cjs
