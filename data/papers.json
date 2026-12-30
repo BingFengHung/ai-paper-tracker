@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T03:58:53.008270+00:00",
+  "updated_at": "2026-12-30T18:49:28.536462+00:00",
   "keywords": [
     "LLM",
     "RAG",
@@ -9,111 +9,225 @@
   "total": 20,
   "papers": [
     {
-      "id": "2612.46463v1",
-      "title": "Prompt Engineering for Multi-Modal Recognition of TDE Candidates in the WFST Survey",
-      "summary": "The rapidly growing number of tidal disruption event (TDE) candidates from time-domain surveys such as the Zwicky Transient Facility (ZTF) and the Wide Field Survey Telescope (WFST) demands efficient candidate selection, while spectroscopic follow-up resources remain limited. In addition, the WFST $u$-band data provide valuable information for TDE classification that was rarely available in previous surveys. To exploit these data, we develop a prompting pipeline based on large language models (LLMs) for preliminary TDE classification, which aims to exclude sources clearly inconsistent with TDEs while retaining low-confidence candidates for further investigation. The pipeline analyses light curves and images in a multimodal framework and incorporates few-shot examples to improve classification. We evaluate the method with both ZTF and WFST data. For the ZTF sample, the pipeline achieves an optimistic TDE recall of $84.2\\%$ (including low-confidence candidates), with few supernovae (SNe) or AGNs misclassified as TDEs. For a test WFST map-filter, the pipeline recovers all spectroscopically confirmed TDEs with at least 27 observations. These results demonstrate the potential of LLM-based prompting as an efficient approach to screening TDE candidates before spectroscopic follow-up. We also separate the scientific and engineering components, allowing the pipeline to support a wide range of research topics.",
+      "id": "2612.47156v1",
+      "title": "PhaseRetrieval: a Lean 4 library",
+      "summary": "We introduce a Lean 4 library for the theory of phase retrieval and stable phase retrieval across its various settings and formulations. Its main goal is to support and simplify the formalization of research papers by providing a carefully designed body of shared definitions and results. This is done following a semiautoformalization approach: LLMs are used to propose code, which is carefully reviewed and usually refined by humans, who make the major decisions about the library's mathematical content, implementation, and organization. We also expect this approach to lead to new mathematical insights and help bring together research efforts across the different communities studying these problems. With this aim, we conceive the library as a community effort and describe possible extensions and ways for anyone to contribute to its development.",
       "authors": [
-        "Chengyi Wang",
-        "Mingxin Wu",
-        "Ning Jiang",
-        "Wentao Luo",
-        "Tinggui Wang"
+        "Steffen Carstensen",
+        "Jesús Illescas-Fiorito"
       ],
-      "published": "2026-12-29T12:02:59Z",
-      "updated": "2026-12-29T12:02:59Z",
-      "url": "http://arxiv.org/abs/2612.46463v1",
+      "published": "2026-12-29T18:48:05Z",
+      "updated": "2026-12-29T18:48:05Z",
+      "url": "http://arxiv.org/abs/2612.47156v1",
       "categories": [
-        "astro-ph.IM",
-        "astro-ph.CO"
+        "math.FA"
       ],
       "matched_keywords": [
         "LLM"
       ]
     },
     {
-      "id": "2612.46444v1",
-      "title": "RelaySpec: Adapting Frozen Speculative Drafters With Linear Maps",
-      "summary": "Speculative decoding accelerates autoregressive LLM inference by using a lightweight drafter to propose tokens that the target verifies in parallel. Recent high-performance drafters improve proposal quality by conditioning on intermediate features from the target model. This coupling, however, makes the drafter difficult to reuse when the target changes. LoRA adaptation shifts these features, and replacing the target can even change their dimensionality. We introduce RelaySpec, a method that adapts a pretrained drafter to a new target by learning a linear transformation of the new target's features, while keeping the drafter's transformer frozen. When transferring a Qwen3-4B drafter to Qwen3-8B with in-domain fitting data, the adapted drafter reaches 94--100\\% of native-drafter throughput across math, code, and chat. The reverse transfer, from Qwen3-8B to Qwen3-4B, reaches 88--97\\%. A single fit on mixed data reaches 99.4\\% of native throughput on Spec-Bench, and across model families, the Qwen3-4B drafter adapted to Llama3.1-8B is 1.83$\\times$ faster than autoregressive decoding. On five LoRA-fine-tuned targets, RelaySpec speeds up the unadapted DFlash drafter by 1.40$\\times$ on average, and by up to 2.42$\\times$ on two further targets. In vLLM serving, one frozen drafter serves Qwen3-4B, a LoRA fine-tune of it and Qwen3-8B together, with 2.91--3.83$\\times$ the throughput of autoregressive decoding. RelaySpec also generalizes to EAGLE-3, improving throughput by up to 105\\% over the unadapted drafter across three LoRA-fine-tuned targets. RelaySpec adapts an existing drafter with thousands of target-generated trajectories instead of training a new one from scratch, which for DFlash takes roughly 800,000 examples.",
+      "id": "2612.47153v1",
+      "title": "Trojan Workers in Decentralized LLM Inference",
+      "summary": "Decentralized AI worms such as Akvan shard an open-weight large language model (LLM) across compromised edge and IoT devices to generate exploits without a central server or kill switch. Because the weights are public, a defender can join the swarm with a honeypot (Trojan) worker hosting one interior layer to quietly sabotage generated code. Prior work assumes peer-to-peer activation monitors easily catch fake workers. We test whether a Trojan worker can evade those monitors and still achieve defensive disruption. We run an exact local simulation of layer-sharded inference on two open-weight models (Ministral-3-8B and Qwen3-4B) and evaluate generated Python programs in an isolated unit-test sandbox. Our stealthy Trojan worker estimates the next token from its single layer's hidden state alone, then nudges activations strictly along directions typical of normal runs and within normal magnitude bounds. Our single-layer Trojan strategy succeeds at both evading statistical anomaly monitors and altering generated code. Aligning edits with normal activation directions drops per-token detection AUROC from near-perfect on random or norm-matched noise down to near-chance, avoiding rollback alarms so most tokens still flow through the Trojan worker. These stealthy edits alter generated Python programs on roughly half to over two-thirds of affected tasks and break working solutions, though aggregate pass@1 stays flat on compact 4B-8B models because breaking working programs is offset by flipping failing outputs into passing. Overall, single-layer monitor evasion with active output perturbation is achievable in layer-sharded swarms, leaving net functional sabotage to be tested on larger models or with coordinated multi-layer workers.",
       "authors": [
-        "Aryama V Murthy",
-        "Yashas Kotre",
-        "Mukund Hebbar",
-        "Maneesh Kumar Singh",
-        "Priyesh Shukla"
+        "Niccolò Ronchetti"
       ],
-      "published": "2026-12-29T11:48:28Z",
-      "updated": "2026-12-29T11:48:28Z",
-      "url": "http://arxiv.org/abs/2612.46444v1",
+      "published": "2026-12-29T18:47:22Z",
+      "updated": "2026-12-29T18:47:22Z",
+      "url": "http://arxiv.org/abs/2612.47153v1",
       "categories": [
         "cs.LG",
         "cs.AI",
-        "eess.SY"
+        "cs.CR"
+      ],
+      "matched_keywords": [
+        "LLM"
+      ]
+    },
+    {
+      "id": "2612.47152v1",
+      "title": "ARISE: AI-RAN Infrastructure Sharing and Elastic Orchestration",
+      "summary": "The AI-RAN paradigm envisions shared \\gpu infrastructure concurrently serving \\gls{ran} and \\gls{ai} workloads, unlocking new revenue streams and improving resource utilization. However, unregulated \\gpu sharing can compromise \\gls{ran} reliability, while strict partitioning wastes resources. To address this challenge, we present \\name, a full-stack resource management framework for AI-RAN that jointly addresses flexible workload placement and \\gpu resource allocation across heterogeneous edge clusters. \\name spans all three layers of the resource management stack: (i)~\\textit{orchestration}: a modular architecture supporting the end-to-end lifecycle of \\gls{ran} and \\gls{ai} workloads; (ii) ~\\textit{infrastructure sharing}: dynamic, fine-grained, isolation-aware workload multiplexing with a novel sharing mechanism for AI-RAN; and (iii)~\\textit{resource allocation}: a fast, near-optimal algorithm for energy-efficient placement. We validate \\name (i) experimentally, via a prototype on a multi-node \\gpu cluster integrated with a private 5G testbed with commercial \\glspl{ru} and smartphones; and (ii) at scale, through simulations. Experiments show that \\name's infrastructure sharing gives a co-located \\gls{llm} a $6.3\\times$ larger KV cache and sustains 64 concurrent inference users where baseline \\gls{mig} sharing saturates beyond 16, with a $4\\times$ larger context window, without degrading \\gls{ran} performance, while cutting power consumption by $28$--$44\\%$ relative to the \\texttt{MostAllocated} Kubernetes scheduler. At scale, \\name satisfies workload prioritization and isolation requirements by construction and reduces the number of active servers by $13$--$76\\%$ relative to an always-on deployment, depending on the load.",
+      "authors": [
+        "Niloofar Mohamadi",
+        "Reshma Prasad",
+        "Alessandro Vacca",
+        "Stefano Maxenti",
+        "Salvatore D'Oro"
+      ],
+      "published": "2026-12-29T18:45:40Z",
+      "updated": "2026-12-29T18:45:40Z",
+      "url": "http://arxiv.org/abs/2612.47152v1",
+      "categories": [
+        "cs.DC",
+        "cs.NI"
+      ],
+      "matched_keywords": [
+        "LLM"
+      ]
+    },
+    {
+      "id": "2612.47147v1",
+      "title": "PixelWorld: Physically Consistent Video Generation with Pixel Programming",
+      "summary": "Video generators produce visually realistic videos, yet still struggle with physical consistency. To better model physics, recent hybrid approaches decouple 3D simulation from diffusion rendering, but 3D scene construction can distort geometry or materials and downstream diffusion can still alter the prescribed motion. We observe that LLMs can write code not only to model a scene and its physical dynamics, but also to directly output the resulting RGB frames. Building on this observation, we introduce PixelWorld, a simple, training-free framework for pixel programming, in which an LLM writes and executes Python code to compute scene dynamics and output raw RGB frames directly, without external physics engines, 3D renderers, or diffusion models. Across 9 benchmarks covering physical video, embodied video, and image tasks, PixelWorld with GPT-6.3-Astra outperforms all compared diffusion and hybrid baselines on primary metrics. Evaluating 14 LLMs on the physical video tasks further shows that multiple LLM backbones broadly surpass existing video generators, while PixelWorld consistently outperforms both Blender and Blender-guided diffusion in controlled comparisons with GPT-6.2-Sol. Notably, PixelWorld can achieve lower generation costs than commercial video APIs, and with GPT-6.3-Astra still outperforms video diffusion baselines even without visual tokens. Our work establishes pixel programming as a simple, general paradigm for physical world modeling with LLMs directly in pixel space.",
+      "authors": [
+        "Siyuan Ma",
+        "Ruotian Peng",
+        "Yuntian Wang",
+        "YuAn Wang",
+        "Yu Qi"
+      ],
+      "published": "2026-12-29T18:44:12Z",
+      "updated": "2026-12-29T18:44:12Z",
+      "url": "http://arxiv.org/abs/2612.47147v1",
+      "categories": [
+        "cs.AI",
+        "cs.CV"
+      ],
+      "matched_keywords": [
+        "LLM"
+      ]
+    },
+    {
+      "id": "2612.47128v1",
+      "title": "ATLAS: Per-Terminal Agentic Uplink Scheduling for LEO Direct-to-Satellite IoT",
+      "summary": "Energy-efficient uplink access in direct-to-satellite Internet of Things networks depends on satellite visibility, terminal mobility, and blockage. This letter proposes ATLAS, an agentic dual-loop controller that adapts uplink access to individual terminals. Using a predictive world model that combines orbital geometry with plausible terminal trajectories to estimate uplink and beacon reception probabilities over upcoming satellite passes, a server-side planner selects among tuned access rules and a multi-pass transmission plan and communicates its decision through acknowledgments. At comparable latency, simulations show 6-9% less energy per delivered message than the best access rule optimized separately for each scenario, for sparse coverage with blockage or for high mobility. The controller also saves 9% over the best common rule for heterogeneous terminals while staying within 0.7% of the best-tuned access rule in dense constellations.",
+      "authors": [
+        "Mostafa Darabi",
+        "Jalal Jalali",
+        "Adnan Shahid"
+      ],
+      "published": "2026-12-29T18:31:11Z",
+      "updated": "2026-12-29T18:31:11Z",
+      "url": "http://arxiv.org/abs/2612.47128v1",
+      "categories": [
+        "eess.SP",
+        "cs.NI"
+      ],
+      "matched_keywords": [
+        "RAG",
+        "Agent"
+      ]
+    },
+    {
+      "id": "2612.47121v1",
+      "title": "Democratizing AI Safety Training: A Framework for Federated Inference Guardrail Deployed on Language Models",
+      "summary": "Large Language Models (LLMs) are widely used for distributed inference, where separate instances of the model, each serving their own users, such as LLM-powered devices across a hospital's wards or agents from a multi-agent system. Ideally, each of these instances needs safety guardrails trained centrally on labelled data. However, these data are often inaccessible across deployments due to privacy and data-sharing constraints and dedicated guard models are often too large to run alongside small, locally deployed models. Hence, this paper presents Federated Inference Guardrail (FIG), a framework in which LLM deployments contribute their activation statistics across harmful and benign data classes captured during inference to build a shared guardrail in a closed form and in a single round, without prompt sharing and with no iterative optimizations. Across two model families and three safety tasks, FIG matches a centrally trained probe on all data, improving AUPRC by up to 2.6x over a guardrail built by a single deployment alone, and outperforms dedicated guard models while adding over 40x less latency. Within FIG, adding noise once to the shared statistics comes within 0.015 AUPRC of differentially privacy training (DP-SGD) at a strong privacy, in one round instead of about 1,200 training rounds.",
+      "authors": [
+        "Akshit Srivastava",
+        "Pin-Yu Chen"
+      ],
+      "published": "2026-12-29T18:27:29Z",
+      "updated": "2026-12-29T18:27:29Z",
+      "url": "http://arxiv.org/abs/2612.47121v1",
+      "categories": [
+        "cs.LG",
+        "cs.CL"
       ],
       "matched_keywords": [
         "LLM",
-        "RAG"
+        "Agent"
       ]
     },
     {
-      "id": "2612.46436v1",
-      "title": "Electrical control of amplitude and phase in graphene-superconductor terahertz nanoplasmonic waveguide modulators",
-      "summary": "The integration of superconducting electrodynamics with electrically tunable two-dimensional materials offers new opportunities for active terahertz (THz) nanophotonics. Here, we introduce a hybrid nanoplasmonic waveguide integrating graphene, hexagonal boron nitride and the layered high-temperature superconductor BSCCO, enabling electrical control of both amplitude and phase at deeply subwavelength scales. Through analytical modelling and numerical simulations, we reveal how superconducting electrodynamics and gate-tunable graphene conductivity jointly govern plasmonic mode coupling, electromagnetic confinement and dissipation. At 150 GHz, the hybrid architecture supports electromagnetic waveguiding through a 100 nm slot, corresponding to 1/20,000 of the free-space wavelength. Electrical gating enables an amplitude modulation efficiency of 0.065 dB/um and phase tunability of 1.49 rad/mm at 10 K. Compared with an equivalent gold-based architecture, the superconducting waveguide exhibits reduced propagation loss, approximately 10% enhanced phase tunability and an 18% improvement in the amplitude-modulation figure of merit. Comparative investigations of conventional and high-temperature superconductors reveal material-dependent design principles for electrically reconfigurable nanoplasmonics. By harnessing superconducting electrodynamics and gate-tunable graphene, this work opens new opportunities for integrated THz nanophotonic circuits combining coherent radiation generation, guiding, amplitude and phase modulation, and detection within a unified superconducting material platform.",
+      "id": "2612.47118v1",
+      "title": "PanoExchange: Consistent Multi-Agent World Modeling with a Shared Panoramic State",
+      "summary": "Multi-agent world models aim to generate consistent observations of a shared, evolving environment from different viewpoints. However, the limited coverage of individual perspective views makes it difficult to maintain global consistency across agents even when individual predictions are plausible. Our key insight is to reformulate multi-agent generation as joint prediction of an explicit shared scene state and the agents' observations. We use panoramic video since it provides context in all viewing directions while retaining the 2D frame structure used by pretrained video generators. Based on this insight, we present PanoExchange, a two-stage framework for joint panoramic and perspective video generation. We first use depth-guided scene alignment to project the initial observations into a sparse panorama and complete it to initialize the shared panoramic state. During joint generation, we propose PanoExchange Attention for bidirectional feature exchange based on geometry-guided token correspondences, allowing the perspective streams to contribute local evidence and retrieve evolving panoramic context. We further construct the PanoXAgent dataset through an agentic pipeline, pairing synchronized perspective and panoramic videos with camera poses, actions, and text annotations across three levels of camera motion. Quantitative and qualitative results demonstrate the effectiveness of PanoExchange in generating high-quality multi-agent videos with improved consistency in jointly visible regions.",
       "authors": [
-        "Samane Kalhor",
-        "Mingqi Zhang",
-        "Kaveh Delfanazari"
+        "Haowen Sun",
+        "Yiwei Zhang",
+        "Ruian Zeng",
+        "Yanran Zhang",
+        "Wenzhao Zheng"
       ],
-      "published": "2026-12-29T11:39:41Z",
-      "updated": "2026-12-29T11:39:41Z",
-      "url": "http://arxiv.org/abs/2612.46436v1",
+      "published": "2026-12-29T18:26:53Z",
+      "updated": "2026-12-29T18:26:53Z",
+      "url": "http://arxiv.org/abs/2612.47118v1",
       "categories": [
-        "eess.SY",
-        "cond-mat.mes-hall",
-        "cond-mat.supr-con",
-        "cs.AR",
-        "quant-ph"
+        "cs.CV"
       ],
       "matched_keywords": [
-        "Harness"
+        "RAG",
+        "Agent"
       ]
     },
     {
-      "id": "2612.46434v1",
-      "title": "MCP-TRIDENT: Finding MCP Server Vulnerabilities through Repository-Adaptive Query Synthesis",
-      "summary": "Model Context Protocol (MCP) connects AI agents to external systems, but vulnerabilities in otherwise trusted server code can expose sensitive operations to untrusted inputs. Detecting such flaws is challenging because inputs arrive through multiple MCP capabilities and server interfaces, while their paths to sensitive operations depend on each repository's implementation. We present MCP-TRIDENT, a repository-adaptive approach to detecting vulnerabilities in MCP servers. It identifies externally influenced inputs in MCP capabilities and server-facing interfaces, combines reusable CodeQL models with repository-specific query generation to recover candidate data flows, and assesses each flow against capability intent and security checks. We also construct MCP-RepoCVE, a benchmark of 129 disclosed CVEs organized into 114 vulnerable-patched version pairs. On this benchmark, MCP-TRIDENT achieves a best-observed recall of 91.47% and F1 score of 79.46%, while avoiding false positives on patched versions for up to 90 of the 129 CVEs. An ablation study shows that repository-adaptive query generation improves detection, and further analysis shows strong performance across diverse MCP entry points and code-flow complexities.",
+      "id": "2612.47109v1",
+      "title": "Subsidized Fair Division with Market Values",
+      "summary": "Simultaneously fair allocations when agents have subjective valuations, as well as each good has a separate market value, identical across all agents, have been studied by Barman, Ebadian, Latifian, and Shah (AAAI 2025). We introduce monetary payments (i.e. subsidies) into their model and call it the \\emph{subsidized fair division with market values (SFDM)} problem, where the goal is to get a simultaneously envy-free allocation by offering monetary payments, referred to as an {\\em envy-freeable} allocation. We show that an envy-freeable allocation always exists and can be computed in polynomial time in the SFDM model. When the instance consists of two agents or subjective bivalued goods, we show that the instance always admits a {\\em simultaneous EF1} allocation, which is also envy-freeable. We also show that such an allocation may not exist for three agents. We further consider envy-freeable allocations in the cases of unit market values, and binary market values. When the market values are replaced by agents' subjective values, we show that an envy-freeable allocation may not exist in the resulting {\\em multi-dimensional valuations} setting. Thus, our work establishes tight conditions under which multi-dimensional envy-freeness can be achieved through monetary payments. We also consider the notion of proportionality under market values and monetary payments.",
       "authors": [
-        "Shiwu Zhao",
-        "Yeting Li",
-        "Xingchen Chen",
-        "Ze Jin",
-        "Guoqiang Zheng"
+        "Keshav Ranjan",
+        "Mohammad Azharuddin Sanpui",
+        "Prajakta Nimbhorkar"
       ],
-      "published": "2026-12-29T11:37:21Z",
-      "updated": "2026-12-29T11:37:21Z",
-      "url": "http://arxiv.org/abs/2612.46434v1",
+      "published": "2026-12-29T18:21:41Z",
+      "updated": "2026-12-29T18:21:41Z",
+      "url": "http://arxiv.org/abs/2612.47109v1",
       "categories": [
-        "cs.CR",
-        "cs.SE"
+        "cs.GT",
+        "cs.DS",
+        "cs.MA"
       ],
       "matched_keywords": [
         "Agent"
       ]
     },
     {
-      "id": "2612.46433v1",
-      "title": "From Suppression to Navigation: Understanding and Designing for Situated LLM Sycophancy",
-      "summary": "Large language models (LLMs) exhibit sycophancy, prioritizing agreement with users over accurate or critical engagement. While prior work has identified diverse sycophancy subtypes and shown that user reception varies, how users differentially evaluate distinct subtypes and what factors shape their divergent judgments remain understudied. We address these gaps by synthesizing ML, NLP, and HCI research into a taxonomy of seven sycophancy subtypes. Grounded in this taxonomy, we conducted a two-stage study with 14 active LLM users, combining storyboard interviews with hands-on interaction and co-design. We find that users experience sycophancy not as a static defect, but as an interactive boundary renegotiated across contexts by situated expectations. Beyond suppression, we identify design opportunities for navigating sycophancy by making model dispositions transparent, enabling actionable plurality, and supporting continuous behavioral calibration. Finally, we argue that these mechanisms should look beyond momentary user preferences, fostering critical reflection and preserving human agency in ongoing decisions.",
+      "id": "2612.47105v1",
+      "title": "EchoCUA: Accelerating Computer-Use Agents with Lossless Speculation on Tokens and Screenshots",
+      "summary": "Computer-use agents (CUAs) alternate between multimodal LLM calls and post-action waits for the graphical interface to update. Existing CUAs generate repetitive outputs during decoding and rely on fixed post-action delays, making them inefficient and leaving the GPU underutilized. To address these bottlenecks, we introduce EchoCUA, a lossless acceleration system that reuses earlier responses to accelerate decoding and repurposes post-action waits for speculative early inference. During decoding, EchoCUA merges candidate continuations retrieved from earlier responses with those from a lightweight draft model into a speculation tree verified in a single forward pass. After each action, EchoCUA uses adaptive visual stabilization to release screenshots promptly while concurrently prefilling shared context and launching speculative inference on candidate screenshots. Experiments on OSWorld and MobileWorld show that EchoCUA achieves a 1.55x-3.09x decoding speedup and reduces end-to-end task time by 39.7-53.8% over the autoregressive baseline while preserving task success rate.",
       "authors": [
-        "Yuchen Wu",
-        "Yumeng Wang",
-        "Yi Evie Zhang",
-        "Ge Wang"
+        "Xiangru Jian",
+        "Zhiang Wu",
+        "Lingwei Gu",
+        "Wei Pang",
+        "Jimmy Lin"
       ],
-      "published": "2026-12-29T11:36:07Z",
-      "updated": "2026-12-29T11:36:07Z",
-      "url": "http://arxiv.org/abs/2612.46433v1",
+      "published": "2026-12-29T18:18:49Z",
+      "updated": "2026-12-29T18:18:49Z",
+      "url": "http://arxiv.org/abs/2612.47105v1",
       "categories": [
-        "cs.HC",
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "matched_keywords": [
+        "LLM",
+        "Agent"
+      ]
+    },
+    {
+      "id": "2612.47103v1",
+      "title": "Extraction of Adverse Drug Events Using Knowledge-enhanced Transformer-based Models",
+      "summary": "Adverse drug events (ADEs) pose a significant challenge to patient safety and call for advanced methods to identify and extract them from clinical notes. We investigate two innovative approaches to improving ADE extraction. The first uses biomedical knowledge graphs to guide model training through embedding space mapping. The second uses GPT to augment the training data and thereby distill knowledge from a large language model (LLM). Extensive experiments on the 2018 n2c2 dataset demonstrate that both approaches improve ADE detection while maintaining or improving model efficiency. Our findings suggest that integrating external knowledge and using LLMs for data augmentation can significantly improve both the accuracy and the memory efficiency of ADE extraction.",
+      "authors": [
+        "Yu Geng",
+        "Li Liu",
+        "William K. Cheung"
+      ],
+      "published": "2026-12-29T18:18:09Z",
+      "updated": "2026-12-29T18:18:09Z",
+      "url": "http://arxiv.org/abs/2612.47103v1",
+      "categories": [
+        "cs.CL"
+      ],
+      "matched_keywords": [
+        "LLM"
+      ]
+    },
+    {
+      "id": "2612.47083v1",
+      "title": "Rethinking Evaluation Awareness in LLMs: What are we Measuring?",
+      "summary": "Large language models can often recognise when they are being evaluated and deceptively `hide' their capabilities, undermining human oversight. Recent work monitors and steers this evaluation awareness (EA) with standard interpretability tools. However, such tools are only useful if EA benchmarks capture a representation that is disentangled from input confounds such as prompt register, concentrated for easy control, shared across benchmarks to generalise to unfamiliar environments, and causally used by the model. We test this against register controls, which mimic the benchmarks' surface contrasts without evaluation vocabulary. Across two reasoning-model families, the controls rival the benchmarks in monitoring, geometry and, partly, steering, and benchmarks align more with them than with each other. Current EA benchmarks might thus measure their own contrasts rather than a shared phenomenon.",
+      "authors": [
+        "Darpan Aswal"
+      ],
+      "published": "2026-12-29T18:08:07Z",
+      "updated": "2026-12-29T18:08:07Z",
+      "url": "http://arxiv.org/abs/2612.47083v1",
+      "categories": [
+        "cs.CL",
         "cs.AI"
       ],
       "matched_keywords": [
@@ -121,317 +235,182 @@
       ]
     },
     {
-      "id": "2612.46417v1",
-      "title": "The circular Sisyphus random walk model",
-      "summary": "We study, using analytical techniques, the time-dependent behavior of the circular Sisyphus random walk model, an infinite stochastic Markov chain whose dynamics is determined by the following jumping rule: at every discrete time step the walker has a finite probability $q$ to move one step upward towards her target at the top of the `ladder' and a complementary probability $1-q$ to fall back to her initial position, resulting in the need to restart the climbing process. A climber who reaches her target after making $x_0$ upward steps in a row (without a single stumble in between) is doomed to restart the circular Sisyphean process all over again from the bottom of the ladder. We determine the time-dependent success rate function $S(t;q,x_0)$ of the system, the fraction of circular Sisyphus random climbers who reach their target after making exactly $t$ steps. We identify a special family of initial conditions that leads to stationary configurations of the circular random climbers with constant (time-independent) success rate functions. Interestingly, it is explicitly proved that, for generic initial conditions, the characteristic relaxation time of the system towards an equilibrium steady-state configuration is independent of the size $x_0$ of the system and it diverges in the deterministic $q\\to1$ limit. The analytically derived results are used to analyze the underlying dynamics of the `conditional success game', a highly risky investment strategy in which a reward $P(x_0)$, which is a monotonically increasing function of the height $x_0$ of the challenge, is offered to agents who succeed in making $x_0$ successful steps in a row.",
+      "id": "2612.47078v1",
+      "title": "Shall be machined: A Framework for Reliable Generative AI over Industrial Governance Documentation",
+      "summary": "A highly increasing interest for exploiting Generative AI has placed large language models (LLMs) at the center of many current solutions to a variety of information access and cognitive offloading tasks. Although these models seem to exhibit advanced capabilities in solving many of these needs, the limitations of LLMs sustain a comparable level of research interest. The implications of these drawbacks extend to domains of application where the strict quality of the predictions generated by LLMs becomes crucial for risk-averse decision making. Within this space of problems, we propose a plug-and-play framework to study the performance of LLMs for a rich ensemble of prompting strategies when approaching self-supported question answering, aimed at reducing the exposure to the risk associated with subpar responses for highly sensitive decisions. A rigorous experimentation is carried out over a test collection of realistic cases from industrial governance documentation in energy domain, dedicatedly built for this work. We verify the tendency of LLMs to sufficiently align with persuasive statements, where sycophancy phenomena manifests as a double-edge sword. While it enables incorporating domain-specific external knowledge into an LLM to complement its powerful generative abilities, it also allows for undesired manipulation of the generated response, either malicious or unintentional. Additionally, we exploit self-reported LLM confidence to measure the correctness of an answer for a question and then approach its prediction during inference.",
       "authors": [
-        "Shahar Hod"
+        "Dario Garigliotti",
+        "Bjarte Johansen",
+        "Jakob Vigerust Kallestad",
+        "Jan Arne Telle"
       ],
-      "published": "2026-12-29T11:23:18Z",
-      "updated": "2026-12-29T11:23:18Z",
-      "url": "http://arxiv.org/abs/2612.46417v1",
+      "published": "2026-12-29T18:06:09Z",
+      "updated": "2026-12-29T18:06:09Z",
+      "url": "http://arxiv.org/abs/2612.47078v1",
       "categories": [
-        "cond-mat.stat-mech"
+        "cs.CL"
+      ],
+      "matched_keywords": [
+        "LLM"
+      ]
+    },
+    {
+      "id": "2612.47068v1",
+      "title": "Toward Calibrating Mental Models of LLM-Infused Search through Onboarding",
+      "summary": "Information seeking requires choosing what to look for and which sources to use. LLM-infused search now makes these choices for users, out of their sight. On controversial topics where no single answer is correct, these choices depend heavily on how users word their questions. Prior work has found that LLM-infused search widens the gap between people with different views more than traditional search does. People write more prompts that lean toward their own view, and judge what they find more one-sidedly. This gap builds up from individual searches. Users carry over misconceptions from traditional search, such as assuming that their own wording is neutral, and these need calibration. We propose a brief onboarding workflow, completed before users rely on LLM-infused search in everyday use, in which users experience this selective exposure, see how it shifts their own and others' opinions, and learn how their wording shapes what a response covers. We envision that calibrating mental models at the individual level can narrow the gap at the collective level. In this paper, we argue why such onboarding could calibrate users' mental models of LLM-infused search, and outline the challenges and open questions in designing it.",
+      "authors": [
+        "Huang Oliver",
+        "Kazemitabaar Majeed",
+        "Wang April"
+      ],
+      "published": "2026-12-29T18:02:22Z",
+      "updated": "2026-12-29T18:02:22Z",
+      "url": "http://arxiv.org/abs/2612.47068v1",
+      "categories": [
+        "cs.HC"
+      ],
+      "matched_keywords": [
+        "LLM"
+      ]
+    },
+    {
+      "id": "2612.47064v1",
+      "title": "Discovering Efficient Formulas from Code World Models",
+      "summary": "Frontier coding agents increasingly build interactive three-dimensional worlds, games, and procedural videos as standalone single-file HTML programs in Three.js, WebGL2, and OpenGL Shading Language (GLSL). Without external asset files or precomputed lookup textures, these world modeling codes simulate classical, quantum, and relativistic physical laws directly at runtime. Yet when closed-form expressions are unknown or unstable in single-precision shaders, coding models fall back to coarse numerical loops such as Newton iteration, Riemann quadrature, and fixed-step trajectory integration. These runtime loops inflate arithmetic cost. They also introduce discretization banding, horizon staircases, and secular trajectory drift. We study automatic discovery of closed-form analytical laws from executable world modeling codes. Our autonomous neuro-symbolic agent mines physical simulation loops from open-source worlds and synthesizes converged continuum reference solvers. It verifies dimensionless coordinate reductions via a nearest-neighbor sufficiency test, actively samples curved singular boundaries, and pairs symbolic regression with interval-arithmetic pole certification. Evaluated across 3,183 standalone single-HTML repositories and 32 physical kernels in eight domains, our discovered formulas cut arithmetic cost by over an order of magnitude while surpassing the continuum accuracy of the original finite-step loops on over half of all tasks. Dropping certified formulas back into complete standalone worlds delivers large runtime speedups and removes visual discretization defects.",
+      "authors": [
+        "Kai Ruan",
+        "Hao Sun"
+      ],
+      "published": "2026-12-29T17:59:47Z",
+      "updated": "2026-12-29T17:59:47Z",
+      "url": "http://arxiv.org/abs/2612.47064v1",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
       ],
       "matched_keywords": [
         "Agent"
       ]
     },
     {
-      "id": "2612.46407v1",
-      "title": "Anonymous Authorization and Multilevel Delegation for Autonomous Agents",
-      "summary": "When delegating tasks, autonomous agents must grant only permissions they hold and conserve a shared budget across branches. To protect privacy, an independent service must validate the prior grant, check each delegation's scope and budget allocation, and bind the verified attributes to new grants without learning balances or permissions. AnonDel supports anonymous multilevel delegation with blindly signed notes bound to their holders. Delegation and spending reuse the input note's certified bounds. The wallet controls payments and checks merchant-signed orders against committed attributes. Credential commitment linking projects hidden attributes across credential families onto one commitment. Arithmetic commitment linking binds existing commitments to a Groth16 witness without extra circuit constraints or linking proofs. For each budget split, joint extraction yields one witness that matches the signed attributes and opens both output commitments. The service can blindly issue two independently usable notes. For a fixed circuit and commitment maps, our rank criterion gives the fewest extra scalar linear conditions needed to rule out offsetting commitment changes. After joint projection, our delegation circuit attains this minimum of one per split without extra constraints or private wires. We prove joint knowledge soundness under the q-discrete logarithm assumption in the algebraic group and random oracle models and establish authorization integrity, budget conservation, and privacy under an explicit leakage profile. On BN254, AnonDel cuts total online time for delegation chains by 83.0-85.2% over Zero-Knowledge Mandates. On BLS24-509, it cuts online attribute-linking time by 66.6-72.0% relative to our LegoGro16 baseline.",
+      "id": "2612.47059v1",
+      "title": "Bifocal: Decoupled Near-Private and Far-Shared KV Drafting for Long-Context Speculative Decoding",
+      "summary": "Speculative decoding accelerates large language model inference by pairing a lightweight drafter with parallel target verification. In long-context scenarios, high acceptance depends on distant context, creating a memory-context trade-off: O(1) sliding-window drafters discard long-range evidence, whereas full-history drafters maintain an O(L) key-value (KV) cache that crowds out concurrent GPU requests or requires host offloading. To resolve this trade-off, we introduce BIFOCAL, which keeps an O(1) private ring for nearby tokens and reads distant KV directly from the target cache using one target layer as a parameter-free selector. For multi-head latent attention (MLA) targets, an MLA BIFOCAL drafter shares one compressed layout across near and far states. However, MLA drafting can increase compute-bound overhead at large batch sizes, and unaligned near-far KV mixing works only on MLA targets: on grouped-query attention (GQA) targets, combining independent private and target KV in one softmax starves final-layer far attention. To enable GQA drafting, we introduce BIFOCAL-ANCHOR, which aligns near and far subspaces via learned local residuals on the target KV basis. At 128K tokens, both designs cut private draft KV by over 99.6% without host offload. On LongCat-Flash-Lite, BIFOCAL achieves the highest acceptance across five long-context retrieval and agent benchmarks and serves 96 concurrent 64K-128K requests faster than host-offloaded HiDraft. On Qwen3-4B/8B, BIFOCAL-ANCHOR delivers strong long-context acceptance across eight benchmarks and higher concurrent 128K inference efficiency.",
       "authors": [
-        "Zhi Lu",
-        "Da Kuang"
+        "Jikai Wang",
+        "Mingliang Zhang",
+        "Haolin Chu",
+        "Zixv Jiang",
+        "Tianyu Liu"
       ],
-      "published": "2026-12-29T11:16:52Z",
-      "updated": "2026-12-29T11:16:52Z",
-      "url": "http://arxiv.org/abs/2612.46407v1",
+      "published": "2026-12-29T17:56:38Z",
+      "updated": "2026-12-29T17:56:38Z",
+      "url": "http://arxiv.org/abs/2612.47059v1",
       "categories": [
-        "cs.CR"
+        "cs.CL"
       ],
       "matched_keywords": [
         "Agent"
       ]
     },
     {
-      "id": "2612.46406v1",
-      "title": "SPOF-Bench: Matched-Budget Evaluation of Multi-Hop Fourth-Party Risk Across LLM Agents and System-1 Decision Models",
-      "summary": "Enterprise risk agents face correlated outages when nominally redundant suppliers share an unobserved upstream component. Most multi-period benchmarks summarize trajectories with a single terminal score and evaluate tool-calling large language models (LLMs) separately from single-pass System-1 decision models. We present SPOF-Bench, an open deterministic underwriting benchmark over hidden two- and three-hop vendor graphs whose upstream cores degrade and whose vendors re-wire mid-horizon without disclosing the new target. Using keyed SHA-256 state forking, 14 anti-shortcut checks, and fixed-liquidation Monte Carlo Run-off valuation (0.000000 offline replay discrepancy), we evaluate 10 tool-calling LLMs, 11 System-1 decision models, and a classical budgeted Bayesian hidden Markov filter under identical probe budgets. Across 64 paired worlds (starting capital 280k simulated USD), Gemini 4 Neon, Claude Opus 5.5, and GPT-6.3-Astra achieve nearly identical Trap Selectivity (56.7-57.9 pp) while differing by 218.8k simulated USD in mean net wealth owing to underwriting posture and active exit discipline. Our budgeted Bayesian filter outperforms a rule heuristic (+75.8k simulated USD) and 9 of 11 interactive System-1 models, whereas adaptive frontier reasoning leads under three-hop vendor drift. Among single-pass models, Perplexity Decider V1.2 matches mid-tier LLM wealth (+385.7k simulated USD) at USD 0.37 total API billing (138x below top-ranked Gemini 4 Neon and 50-78x below paid mid-tier LLMs GLM-5.4 and Qwen4-Max under run-date pricing). Paired full-context evaluations and fixed expected-value belief audits further decouple action-head control errors from raw probability miscalibration.",
+      "id": "2612.47046v1",
+      "title": "DyBenchEval: A Comprehensive Evaluation Suite for Measuring LLM-as-Dynamic-Benchmarker",
+      "summary": "Dynamic benchmarking is an essential research direction in the evaluation of large language models (LLMs) to avoid data contamination. Although existing works have proposed LLM-based methods for dynamic benchmarking, a unified paradigm for performance comparison among different LLMs remains lacking, which hinders researchers from model selection for specific domains and tasks. To address this challenge, we propose a comprehensive evaluation suite called DyBenchEval, including a novel seed dataset across 4 domains and 7 tasks as well as multi-aspect evaluation metrics. A cross data filling method is utilized for high-quality data augmentation with domain/task-level similarity, aiming to overcome the data scarcity problem. For automatic metrics, we consider coherence, correctness, and diversity of LLM-generated evaluation samples, simultaneously measuring the respective quality of generated questions / answers and the relationship between them. Extensive experimental results on DyBenchEval reveal deficiencies in 11 mainstream closed-source and open-source LLMs when dealing with dynamic benchmarking across different domains and tasks.",
       "authors": [
-        "Zidan Zhu"
+        "Pei Ke",
+        "Jingye Wang",
+        "Maolin Sun",
+        "Lan Wang",
+        "Haitao Peng"
       ],
-      "published": "2026-12-29T11:16:52Z",
-      "updated": "2026-12-29T11:16:52Z",
-      "url": "http://arxiv.org/abs/2612.46406v1",
+      "published": "2026-12-29T17:53:27Z",
+      "updated": "2026-12-29T17:53:27Z",
+      "url": "http://arxiv.org/abs/2612.47046v1",
       "categories": [
         "cs.CL",
         "cs.AI"
       ],
       "matched_keywords": [
-        "LLM",
-        "Agent"
+        "LLM"
       ]
     },
     {
-      "id": "2612.46398v1",
-      "title": "Prescribed-time constrained distributed optimization over weight-unbalanced directed graphs: an enhanced zero-gradient-sum approach",
-      "summary": "This paper studies the prescribed-time distributed optimization problem over weight-unbalanced directed graphs. To address the difficulty caused by graph imbalance, a distributed estimator is first designed to recover the left eigenvector associated with the zero eigenvalue of the Laplacian matrix within a prescribed time. Based on this estimator, an enhanced zero-gradient-sum optimization algorithm is proposed, which achieves prescribed-time convergence over weight-unbalanced digraphs while allowing free initialization of the optimization states. The convergence is accomplished in two stages. In the first stage, the estimator obtains the required left eigenvector exactly within the prescribed time $T_1$, and simultaneously each agent reaches the minimizer of its local cost function. In the second stage, neighbor interactions drive all agents to the global minimizer within another prescribed time $T_2$. Consequently, all agents reach the global optimum within the user-specified time $T_1+T_2$, without requiring special initialization. Furthermore, the proposed enhanced zero-gradient-sum framework is extended to equality-constrained distributed optimization over general directed graphs, in which only the local constraint matrices are required to be of full row-rank, consequently accommodating redundant constraints across agents. The effectiveness of the proposed algorithms is demonstrated through numerical simulations.",
+      "id": "2612.47039v1",
+      "title": "TickSSM 4: Bounded-Drive Oscillatory State Space Models for Full Limit Order Book Microstructure Forecasting",
+      "summary": "Trade-only continuous-time state space models (SSMs) offer O(1) streaming memory on irregular financial streams but miss multi-level limit order book (LOB) liquidity, oscillatory order-flow dynamics, bounded unseen-asset stability, and spread-crossing execution realism. We introduce TickSSM 4, a compact L2+trade model family (Nano 178.6K, Micro 389.0K, and Base 1.43M requiring 11.4 to 72.0 KB of O(1) FP32 state), built around four components: a scale-invariant 10-level L2 + book-delta (ΔB_t) spatial encoder; a Bounded-Drive Oscillatory ZOH block pairing real exponential and 2x2 damped rotary complex modes under a convex tanh drive that provably guarantees |s_t^{(r)}| <= 1 and ||z_t^{(c)}||_2 <= \\sqrt{2} (cutting unseen-asset peak state norm 10.1x from 9.63 to 0.96); a residual hybrid GRU with exact Log-HAR anchoring; and an execution-aware multi-horizon head accelerated by fused FP32 Triton kernels (21x to 52x faster than PyTorch loops, 0.00 carry error). On 3.53M Near-OOT events (Jun 2025, unseen DOGE/XRP), all three tiers beat HAR-L2, 74-feature LightGBM-L2 (+670.8 bps), Ridge-L2, frozen 3.54M TickSSM 3 (-554.7 bps), and matched DeepLOB-GRU (+782.0 bps) on 60s net-of-spread PnL, reaching +1,015.0 bps (Base) and +992.1 bps (Nano INT8). Under 4 to 6 month Far-OOT stress (8.37M events, unseen SUI/AVAX), every baseline turns negative (-398 to -813 bps) while TickSSM 4 Base INT8 stays profitable (+344.4 bps, QLIKE 0.210). On 21-month OOT 60-day SUIUSDT, Base achieves +0.816 pooled VolIC and 0.346 QLIKE (3.42x lower than TickSSM 3).",
       "authors": [
-        "He Wang",
-        "Guanrong Chen",
-        "Huifen Hong",
-        "Wenwu Yu"
+        "Anubhav Pandey"
       ],
-      "published": "2026-12-29T11:13:34Z",
-      "updated": "2026-12-29T11:13:34Z",
-      "url": "http://arxiv.org/abs/2612.46398v1",
+      "published": "2026-12-29T17:49:21Z",
+      "updated": "2026-12-29T17:49:21Z",
+      "url": "http://arxiv.org/abs/2612.47039v1",
       "categories": [
-        "math.OC"
-      ],
-      "matched_keywords": [
-        "Agent"
-      ]
-    },
-    {
-      "id": "2612.46397v1",
-      "title": "Continual Self-Improvement for Personal Agents",
-      "summary": "Reinforcement learning with verifiable rewards (RLVR) has unlocked strong reasoning and tool-use capabilities in large language models, yet bringing recursive self-improvement (RSI) to personal agents remains constrained by the cost of authoring user-specific tasks and verifiers without eroding general competence. We present an open-source framework for data-free agentic RSI in which a single shared policy acts as both proposer and solver inside isolated, tool-equipped executable environments. To prevent autonomous exploration from collapsing onto familiar topics (knowledge preference), we introduce coverage-oriented curriculum initialization via knowledge trees, local embedding-space seed sampling, and user-supplied context, alongside an experimental parametric memory module (Memory Pendant) coupled through a learned token-level router. Without a curated training set of problems and solutions, self-evolved Qwen3 instruct models at all three scales achieve higher mean scores across ten reasoning, knowledge, and coding benchmarks. The 4B model improves on all ten, gaining 1.73 percentage points on average. On a four-choice prediction task derived from PersonalWAB, a shared adapter trained on other users improves accuracy with the same user context. In a separate experiment, finetuning on each user's own history yields a mean paired gain of 3.33 percentage points across 100 users. We also document historical training failures, parametric memory trade-offs, and an end-to-end engineering audit (pr-world-smoke-3). The environment interfaces, task synthesis pipeline, and training cookbook are available in Twinkle at https://github.com/modelscope/twinkle.",
-      "authors": [
-        "Junming Liu",
-        "Zhicheng Zhang",
-        "Gongsheng Li",
-        "Yuze Zhao",
-        "Yingda Chen"
-      ],
-      "published": "2026-12-29T11:12:43Z",
-      "updated": "2026-12-29T11:12:43Z",
-      "url": "http://arxiv.org/abs/2612.46397v1",
-      "categories": [
-        "cs.AI"
-      ],
-      "matched_keywords": [
-        "RAG",
-        "Agent"
-      ]
-    },
-    {
-      "id": "2612.46393v1",
-      "title": "Recursive Self-Improvement for Chip Design: From AI-Assisted EDA Toward the Compute Flywheel",
-      "summary": "Scaling artificial intelligence requires increasingly capable and energy-efficient chips. Rising hardware complexity, full-flow verification demands, and costly, irreversible tape-outs at advanced nodes strain engineering capacity. These pressures motivate a shift from AI-assisted electronic design automation (EDA) toward recursive self-improvement (RSI), in which design agents can modify the mechanisms that govern how they learn from feedback. Most RSI research focuses on virtual domains where feedback is inexpensive but rarely grounded in physical outcomes. In chip design, editable and executable design artifacts combined with external verification tools provide objective, reproducible engineering feedback. This survey distinguishes evolution, self-improvement, and recursion. We trace the development of RSI from self-reproducing automata to agents that rewrite their own code. We formalize weak and strong RSI according to whether the meta-level improvement process itself evolves. We propose six levels of chip design automation (L0-L5). At L5, agents can modify their strategies, workflows, tools, code, and memory and retain these changes across tasks. We compare eight application domains to identify four environmental factors that favor RSI in chip design. Mapping academic and industrial systems onto this hierarchy, we find that first-order loops for refining design artifacts are relatively mature and weak second-order loops are emerging. Strong second-order RSI remains an open goal that requires both stronger models and protected verification boundaries. Finally, we review benchmarks for recursive improvement, failure modes of self-modifying systems, and governance mechanisms. We discuss a potential compute flywheel in which better design agents produce more capable chips that, in turn, accelerate the development of better agents.",
-      "authors": [
-        "Biao Shi",
-        "Zhongxin Huang",
-        "Xing Zhang",
-        "Ke Sun",
-        "Chao Gao"
-      ],
-      "published": "2026-12-29T11:09:12Z",
-      "updated": "2026-12-29T11:09:12Z",
-      "url": "http://arxiv.org/abs/2612.46393v1",
-      "categories": [
-        "cs.AI"
-      ],
-      "matched_keywords": [
-        "Agent"
-      ]
-    },
-    {
-      "id": "2612.46391v1",
-      "title": "AI-assisted machine learning for collider phenomenology: workflow and skill",
-      "summary": "In this work we present $\\texttt{MLCollider}$, a reusable artificial intelligence (AI) agent skill that automates machine learning (ML) analyses for collider phenomenology. By design, it is independent of any specific new physics model. Once users provide simulated signal and background event files and specify their analysis requirements in natural language, the AI coding agent performs the full ML analysis, from event selection and classifier training to the calculation of expected event yields and projected sensitivities. The agent records the settings confirmed by the user in an analysis card. A key feature of $\\texttt{MLCollider}$ is that it provides the complete analysis code in an executable Jupyter notebook. Users can inspect the code and intermediate results at each step and independently reproduce the entire analysis. We validate $\\texttt{MLCollider}$ in searches for invisible and diphoton decays of axion-like particles at the high-luminosity LHC. Given the same event samples and analysis settings, three combinations of coding agents and large language models reproduce the optimal score cuts of a human implemented boosted decision tree analysis. Their projected $2σ$ coupling sensitivities agree well with the human work results in both channels. Holding the agent and language model fixed, we find that boosted decision trees, deep neural networks, and random forests may produce different coupling sensitivities even when they achieve similar signal-background separation.",
-      "authors": [
-        "Yikai Feng",
-        "Tong Li",
-        "Zhuoni Qian",
-        "Man Yuan"
-      ],
-      "published": "2026-12-29T11:07:39Z",
-      "updated": "2026-12-29T11:07:39Z",
-      "url": "http://arxiv.org/abs/2612.46391v1",
-      "categories": [
-        "hep-ph"
-      ],
-      "matched_keywords": [
-        "Agent"
-      ]
-    },
-    {
-      "id": "2612.46389v1",
-      "title": "Delete-to-Deceive: Weaponizing Prompt Injection Sanitizers in LLM Agents",
-      "summary": "Detect-then-remove defenses protect language model agents from indirect prompt injection by stripping suspicious spans from untrusted tool outputs. These spans can also contain facts essential to the task. We show how this overlap turns sanitization into an attacker-controlled deletion primitive. An adaptive attacker places a mild trigger near a value they cannot modify directly. When the sanitizer removes both, the agent may adopt a passive substitute (integrity compromise) or abort the task (availability failure). We formalize this threat as removal hijacking and develop D2D, an automated, gradient-free pipeline. D2D identifies task-critical values, matches trigger templates to each sanitizer's localization mechanism, and selects triggers offline without querying the target agent. It also calibrates passive substitutes to avoid influencing decisions while the true value remains visible. We compare agent behavior on identical attacked inputs with and without sanitization across five agents, seven defenses, and four AgentDojo suites. In at least half of the 140 settings, enabling the defense increases either the incorrect-action rate or the task noncompletion rate by at least 72 percentage points. The attack persists under zero-edit public HTML parsers, non-adjacent comment threads, single trailing reviews, and blind universal triggers. To explain which failure occurs, we propose a dual-axis hypothesis that emphasizes substitute survival and write risk over deletion granularity. Stricter detection can make removal hijacking more effective. Tightening one detector's threshold reduces conventional injection success to 0% on travel tasks but raises removal hijacking success to 100% on directory tasks. Defenses should track data provenance to preserve task-critical facts during sanitization.",
-      "authors": [
-        "Weixian Deng",
-        "Zhiwei Xu",
-        "Xiaolin Peng",
-        "Tian Qiu",
-        "Jiabao Gao"
-      ],
-      "published": "2026-12-29T11:05:28Z",
-      "updated": "2026-12-29T11:05:28Z",
-      "url": "http://arxiv.org/abs/2612.46389v1",
-      "categories": [
-        "cs.CR",
+        "q-fin.TR",
         "cs.AI",
-        "cs.CL"
+        "cs.LG",
+        "q-fin.RM"
       ],
-      "matched_keywords": [
-        "LLM",
-        "Agent"
-      ]
+      "matched_keywords": []
     },
     {
-      "id": "2612.46362v1",
-      "title": "Clarify Before You Edit: Resolving Ambiguity in Intent-Aligned Image Editing",
-      "summary": "In instruction-guided image editing, users' requests are often underspecified, leaving editing models to make assumptions that may not align with users' intentions. We train a proactive image editing agent that, when presented with underspecified edit requests, formulates clarification questions to elicit a user's hidden intents before an edit is executed, ultimately resulting in edits that better align with what the user has in mind. We introduce the ClearEdit dataset, comprising 31,869 clarification questions across 9,846 image editing tasks. To construct the dataset, we compare edits from five image editing models given the same request and use their diverging editing choices to identify potentially unresolved decisions for clarification. We use ClearEdit to train a clarification agent for image editing, ClarA, through supervised fine-tuning and reinforcement learning with GRPO. ClarA achieves an F1 score of 0.74 in clarification question generation, compared to 0.43 on average across six state-of-the-art vision-language models (VLMs), with precision and recall measured against the dataset's clarification questions. ClarA also learns when to ask a clarification question, asking on 96% of ambiguous requests but only 14% of fully specified ones. Furthermore, incorporating ClarA's clarifications improves downstream image editing, achieving 83% of hidden user intents compared to 57% from editing without clarifications.",
+      "id": "2612.47029v1",
+      "title": "ForenEvolve: Hypothesis-Driven Program Evolution for AI-Generated Image Detection",
+      "summary": "Developing an AI-generated image detector involves coupled choices: which forensic cues to extract, how to preserve them under image processing, and how to adapt pretrained features without overfitting to known generators. Because these choices interact, a revision's value becomes clear only after testing across image sources and processing conditions, so automation requires feedback that shows where a revision helps or fails and a record that carries this evidence forward. We introduce ForenEvolve, an agentic framework for hypothesis-driven evolution of detector programs. Its search space spans three nested capability tiers: frozen forensic feature views and readouts, training-image transformations, and low-rank backbone adaptation with programmable losses. Before each experiment, a language-model agent records a hypothesis and predicted outcome; the revision is then measured across image sources and processed copies of the same images, with controlled revisions compared against their parents. Persistent experimental lineages link each outcome to its prediction, so later revisions build on accumulated evidence. The discovered detector reaches 94.34% mean balanced accuracy across 12 public benchmarks, exceeding the strongest published detector by 9.12 percentage points; it ranks first on nine, including all four excluded from search, where it reduces mean balanced error by 55% relative to the best published result. With the same backbone and training data, it exceeds standard adaptation by 4.14 points overall and outperforms three transplanted state-of-the-art recipes on every benchmark.",
       "authors": [
-        "Anya Ji",
-        "Akshit Bhalla",
-        "Fabian Caba Heilbron",
-        "Alane Suhr",
-        "Zhihong Ding"
+        "Yifei Li",
+        "Jihang Wu",
+        "Yanran Zhang",
+        "Yu Zheng",
+        "Lei Chen"
       ],
-      "published": "2026-12-29T10:38:49Z",
-      "updated": "2026-12-29T10:38:49Z",
-      "url": "http://arxiv.org/abs/2612.46362v1",
+      "published": "2026-12-29T17:45:53Z",
+      "updated": "2026-12-29T17:45:53Z",
+      "url": "http://arxiv.org/abs/2612.47029v1",
       "categories": [
-        "cs.CV",
-        "cs.CL"
-      ],
-      "matched_keywords": [
-        "RAG",
-        "Agent"
-      ]
-    },
-    {
-      "id": "2612.46346v1",
-      "title": "Human-Readable Values Improve Hallucination Detection by Decision Models: A Pre-Specified Study of Tool-Result Formats for Reply Validation",
-      "summary": "Agents that act through external tools draft replies from tool results, and a reply can state something the result does not support. Decision models, which return a probability for a typed question instead of generating text, can validate every such reply at a fraction of the cost and latency of an LLM judge. On raw tool results, however, they are markedly less accurate: on a 200-case comparison a decision model detects hallucinated replies with 84.5% accuracy where an LLM judge reaches 96.0%. We identify what closes this gap. In a factorial study with a pre-specified analysis plan, we vary six binary properties of the tool result's representation (64 formats) and evaluate Jev on 1,300 held-out cases from 25 actions across 10 applications. One property accounts for the effect. Writing dates, times, and amounts in human-readable form has a main effect of +13.8 accuracy points (95% CI 11.7 to 16.0) averaged over all combinations of the other properties; applied alone, it raises accuracy from 84.0% to 97.4%. The other five properties, including JSON versus plain lines and removal of noise keys, each change accuracy by less than one point. An ablation attributes the gain to stated weekdays and local times: on raw JSON the model misses 80% of wrong weekdays and 77% of time-zone errors. The effect holds on three applications unseen during development (+14.8 points) and on three other decision models (+6.1 to +9.9 points). With the best representation, the decision model reaches 97.5% against 98.5% for the LLM judge on the 200-case comparison, a difference that is not significant, at about one ninetieth of the cost. We conclude that decision models do not reliably derive facts such as weekdays and local times from structured data, and that the representation should state them. We release the dataset, harness, and all model scores at https://github.com/kofoworola/jev-format-study.",
-      "authors": [
-        "Kofoworola David-Okesola"
-      ],
-      "published": "2026-12-29T10:25:08Z",
-      "updated": "2026-12-29T10:25:08Z",
-      "url": "http://arxiv.org/abs/2612.46346v1",
-      "categories": [
-        "cs.CL",
-        "cs.AI",
-        "cs.SE"
-      ],
-      "matched_keywords": [
-        "LLM",
-        "RAG",
-        "Agent",
-        "Harness"
-      ]
-    },
-    {
-      "id": "2612.46337v1",
-      "title": "What Models Leave Behind: Building Richer CoT Traces from Answers and Actions",
-      "summary": "Frontier models are naturally suited to serve as sources of supervisory signals, but due to their closed-source nature, researchers are usually unable to effectively obtain these supervisory signals. In this work, we present RECAST, a framework for acquiring structured, fine-grained, and verifiable process supervision from black-box language models through Socratic planning elicitation and evidence grounded execution reconstruction. Our experiments reveal that different language models share recurring planning activities despite substantial variation in their individual reasoning paths, providing an empirical foundation for a reusable elicitation framework. Building upon this shared structure, RECAST cap-tures intermediate calculations, alternative solution paths, counterexamples, and decision rationales that are frequently omitted during plan consolidation. Among the substantive reasoning additions identified in our follow-up audit, 61.5% were incompletely represented in the final plans, while RECAST preserved all identified propositions. Furthermore, RECAST achieved 98.86% accuracy in execution fact recovery, outperforming direct retelling of the same executions by 19.32 percentage points. Together, these findings demonstrate the value of acquiring reasoning information throughout the problem-solving process. By connecting exploratory reasoning, decision formation, and observable execution outcomes within a unified process representation, RECAST provides a practical approach to acquiring high-quality supervision beyond the information available in conventional model outputs. We hope that RECAST will facilitate future research into more effective reasoning distillation and the transfer of complex agentic capabilities from black-box teachers to student models. RECAST are available at https: //github.com/C1ove-ai/RECAST-CoT.",
-      "authors": [
-        "Qi Wang",
-        "Han Zheng",
-        "Yue Xu",
-        "Chengcheng Wan",
-        "Jiaqi Deng"
-      ],
-      "published": "2026-12-29T10:17:20Z",
-      "updated": "2026-12-29T10:17:20Z",
-      "url": "http://arxiv.org/abs/2612.46337v1",
-      "categories": [
-        "cs.AI"
+        "cs.CV"
       ],
       "matched_keywords": [
         "Agent"
       ]
     },
     {
-      "id": "2612.46320v1",
-      "title": "Towards Socially Optimal Distributed Leader Election and Team Formation",
-      "summary": "Leader election is a fundamental problem in distributed computing: an algorithm must elect exactly one node. Classic algorithms assume nodes behave honestly, follow the protocol, and are indifferent to the identity of the winner; their goal is to reduce measures such as message and round complexity [Kutten et al., J. ACM 2016]. In rational distributed computing, nodes are selfish agents with preferences over outcomes and may deviate when a deviation gives them a preferred outcome. Thus, the algorithm must not only elect a leader correctly when all nodes follow the protocol, but also ensure that no node can profit by deviating from it [Abraham et al., ACM TEC 2019]. We study leader election in the rational Congested Clique model, extended to allow optional monetary transfers between nodes. Each node has a private valuation equal to the benefit it receives if elected leader. Because transfers occur only between nodes in the network, they cancel in aggregate utility, so maximizing social welfare is equivalent to electing the node with the highest valuation. We present an algorithm that elects the highest-valued node with probability 1-1/n and the second-highest-valued node with probability 1/n. We extend the problem to team formation: selecting a team of fixed constant size L>1, where each player has a private valuation for membership and the team's value is the sum of its members' valuations. We seek a team with maximum total valuation. We also study a threshold variant in which team members receive utility only if the selected team's total valuation is at least T. For both variants, we present a uniform random selection protocol and a Green-Laffont (GL)-inspired protocol, then compare the social welfare they achieve.",
+      "id": "2612.47024v1",
+      "title": "DtDTree: From Debate to Decision through Interactive Conflict-Centered LLM Debate Trees",
+      "summary": "Deliberate decision making often involves conflict among competing perspectives, criteria, and values. While prior HCI work has examined collaborative decision making, less is known about how individuals can navigate conflict in the process. This gap is increasingly important as LLMs become everyday decision support. To address it, we present DtDTree, a human in the loop decision support framework informed by cognitive conflict theory. DtDTree combines structured debate tree across two LLMs to surface competing perspectives and organize evolving arguments into an inspectable structure. Through a within subject comparative study with 24 parents across three conditions, we evaluate DtDTree against both direct LLM consultation and a single-LLM version of DtDTree. Our results show that DtDTree supports more diverse and better structured deliberation around conflicting perspectives across two underlying LLMs. It also surfaces a broader range of arguments and supports a higher quality process. These findings highlight the value of externalizing conflict to broaden users consideration of possibilities.",
       "authors": [
-        "Amitabh Trehan",
-        "Chhaya Trehan",
-        "Nithin Salevemula",
-        "Shreyas Pai"
+        "Lan Luo",
+        "Yuqi Liang",
+        "Shiyi Wang",
+        "Jie Cai",
+        "Chun Yu"
       ],
-      "published": "2026-12-29T10:02:10Z",
-      "updated": "2026-12-29T10:02:10Z",
-      "url": "http://arxiv.org/abs/2612.46320v1",
+      "published": "2026-12-29T17:43:57Z",
+      "updated": "2026-12-29T17:43:57Z",
+      "url": "http://arxiv.org/abs/2612.47024v1",
       "categories": [
-        "cs.DC",
-        "cs.GT"
+        "cs.HC"
       ],
       "matched_keywords": [
-        "Agent"
+        "LLM"
       ]
     },
     {
-      "id": "2612.46308v1",
-      "title": "Robota-PD: Compressing Reasoning and Accelerating Training in Robot-Use Agents via Privileged Distillation",
-      "summary": "Robot-use agents place a vision-language model (VLM) inside the control loop, where long chains of thought slow each step and reinforcement learning (RL) is expensive. We introduce Robota-PD, a privileged distillation method that reduces both costs within pure RL. A student and a frozen teacher from the same VLM family start from the same state. The teacher holds a privilege, either higher reasoning effort or simulator ground truth, and influences the student only through rewards and advantages. Robota-PD-Fast shortens the reasoning of an existing agent: low-effort success rises from 13.3% to 46.3% on LIBERO and from 17.7% to 29.3% on zero-shot RoboDojo, with 2.5-2.7x fewer thinking tokens per turn. Robota-PD-Lite trains a new agent through an explicit perception harness. From RGB alone, it reaches 72.7% on LIBERO three-suite in 4k+ GPU-hours, compared with 73.6% in 13k+ for the RL-trained agent PEAR. On all four suites, it reaches 71.3% in 6k+, compared with 74.4% in 20k+. It also lowers PEAR's 3D localization error on real images from 3.30 to 2.85 cm and preserves the general capabilities of the base model.",
+      "id": "2612.47012v1",
+      "title": "Four-point correlators with a double-particle operator from bubbling geometries",
+      "summary": "Holographic correlators with multi-particle operators contain valuable dynamical information about strongly coupled field theories that goes beyond the information in correlators of single-particle operators. We compute four-point correlators in strongly coupled four-dimensional $\\mathcal{N}=4$ super Yang-Mills theory in which one operator is a half-BPS double particle, from light probes of Lin-Lunin-Maldacena (LLM) geometries. We do so at cubic order in the deformation of droplets with a single mode. The method requires neither five-point Witten diagrams nor a consistent truncation. We consider two LLM backgrounds, whose respective droplets are an ellipse and a threefold hypotrochoid. We obtain infinite families of supergravity correlators: two families for the ellipse, and five families for the hypotrochoid. In the single-particle basis, one of the ellipse families and four of the hypotrochoid families have non-vanishing Mellin amplitudes. The ellipse correlators agree precisely with a recent bootstrap result. We also verify that the hypotrochoid correlators agree with the double-particle limit of the respective five-point amplitudes, providing a joint test of those amplitudes and our method. In three families, the response of the ten-dimensional dilaton contains a disconnected part, in which one constituent of the double particle propagates freely to the fourth point. It is of the same order in $1/N$ as the connected part, and in two of these families it gives the entire Mellin amplitude. The disconnected part is the difference between the correlators with a single-trace and with a single-particle operator at the fourth point, so in de Donder-Lorentz gauge the dilaton response gives the Mellin amplitude of the correlator with the single-trace operator at that point.",
       "authors": [
-        "Peiran Wu",
-        "Yunze Liu",
-        "Jing Wang",
-        "Haonan Ge",
-        "Yuchao Gu"
+        "David Turton",
+        "Alexander Tyukov"
       ],
-      "published": "2026-12-29T09:52:21Z",
-      "updated": "2026-12-29T09:52:21Z",
-      "url": "http://arxiv.org/abs/2612.46308v1",
+      "published": "2026-12-29T17:39:24Z",
+      "updated": "2026-12-29T17:39:24Z",
+      "url": "http://arxiv.org/abs/2612.47012v1",
       "categories": [
-        "cs.RO"
+        "hep-th"
       ],
       "matched_keywords": [
-        "Agent",
-        "Harness"
-      ]
-    },
-    {
-      "id": "2612.46302v1",
-      "title": "HYPER-MACNET: Task-Aware Hypergraphs for Collective Intelligence in Multi-Agent LLMs",
-      "summary": "When several large language model (LLM) agents solve different parts of a planning problem, locally acceptable decisions may conflict under shared constraints. We propose HYPER-MACNET, a task-aware hypergraph framework that coordinates these decisions through higher-order collaboration. Each executable hyperedge associates a subtask with a team of agents, a collaboration protocol, and a structured result. The hypergraph represents team membership separately from a directed acyclic graph (DAG) that specifies dependencies between subtask outputs. Within each hyperedge, a deterministic router selects a protocol according to the subtask; across hyperedges, predecessor-aware consistency checks and a shared blackboard propagate intermediate commitments and unresolved conflicts. Task-specific collaboration structures are constructed at inference time without training a topology generator. On 50 complex planning tasks, joint collaboration achieves a constraint satisfaction rate of 73.3% versus 40.7% for a matched pairwise replacement (32.56 percentage points higher). On the full 110-task Complex Long-horizon Multi-task (CLM) benchmark, HYPER-MACNET obtains a mean rank of 1.34 versus 3.15 for the strongest evaluated baseline. Across three standard benchmarks, its macro-average score is 70.35 versus 66.32 for the strongest baseline. Agreement between language-model and human rankings reaches 81.9% in normalized discounted cumulative gain at rank three. These results provide empirical evidence for explicit group-level collaboration and dependency-aware coordination in reasoning tasks with coupled constraints.",
-      "authors": [
-        "Qihao Huang",
-        "Shuo Wang",
-        "Yang Zhang",
-        "Zian Liu",
-        "Chaojie Gu"
-      ],
-      "published": "2026-12-29T09:47:03Z",
-      "updated": "2026-12-29T09:47:03Z",
-      "url": "http://arxiv.org/abs/2612.46302v1",
-      "categories": [
-        "cs.MA"
-      ],
-      "matched_keywords": [
-        "LLM",
-        "RAG",
-        "Agent"
-      ]
-    },
-    {
-      "id": "2612.46283v1",
-      "title": "Instant-RUA: Less Reasoning through Skill and Program Reuse",
-      "summary": "Robot-use agents (RUAs) reduce latency through speculative decoding or by overlapping inference with motion. Yet they may still plan the same task from scratch each time. Instant-RUA shifts the focus from faster reasoning to less reasoning. It reuses successful programs by aligning each contact independently and calls a language model when transfer or local repair fails. With a fixed library and geometric skills, it achieves 4.81x-19.02x speedups over Fast-RUA* across six simulation suites (8.44x pooled) and raises success from 82.6% to 95.9%. On LIBERO, it delivers 2.70x-32.14x speedups over nine RUA baselines while maintaining task success comparable to the state of the art. In a separate test, the robot builds its library online. Including first visits, it achieves a 3.70x speedup over Fast-RUA* with only a slight drop in success from 95.8% to 95.1%. Speedups use wall time on shared successes. We will release our code at https://github.com/chenkangjie1123/Instant-RUA.",
-      "authors": [
-        "Kangjie Chen",
-        "Xiangyu Li",
-        "Boyi Sun",
-        "Wenxuan Zeng",
-        "Choo Sin Wai"
-      ],
-      "published": "2026-12-29T09:29:57Z",
-      "updated": "2026-12-29T09:29:57Z",
-      "url": "http://arxiv.org/abs/2612.46283v1",
-      "categories": [
-        "cs.RO"
-      ],
-      "matched_keywords": [
-        "Agent"
+        "LLM"
       ]
     }
   ]
