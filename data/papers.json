@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T19:11:32.785075+00:00",
+  "updated_at": "2027-01-01T04:26:43.727508+00:00",
   "keywords": [
     "LLM",
     "RAG",
@@ -9,78 +9,334 @@
   "total": 20,
   "papers": [
     {
-      "id": "2612.49146v1",
-      "title": "Agentic exploration of topological quantum matter",
-      "summary": "Topological quantum matter exhibits anyons with fractional statistics, which has potential applications in topological quantum computation. The fusion and braiding of these anyons are mathematically described by tensor categories and physically verifiable in microscopic lattice models. However, constructing such categories systematically and identifying microscopic interactions that realize a target topological order remain challenging. Here, we couple large language model agents with rule-based verification and numerical investigation to guide method development and candidate construction. We demonstrate the power of this system via several breakthroughs in topological quantum matter. In category research, we resolve an open categorification problem and derive the associated topological orders, in which every non-Abelian anyon type supports qutrit encoding for universal quantum computing by braiding. In lattice research, we address the long-standing challenge of realizing pure chiral Fibonacci topological order with short-range spin interactions. In particular, we identify a candidate realization in a bilayer spin model, supported by finite-size numerical evidence. Our work demonstrates how agentic exploration can advance discovery in topological quantum matter and illustrates a framework for investigating open-ended scientific problems.",
+      "id": "2612.50941v1",
+      "title": "Verifying the Verifiers: A Calibrated Audit of 15 Agent Benchmarks",
+      "summary": "A score on an agent benchmark is only as good as the verifier that decides whether each task was solved. Recent audits find verifiers that fail correct work or pass incorrect work, but each audit uses its own instrument, so it is unclear how far a report can be trusted and how benchmarks compare. We present Verifier$^2$, an audit agent that reads a task's statement, tests, reference solution and agent runs and reports grading flaws, which a second model then upholds or rejects. We first measure how many flaws it finds among those that maintainers and reviewers have already documented, so that its reports on other benchmarks can be interpreted. It finds 70% of the known flaws in our test split, against 51% for the same model with a one-sentence prompt. We then audit 15 benchmarks that AI labs cite in model releases. Depending on the benchmark, between 17% and 96% of tasks have an upheld serious flaw. On eight leaderboards, flipping the outcomes that our model judge considers misgraded would move average scores by -5.0 to +9.7 points. On three of them, re-grading the same submissions with a changed verifier changes 0.7% to 4.4% of outcomes but does not confirm these shifts. Removing the flagged tasks, a common robustness check, reorders models no more than removing random tasks in our main analysis. In simulations, however, this check reaches 80% power only once flaws cost half of the models 9 to 16 points on average, and on three of the eight boards it never does.",
       "authors": [
-        "Qicheng Tang",
-        "Liangdong Hu",
-        "Naixu Guo",
-        "Wei Zhu",
-        "Jiaqi Cai"
+        "Dingjie Song",
+        "Yaoyao Qian",
+        "Lichao Sun",
+        "Tianyu Shi",
+        "Eric Yang"
       ],
-      "published": "2026-12-30T18:57:32Z",
-      "updated": "2026-12-30T18:57:32Z",
-      "url": "http://arxiv.org/abs/2612.49146v1",
+      "published": "2026-12-31T17:19:14Z",
+      "updated": "2026-12-31T17:19:14Z",
+      "url": "http://arxiv.org/abs/2612.50941v1",
       "categories": [
-        "cond-mat.str-el",
-        "math-ph",
-        "quant-ph"
-      ],
-      "matched_keywords": [
-        "Agent"
-      ]
-    },
-    {
-      "id": "2612.49133v1",
-      "title": "Do We Need Agents at Test Time? Rethinking Agentic Vision-and-Language Navigation",
-      "summary": "Does adaptive navigation require a planning agent at test time? Existing agentic vision-and-language navigation (VLN) methods rely on online reasoning to orchestrate skills, verify task progress, and recover from deviations. We observe that, while navigation tasks vary, much of their decision logic is shared across instructions and environments. This motivates \\textbf{A2G} (\\textbf{A}gents to \\textbf{G}raphs), a framework that shifts agentic reasoning from online decision-making to offline policy construction. A2G compiles navigation experience into a reusable, executable policy graph through offline multi-agent collaboration. By tracing failures along graph dependencies and jointly revising skill interfaces, completion criteria, and recovery branches, agents iteratively refine the graph while keeping all underlying models frozen. At deployment, the graph remains fixed, yet its execution path adapts to real-time observations without online agent calls. Using only 5\\% of the R2R-CE training split, A2G achieves a success rate of \\textbf{82.1\\%} on monocular R2R-CE Val-Unseen, surpassing all prior methods with \\textbf{zero online planning-agent calls}. To better serve the embodied AI community, all code, compiled policy graphs, and the complete real-world deployment code for the Unitree G1 humanoid robot will be publicly released.",
-      "authors": [
-        "Liwei Zhu",
-        "Sen Wang",
-        "Leyan Zhou",
-        "Yunfei Bao",
-        "Miao Kang"
-      ],
-      "published": "2026-12-30T18:55:11Z",
-      "updated": "2026-12-30T18:55:11Z",
-      "url": "http://arxiv.org/abs/2612.49133v1",
-      "categories": [
-        "cs.RO"
-      ],
-      "matched_keywords": [
-        "Agent"
-      ]
-    },
-    {
-      "id": "2612.49132v1",
-      "title": "The Price of Proof: A Pilot Study of API Cost and Verifier Acceptance in LLM Generation of Formally Verified Code",
-      "summary": "Formal verification gives LLM-generated code something rare: machine-checked evidence that the code satisfies a fixed specification. A family of benchmarks now reports how often models earn that evidence. When they report cost, it is usually a total bill, not the price of an accepted function. We measure that price on a 30-task, difficulty-stratified pilot of the vericoding benchmark's three verifier ecosystems (Dafny, Verus, Lean 4), across seven hosted models and three prompting regimes, under list-price token metering with every interval task-clustered. Three findings order the spending. Showing the model the formal specification is the cheapest intervention in the study: prompting from the natural-language description alone almost never produced verifier-accepted Verus or Lean code, and every apparent Lean success under that regime had silently dropped the required theorem, a failure a spec-integrity audit catches and acceptance rates alone do not. Verifier-feedback repair prices as a ladder with a cheap top rung: the first repair round buys more acceptance per dollar than all deeper rounds together. And the posted price list is an unreliable guide to delivered cost: on the six Lean tasks both models completed, the model listed at 1.7x its sibling's per-token rate delivered each accepted function 2.8x cheaper, a gap carried by acceptance, all six accepted against two. Separately, hidden reasoning tokens dominate billed output where providers expose them, so the meter, not the menu, sets the bill. We propose cost per verifier-accepted function, reasoning tokens included, as the quantity benchmarks should report beside acceptance: it prices a repair round against the acceptance it buys, and it ranks models in the order their delivered dollars fall rather than the order the price list assigns.",
-      "authors": [
-        "Aditi Patodiya"
-      ],
-      "published": "2026-12-30T18:54:52Z",
-      "updated": "2026-12-30T18:54:52Z",
-      "url": "http://arxiv.org/abs/2612.49132v1",
-      "categories": [
+        "cs.AI",
         "cs.SE"
+      ],
+      "matched_keywords": [
+        "RAG",
+        "Agent"
+      ]
+    },
+    {
+      "id": "2612.50938v1",
+      "title": "LoFaR: Understanding RoPE and Extending Models Far Beyond Their Training Length Efficiently",
+      "summary": "Rotary position embedding (RoPE) rotates bands of query and key embeddings at frequencies spanning several orders of magnitude. In this work, we ask whether all bands in RoPE are always necessary. For each band and context distance, we analyze whether a model uses it to keep track of position or content, or does not use it at all. We find that for distant tokens, high- and mid-frequency bands can be omitted, and for near tokens, they mainly provide a static distance bias in attention. Building on these findings, we propose LoFaR (Low-Frequency Far-field RoPE), a position encoding that removes the disposable bands for distant tokens, calibrates attention with the sink tokens as a reference, and assumes a fixed distance for distant tokens. LoFaR can extend the context window of RoPE-based LLMs without any training, while reducing memory and compute. We evaluate our approach on six models with different training context lengths and architectures, including full-attention and hybrid models. Against seven training-free context-extension methods, LoFaR achieves the best average rank over seven long-context benchmarks for five of the six models. It achieves the highest multi-needle pass rate at the longest lengths for four models, and extends Llama-3-8B to 4M tokens on passkey retrieval, 512x its training window.",
+      "authors": [
+        "Yintao Tai",
+        "Weixian Waylon Li",
+        "Antonio Vergari",
+        "Frank Keller"
+      ],
+      "published": "2026-12-31T17:18:35Z",
+      "updated": "2026-12-31T17:18:35Z",
+      "url": "http://arxiv.org/abs/2612.50938v1",
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "matched_keywords": [
+        "LLM",
+        "RAG"
+      ]
+    },
+    {
+      "id": "2612.50929v1",
+      "title": "EviFix: Strategy-Constrained Evidence Reasoning for Automated Vulnerability Repair",
+      "summary": "In light of automated vulnerability repair (AVR), LLM-based approaches have emerged as a promising direction, yet they remain fundamentally limited: most existing approaches lack structured domain knowledge tailored to security repair, and rely heavily on statically pre-extracted context, limiting their ability to actively exploit repository-level information during reasoning. We present EviFix, a strategy-constrained evidence reasoning framework for AVR that grounds repair decisions in source-anchored facts and a curated strategy space. Taking only a sanitizer crash log and the vulnerable source code as input, EviFix centers on two interlocking components: a strategy database that encodes domain-expert knowledge as a hierarchical mapping from ten security invariants to concrete repair strategies, where each strategy carries a falsifiable applicability condition; and an evidence-exploration agent that actively navigates the codebase over Code Property Graph, with each step directed at confirming or falsifying one such condition, to collect source-anchored facts linking error symptoms to structural root causes. The agent jointly produces a structured evidence package and a set of priority-ranked repair plans. Independent generation agents then instantiate each plan into a candidate patch and validate it through compilation and PoC re-execution. Evaluated on real-world C/C++ vulnerabilities from the Vul4C benchmark, EviFix correctly repairs 82.8% of them, 17.1 percentage points above the strongest baseline. On a contamination-free set of 30 vulnerabilities disclosed after the LLM training cutoff, it correctly repairs 70.0% of them, matching the strongest baseline at about a quarter of its token cost. These results position strategy-constrained evidence reasoning as cost-efficient, targeted repair, and show that it repairs unseen vulnerabilities without relying on memorized patches.",
+      "authors": [
+        "Fujie Zhou",
+        "Yang Wang",
+        "Lyuye Zhang",
+        "Hui Li",
+        "Wei Wang"
+      ],
+      "published": "2026-12-31T17:13:44Z",
+      "updated": "2026-12-31T17:13:44Z",
+      "url": "http://arxiv.org/abs/2612.50929v1",
+      "categories": [
+        "cs.SE",
+        "cs.CR"
+      ],
+      "matched_keywords": [
+        "LLM",
+        "Agent"
+      ]
+    },
+    {
+      "id": "2612.50922v1",
+      "title": "CAWSA: Learning Robust Token-Probability Aggregation for Long-Form LLM Uncertainty",
+      "summary": "Robust uncertainty quantification (UQ) for long-form LLM generations remains challenging, as uncertainty signals are spread across many tokens. Unsupervised methods aggregating token probabilities are effective for short-form generations, but degrade on longer outputs, where no fixed aggregation rule works well across tasks and models. Supervised hidden-state probes perform well in-distribution (ID), but degrade quickly when tested out-of-distribution (OOD). To address this, we propose Constrained Activation-Weighted Surprisal Aggregation (CAWSA), an intermediate approach that retains token probabilities as the underlying uncertainty signal, but learns from hidden states how to aggregate them into a robust uncertainty score. We introduce ProbeDriftLong as a comprehensive evaluation framework to test the performance and robustness of CAWSA, including under challenging OOD settings that measure generalisation across question answering, summarisation and factual writing tasks. We find that CAWSA, which learns only the aggregation weights from labels, outperforms all training-free probability-based baselines across three models, both ID and on mean OOD. Moreover, CAWSA can easily be used as the token-probability component of existing hybrid methods, which combine probability-based scores with supervised probes. Combined with a hidden-state probe, it achieves the highest mean OOD performance among the methods we evaluate, improving on the strongest probe baseline by 8% (PRR 0.308 to 0.333).",
+      "authors": [
+        "Gaia Shen",
+        "Lihu Chen",
+        "Joe Stacey"
+      ],
+      "published": "2026-12-31T17:11:31Z",
+      "updated": "2026-12-31T17:11:31Z",
+      "url": "http://arxiv.org/abs/2612.50922v1",
+      "categories": [
+        "cs.CL"
       ],
       "matched_keywords": [
         "LLM"
       ]
     },
     {
-      "id": "2612.49119v1",
-      "title": "GraphSim: A Library for GNN-based Rigid-Body Physics Prediction",
-      "summary": "Graph neural network (GNN) simulators predict the motion of rigid objects in contact by encoding a scene as a graph of interacting mesh or object nodes and processing it with message passing. This encode-process-decode pipeline is shared by several published methods, but only as separate codebases, if publicly available at all, which makes them hard to compare and benchmark. We present GraphSim, a PyTorch library in which these GNN models share one common pipeline with interchangeable graph building methods and decoding specifications. The models can therefore be directly compared and serve as baselines for new methods. Furthermore, the pipeline is designed for batched simulation in practical robotics use cases, such as sampling-based MPC and filtering. GraphSim currently supports two types of scenarios: colliding rigid objects under gravity and robotic contact-rich manipulation. For the rigid-fall scenario, we adapt the Kubric MOVi dataset generator for training and develop a physical plausibility probe suite for evaluation, extending the evaluation metrics beyond trajectory-level accuracy. To demonstrate its application on robotic manipulation, GraphSim integrates the simulation pipeline with an MPC agent and a particle filter for control and state estimation in a peg insertion task. Code and datasets are publicly available as open source.",
+      "id": "2612.50918v1",
+      "title": "Capabilities and limits of AI agents in optical research",
+      "summary": "Artificial intelligence (AI) is increasingly used to design optical devices, reconstruct images and control experiments. AI agents raise the prospect of a more fundamental change in optical research, from automating individual tasks to conducting scientific investigations autonomously. However, the scope and reliability of such autonomy remain poorly understood. Here we introduce Maxwell's Final Exam, an open-source benchmark that enables, to our knowledge, the first field-wide assessment of the capabilities and limits of AI agents in optical research. We evaluate ten AI agent systems on 40 research problems drawn from published studies across eight major areas of optics, independently verifying each submission. The best-performing agent solves 60% of the problems, including challenging tasks that previously required substantial specialist expertise. Remarkably, it also proposes a new topological photonic-crystal fibre design that reduces simulated confinement loss by a factor of 9.2 without enlarging the cladding. Yet success rates across all agents are nearly three times as high for system configuration and optimization (45.0%) as for physical modelling and prediction (15.7%). Nearly half (47.9%) of submissions meeting their primary optical targets fail independent verification, and changes in operating conditions reverse the relative performance of up to 57% of comparable design pairs. Maxwell's Final Exam provides a quantitative basis for rethinking the division of labour between humans and AI in optics and a common benchmark to guide the development of future scientific AI agents.",
       "authors": [
-        "Zongyao Yi",
-        "Joachim Hertzberg",
-        "Martin Atzmueller"
+        "Wenhao Li",
+        "Yuang Pan",
+        "Jincheng Mi",
+        "Shuxing Yang",
+        "Junyao Wu"
       ],
-      "published": "2026-12-30T18:51:43Z",
-      "updated": "2026-12-30T18:51:43Z",
-      "url": "http://arxiv.org/abs/2612.49119v1",
+      "published": "2026-12-31T17:09:23Z",
+      "updated": "2026-12-31T17:09:23Z",
+      "url": "http://arxiv.org/abs/2612.50918v1",
+      "categories": [
+        "physics.optics"
+      ],
+      "matched_keywords": [
+        "Agent"
+      ]
+    },
+    {
+      "id": "2612.50914v1",
+      "title": "When Agents Make Sensitive Access Necessary: Credit Assignment for Least-Privilege Tool Use",
+      "summary": "An agent can make access to sensitive records necessary by taking an authorized action in the wrong order. Penalizing the eventual read can then discourage the very action needed to finish the task. We introduce EarliestBlame, which replays tool executions to identify when a way to finish without sensitive access was lost and constructs separate preferences for preventing that loss and recovering afterward. On 41 simulated workflows with a three-call solution using only aggregates, four of six models destroyed the source before saving the aggregate in at least 22 cases each. Across 173 tasks and three training seeds, the change in completion without avoidable access relative to trajectory preference learning was +9.8 percentage points on Qwen2.5-14B and -1.2 points on Ministral-3-8B. On Ministral, premature closures fell from 26 to zero in 123 runs per method, yet access stayed at 14 runs because the agent now opened records after acquiring sufficient evidence.",
+      "authors": [
+        "Jun Zhang"
+      ],
+      "published": "2026-12-31T17:07:14Z",
+      "updated": "2026-12-31T17:07:14Z",
+      "url": "http://arxiv.org/abs/2612.50914v1",
+      "categories": [
+        "cs.AI"
+      ],
+      "matched_keywords": [
+        "RAG",
+        "Agent"
+      ]
+    },
+    {
+      "id": "2612.50913v1",
+      "title": "Back from the Future: Simulation-Grounded Foresight for Consequential Decisions with LLM Agents",
+      "summary": "LLM agents are shifting AI from advising people to acting on their behalf through multi-step workflows. Agents with tool-use capabilities exemplify this shift, but consequential or irreversible actions warrant human approval. Approval alone does not ensure meaningful oversight: users often see agent proposals without information about downstream consequences. Assessing these proposals under epistemic uncertainty requires users to mentally simulate how they may unfold and what alternatives might achieve, potentially encouraging deference to imperfect agents. To address this gap, we introduce Forescape (https://github.com/RichardHGL/Forescape_CHI2027), a pluggable decision-support layer that provides simulation-grounded foresight for consequence-informed decision making. An empirical study (N=281) compared actions alone with four foresight presentations varying the presence of utility and rationale information. Foresight significantly improved human-agent team performance and reliance calibration, with utility information improving correct override in exploratory analyses. By operationalizing calibrated reliance within agentic workflows, our study informs the design and evaluation of effective oversight in human-agent collaboration.",
+      "authors": [
+        "Gaole He",
+        "Yifan Zhang",
+        "Tianle Ren",
+        "Ying Huang",
+        "Brian Y. Lim"
+      ],
+      "published": "2026-12-31T17:06:29Z",
+      "updated": "2026-12-31T17:06:29Z",
+      "url": "http://arxiv.org/abs/2612.50913v1",
+      "categories": [
+        "cs.HC",
+        "cs.AI"
+      ],
+      "matched_keywords": [
+        "LLM",
+        "RAG",
+        "Agent"
+      ]
+    },
+    {
+      "id": "2612.50909v1",
+      "title": "EF1 and Ordinal MMS for Additive Chores",
+      "summary": "We study the allocation of indivisible chores to agents. The goal is to simultaneously guarantee envy-freeness up to one chore (EF1) and an ordinal relaxation of the maximin share (MMS). For chores, an EF1 allocation may violate even 1-out-of-2 MMS. We show that for $n\\ge2$ agents with additive costs, an allocation that is both EF1 and 1-out-of-$\\lfloor 5n/8\\rfloor$ MMS always exists and can be computed in polynomial time. For personalized bivalued costs, we improve the guarantee to 1-out-of-$\\lfloor 4n/5\\rfloor$ MMS. We also show that envy comparisons have a price of their own. Even on instances that admit an exact MMS allocation, requiring a single EF1 comparison between two prescribed agents lowers the best possible guarantee to 1-out-of-$(n-Θ(\\log n))$ MMS.",
+      "authors": [
+        "Hadi Hosseini"
+      ],
+      "published": "2026-12-31T17:05:19Z",
+      "updated": "2026-12-31T17:05:19Z",
+      "url": "http://arxiv.org/abs/2612.50909v1",
+      "categories": [
+        "cs.GT"
+      ],
+      "matched_keywords": [
+        "Agent"
+      ]
+    },
+    {
+      "id": "2612.50908v1",
+      "title": "More Than Meets the Eye: Measuring Logical Reasoning Beyond a Single Accuracy",
+      "summary": "An increasing number of large language models (LLMs) have achieved high accuracy on existing logical reasoning benchmarks, demonstrating impressive performance. However, producing the correct answer does not necessarily imply that a model can reliably identify and respond to the logical relations underlying a problem. Recent studies have highlighted the limitations of using overall accuracy as the primary measure of logical reasoning ability and have turned to examining models' reasoning behavior. In this work, we introduce ReliLogic, a behavioral reliability evaluation framework based on propositional-logic entailment questions. The framework consists of a Representation Set containing four logically equivalent forms and an Intervention Set constructed through logic-preserving and logic-altering interventions. Beyond final accuracy, ReliLogic evaluates cross-representation reliability, selective logical responsiveness, and instance-level prediction stability, providing a more comprehensive characterization of logical reasoning ability from the perspective of model behavior. We conduct a series of evaluations across 74 language-model configurations and uncover multiple failure modes that are not reflected by accuracy alone.",
+      "authors": [
+        "Xingyi Li",
+        "MarkX Qian",
+        "Yiran Wang",
+        "Junfeng Yan",
+        "Biao Wu"
+      ],
+      "published": "2026-12-31T17:05:00Z",
+      "updated": "2026-12-31T17:05:00Z",
+      "url": "http://arxiv.org/abs/2612.50908v1",
+      "categories": [
+        "cs.AI"
+      ],
+      "matched_keywords": [
+        "LLM"
+      ]
+    },
+    {
+      "id": "2612.50907v1",
+      "title": "SWE-Steer: Evaluating Agent Correction from Error-State Software Engineering Sessions",
+      "summary": "Coding agents rarely operate from a clean slate in practice: when a long-horizon attempt fails, it leaves behind partial edits, broken builds, and a lengthy trace built on flawed assumptions. Yet existing software engineering benchmarks evaluate agents almost exclusively from clean initial environments, leaving recovery from real deviated states unmeasured. We propose SWE-Steer, a benchmark of 164 tasks derived from 82 authentic solving failures of GPT-6.1 Sol across four long-horizon benchmarks (E2E-SWE, SWEeper-Bench, SWE-Refactor-Bench, and DeepSWE). Each failure pairs unguided correction (autonomous fault diagnosis from the deviated workspace and prior session) against feedback-guided correction (adding concise observed behavioral discrepancies) on the exact same post-failure state. Across 13 frontier models and six agent harnesses totaling 13,940 rollouts (with 1.49M tool calls profiled under Claude Code), unguided correction proves sharply difficult (4.9%--38.8% under Claude Code), with same-family GPT-6.1 Sol recovering only 9.5% of its own failures. Gemini 4 Neon leads overall Pass@1 (52.3%) and Pass@4 (55.5%), while DeepSeek V4.1-Flash surges from 38.0% Pass@1 to 51.8% Pass@4. Observed feedback lifts every model by +27.4 to +43.8 percentage points (to 44.5%--66.2%) with regression as low as 1.8%, while cutting median token consumption by up to 57%. Cross-harness sweeps preserve top-tier model rankings while exposing order-of-magnitude differences in compute and inference cost across scaffolds.",
+      "authors": [
+        "Fang Niu",
+        "Leqi Zheng",
+        "Siyu Lin",
+        "Yichen Gong",
+        "Gan Luo"
+      ],
+      "published": "2026-12-31T17:04:37Z",
+      "updated": "2026-12-31T17:04:37Z",
+      "url": "http://arxiv.org/abs/2612.50907v1",
+      "categories": [
+        "cs.SE"
+      ],
+      "matched_keywords": [
+        "Agent",
+        "Harness"
+      ]
+    },
+    {
+      "id": "2612.50905v1",
+      "title": "Free a Few, Lock the Rest: Fast Rescheduling under Dense Plant Rules with LLM-Written Selectors",
+      "summary": "When a disruption hits a factory, the schedule must be repaired within seconds, and the new schedule must respect every plant rule, not only the classical job-shop constraints. We introduce RepairBench, a repair benchmark of 145 tasks built on ten flexible job shops of 500 operations, each with 50 to 300 plant rules written in English, of 27 types modelled on the rules of real industrial clients. Each task applies one disruption (a machine breakdown, a rush order or a slowdown), and a rule checker is the only judge of feasibility. The classical right-shift repairs none of the 145 tasks. We propose Scoped Repair, a large neighbourhood search in which a selector frees a small set of operations (40 at first); the others keep their machine and their order but may still move in time, and CP-SAT re-solves the full model under these locks. An LLM maps each rule to a solver template with its parameters and writes the selector once, without seeing any task. On the RepairBench test tasks, Scoped Repair finds a valid schedule 7 times faster than CP-SAT on the full model (median 3.8 s against 27.9 s on the runs both repair). It also repairs more runs (88% against 73%), most of all at 300 rules (65% against 37%), with almost the same makespan (0.25% higher in the median).",
+      "authors": [
+        "Marius Dragic",
+        "Alexandre Rio",
+        "Ruben Ifrah"
+      ],
+      "published": "2026-12-31T17:03:12Z",
+      "updated": "2026-12-31T17:03:12Z",
+      "url": "http://arxiv.org/abs/2612.50905v1",
+      "categories": [
+        "cs.AI",
+        "math.OC"
+      ],
+      "matched_keywords": [
+        "LLM"
+      ]
+    },
+    {
+      "id": "2612.50902v1",
+      "title": "RAGossip: Inferring Document Membership in RAG through Target Fact Recovery",
+      "summary": "A retrieval-augmented generation (RAG) service can reveal which documents an organization has indexed. Even when these documents are publicly available, their inclusion may expose undisclosed research interests or business plans. Inferring the membership of a particular document remains challenging when several sources support the same conclusion. We present RAGossip, a black-box membership inference attack that uses natural-language questions. Before querying, the adversary specifies the facts a complete answer should contain. RAGossip then measures the fraction of these target facts recovered in each response. It combines fact coverage with lexical overlap after removing terms supplied in the question. On a fixed set of 2,304 documents, RAGossip achieves a macro-average ROC-AUC of 0.9801 with two queries per document and outperforms the other question-based methods at the same budget on all three corpora. Increasing the budget to five queries raises its macro-average ROC-AUC to 0.9911. Because attacks can probe different facts at the same query budget, we introduce FaMIR, a benchmark with 30,647 annotated facts across 4,200 candidate documents. Paired comparisons on FaMIR show that assigning shared factual targets considerably narrows the performance gaps between RAGossip and two existing attacks.",
+      "authors": [
+        "Zixuan Zhang",
+        "Jinxin Zuo",
+        "Yueming Lu",
+        "Fenghua Li"
+      ],
+      "published": "2026-12-31T17:01:10Z",
+      "updated": "2026-12-31T17:01:10Z",
+      "url": "http://arxiv.org/abs/2612.50902v1",
+      "categories": [
+        "cs.CR",
+        "cs.CL"
+      ],
+      "matched_keywords": [
+        "RAG"
+      ]
+    },
+    {
+      "id": "2612.50896v1",
+      "title": "Whose Line Is It Anyway? LLM-Mediated Interaction Design in Dramamancer",
+      "summary": "Incorporating LLM-driven agents into software can increase its flexibility---but the innumerable interaction trajectories made possible in open-ended human-agent interactions are difficult for interaction designers to anticipate and constrain. We investigate LLM-mediated open-endedness, and how designers create strategies to manage it, through a study of Dramamancer: a platform for playing and authoring LLM-driven interactive narratives. We analyze traces and themes from an 8-month public deployment and a 2-month first-person engagement as a community of practice with 7 authors, including 3 authors from the development team. We characterize the interpretive uncertainty of human-authored, LLM-delivered storytelling, and the strategies authors develop to manage it: using deterministic tools to circumvent uncertainty, and shifting the style, scope, and abstraction level of what they attempt to control. We discuss considerations for LLM-mediated interaction design beyond interactive narrative, with insights for future systems to help designers sensemake agent behavior and author boundaries to steer open-ended interactions.",
+      "authors": [
+        "Shm Garanganao Almeda",
+        "Tiffany Wang",
+        "Nicholas Jennings",
+        "Hongwei Zhou",
+        "Yuqian Sun"
+      ],
+      "published": "2026-12-31T16:58:00Z",
+      "updated": "2026-12-31T16:58:00Z",
+      "url": "http://arxiv.org/abs/2612.50896v1",
+      "categories": [
+        "cs.HC",
+        "cs.AI"
+      ],
+      "matched_keywords": [
+        "LLM",
+        "Agent"
+      ]
+    },
+    {
+      "id": "2612.50894v1",
+      "title": "To Wait or Not to Wait: When Timely Replies Matter for Interactive Agents",
+      "summary": "As LLM agents execute multi-step tasks, human oversight shifts to high-level intent and mid-course correction, making when to wait for feedback a central decision. Always waiting adds latency, whereas committing early risks errors; yet early commitment only delays a reply rather than discarding it. We formalize this Wait-vs.-Delay boundary and audit when waiting pays off across stopping games (GuessWhat?!), three dialogue corpora with five LLMs, and closed-loop ConvLab-2 simulation. Three gates shape wait utility: reply invariance and user repair determine whether extra waiting adds value, whereas scoring granularity sets concentration rankings and gain amplification. Under reply invariance, exact counterfactual pruning cuts 51.4% of waits for Qwen3-4B (41.9% for a GRU) with zero decision changes. On CrossWOZ, concentrating waits beats deployable selectors by 11.6-15.7 points for fine-tuned LLMs under slot-exact scoring, yet reverses to a 13.8-17.8 point loss without slots. In ConvLab-2, curbing repeats lifts Qwen3-4B's second-wait finish gain from -1.3 to 19.3 points while raising slot-fill gain to only 3.2 points; concentration then adds no significant gain yet opens a 32-37 point waited-vs.-unwaited gap. Timing audits should therefore check reply invariance, scoring granularity, user repair, and between-arm gaps.",
+      "authors": [
+        "Qiang Ma",
+        "Zhiyuan Wang",
+        "Ziyuan Qin",
+        "Lequan Yu"
+      ],
+      "published": "2026-12-31T16:57:48Z",
+      "updated": "2026-12-31T16:57:48Z",
+      "url": "http://arxiv.org/abs/2612.50894v1",
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "matched_keywords": [
+        "LLM",
+        "Agent"
+      ]
+    },
+    {
+      "id": "2612.50885v1",
+      "title": "Mentioned Is Not Requested: An Action Gate for the JARVIS Desktop Assistant",
+      "summary": "A user tells a computer, \"Lock the screen, wait, no don't\", and it locks anyway. Another asks, \"How do I turn on Bluetooth?\", and instead of explaining, the assistant switches Bluetooth on. In both cases the assistant understood which feature was being talked about. What it missed is that nobody was asking for it. As assistants move from answering questions to controlling computers, this small misunderstanding can close a document, send a message or shut down a machine. JARVIS, an open-source Windows assistant, shows how easily this happens. It makes no mistakes on its own project's benchmark, yet on new messages it acted on 15.2% of those that called for no action. Replacing its hand-written rules with a large language model (LLM) improves understanding, but caution then depends on the model: across three LLMs, between 2.8% and 25.4% of such messages in a second, unseen set still triggered an action. This paper adds an action gate to JARVIS, a small layer between understanding a sentence and acting on it. It checks whether the action is wanted now, how the sentence is worded and how risky the action is, and then acts, asks the user, or does nothing. On 1,088 messages not used in its design, all three LLMs dropped to 1.6-2.7% false actions with no measurable loss of correct requests, and the gate never lets a high-risk action run without confirmation. The gate still asks more questions than it needs to, and most no-action test messages were written by LLMs rather than people. These weaknesses shape the next version of JARVIS. One lesson already applies to any assistant: before acting, ask whether the user wants it now, and always confirm what is risky.",
+      "authors": [
+        "Ch ASV Raghavendra Rao",
+        "Yashwanth Devavarapu",
+        "Rakshitha Ireddi"
+      ],
+      "published": "2026-12-31T16:54:25Z",
+      "updated": "2026-12-31T16:54:25Z",
+      "url": "http://arxiv.org/abs/2612.50885v1",
+      "categories": [
+        "cs.CL"
+      ],
+      "matched_keywords": [
+        "LLM"
+      ]
+    },
+    {
+      "id": "2612.50878v1",
+      "title": "GRC-DM: Geometry-Robust Conflict-Aware Decision-Making for Unsignalized Intersections",
+      "summary": "Deep reinforcement learning policies for connected and automated vehicles navigating unsignalized intersections often transfer poorly to unseen geometries. One reason is that they learn to map a state to an action, and states based on Cartesian vehicle positions can change with the intersection layout. Moreover, when the states of the surrounding vehicles are concatenated, listing the same vehicles in a different order can change the decision. To address both problems, this pa- per proposes Geometry-Robust Conflict-Aware Decision-Making (GRC-DM), a single-agent framework with a three-stage state representation. First, each potential conflict is described by the Frenet (path-based) distances of the ego vehicle and a neighbor to their shared conflict point, their velocities, and their move- ment intentions. The most relevant neighbors are then selected and aggregated through ego-conditioned cross-attention into a permutation-invariant state. To test the generalization, the policy is trained in simulation on one orthogonal, single-lane four-way intersection and evaluated zero-shot on five unseen geometries under six traffic-demand scenarios. GRC-DM achieves the lowest collision rate of all compared policies on every unseen geometry, with a mean (0.28%) close to that on the training geometry (0.33%). In contrast, with Cartesian positions instead of Frenet distances, the collision rate rises from 0.17% on the training geometry to 5.42% on the unseen ones. However, the safety of GRC-DM comes at the cost of efficiency, with 12.9% timeouts on the unseen geometries. These results indicate that, for this intersection class, generalization can be achieved through the state representation, without training on multiple geometries.",
+      "authors": [
+        "Ashraful Alam Khan",
+        "Ibrahima Mamoudou",
+        "Shahriar Hasan",
+        "Md Azam Hossain",
+        "Abu Raihan Mostofa Kamal"
+      ],
+      "published": "2026-12-31T16:51:51Z",
+      "updated": "2026-12-31T16:51:51Z",
+      "url": "http://arxiv.org/abs/2612.50878v1",
       "categories": [
         "cs.RO",
         "cs.LG"
@@ -90,260 +346,42 @@
       ]
     },
     {
-      "id": "2612.49105v1",
-      "title": "When a Load-Balancing Loss Rewards Dead Experts: Sharp Global Geometry of Switch Routing",
-      "summary": "Top-1 mixture-of-experts routers are commonly regularized by the Switch auxiliary loss $L_{\\rm sw}=N\\sum_i f_iP_i$, which couples hard expert frequencies $f$ with mean soft routing probabilities $P$. It is widely believed that the loss attains its minimum value of 1 under uniform routing. We show that this claim is false. We prove the sharp infimum $\\inf L_{\\rm sw}=\\frac{N}{\\lfloor(N+1)^2/4\\rfloor}=\\frac{4+o(1)}{N}\\quad(N\\geq3)$. The bound is approached by routing all tokens evenly among roughly half the experts, leaving the rest unused. For each token, the routing probabilities approach a uniform distribution over its assigned expert and all unused experts, with the assigned expert remaining the unique top-1 choice. We characterize all extremal hard loads and prove that hard-load vectors must approach this half-dead family as the loss approaches its infimum. We also construct cases where the loss decreases while expert assignments and routed outputs remain unchanged under top-$k$ routing with post-selection renormalization. We explicitly observe normalized losses below 1 in layers of released Switch Transformer, Qwen, DeepSeek, LLM-jp, Trinity, and Marco models. In Switch Transformer, Qwen, and Marco, such values coexist with unused experts that retain above-uniform soft mass. Controlled language-model training experiments also produce losses below 1 alongside unused experts and show that Switch regularization can induce negative hard-soft correlation. These results show that minimizing the auxiliary loss does not necessarily balance expert utilization. All theorems are formally verified in Lean 4.",
+      "id": "2612.50871v1",
+      "title": "SWE-Unship: When Passing Tests Should Fail",
+      "summary": "Software maintenance often requires retiring a feature while preserving other capabilities that share its implementation. A single revision may also introduce a new feature. Benchmarks with a fixed specification offer limited evidence about how coding agents respond when users withdraw earlier requirements. We introduce SWE-Unship, a benchmark of 160 tasks across 11 programming languages. In 71 tasks, agents must selectively remove a specified feature. In the other 89, they must remove one feature and implement another in the same revision. Agents revise their own code with the conversation history intact, and a task succeeds only if every round passes. We evaluate 13 models under Claude Code with four attempts per task. Gemini 4 Neon leads on the full benchmark at 48.4% Pass@1 and 61.3% Pass@4. On the 145 two-round tasks, mean Pass@1 is 43.2% for removal alone and 29.7% for joint removal and addition. All 13 models show this ordering under both Claude Code and Codex. Even after passing the initial request, agents under Claude Code fail 21.4% of removal-only revisions and 27.3% of joint revisions. No model under Claude Code completes any of the 15 longer tasks spanning 6 to 24 rounds.",
       "authors": [
-        "Kehan Liu",
-        "Zhaoyun Chen",
-        "Jingxi Wu",
-        "Xinqi Chen",
-        "Xianquan Yan"
+        "Leqi Zheng",
+        "Fang Niu",
+        "Yichen Gong",
+        "Siyu Lin",
+        "Gan Luo"
       ],
-      "published": "2026-12-30T18:47:31Z",
-      "updated": "2026-12-30T18:47:31Z",
-      "url": "http://arxiv.org/abs/2612.49105v1",
+      "published": "2026-12-31T16:50:28Z",
+      "updated": "2026-12-31T16:50:28Z",
+      "url": "http://arxiv.org/abs/2612.50871v1",
       "categories": [
-        "cs.LG"
-      ],
-      "matched_keywords": [
-        "LLM"
-      ]
-    },
-    {
-      "id": "2612.49102v1",
-      "title": "Understanding Hidden-State Structure for Latent Communication in Multi-Agent LLMs",
-      "summary": "Latent communication methods for multi-agent LLMs often split hidden states into shared and private components, yet how agents' internal representations differ, how shared context reshapes them, and whether private-labeled features capture agent-specific information remain unclear. We study three same-model agents on GSM8K and MATH. After answering independently, each agent answers again after reading its own prior answer (own history), one shared answer, or all three answers. We compare their final-layer, last-token states by within-question dispersion and by the share of variance outside a shared linear subspace. First, relative to own history, reading all three answers brings states substantially closer and sharply reduces variance outside the shared subspace, largely because agents share more linear directions (with a smaller drop remaining when subspace dimension is held fixed). Second, alignment requires neither longer contexts nor changing answers: one shared answer of similar length aligns states even more strongly, and states still move closer when all final answers already agree. Third, sparse-dictionary features labeled private do not consistently follow these shifts, vary with initialization and threshold, and affect all three agents nearly equally; on synthetic data, even dictionaries that accurately recover ground-truth factors mislabel most of them under an absolute threshold yet label all of them correctly under a relative rule. A private label alone therefore does not show that a feature carries agent-specific information.",
-      "authors": [
-        "Weibo Li",
-        "Xiyang Hu"
-      ],
-      "published": "2026-12-30T18:47:00Z",
-      "updated": "2026-12-30T18:47:00Z",
-      "url": "http://arxiv.org/abs/2612.49102v1",
-      "categories": [
-        "cs.AI",
-        "cs.CL",
-        "cs.MA"
-      ],
-      "matched_keywords": [
-        "LLM",
-        "Agent"
-      ]
-    },
-    {
-      "id": "2612.49100v1",
-      "title": "RestoreJev: Learning Agentic Image Restoration with System One Decisions",
-      "summary": "Real-world photographs often exhibit interacting degradations, making restoration quality sensitive to the order of operations. For many restoration agents, planning with language or vision-language models and testing candidate tools introduce substantial inference latency. We introduce RestoreJev, which reformulates agentic image restoration as sequential decision making under Jev's System One paradigm. Given the current image and goal, RestoreJev predicts a probability distribution over 23 tools spanning eight degradation types and the option to stop in one forward pass. A tool's contribution to the final image depends on subsequent operations and the restoration goal. We therefore derive goal-conditioned supervision from offline trajectories evaluated for fidelity, perceptual quality, and a balance of both. At each state, we value each tool by the highest-scoring trajectory that applies it next. The resulting targets favor stopping when further gains are marginal. Across all three MiO100 degradation groups, RestoreJev achieves the lowest LPIPS in balanced mode and the highest scores on all three no-reference metrics in perceptual mode among all compared methods. With models preloaded, balanced RestoreJev delivers end-to-end speedups of about 60x over 4KAgent and 15x over AgenticIR. Project page: https://w2genai-lab.github.io/RestoreJev/",
-      "authors": [
-        "Song Fei",
-        "Tian Ye",
-        "Sicheng Yang",
-        "Wenxue Li",
-        "Lei Zhu"
-      ],
-      "published": "2026-12-30T18:46:38Z",
-      "updated": "2026-12-30T18:46:38Z",
-      "url": "http://arxiv.org/abs/2612.49100v1",
-      "categories": [
-        "cs.CV"
-      ],
-      "matched_keywords": [
-        "Agent"
-      ]
-    },
-    {
-      "id": "2612.49085v1",
-      "title": "A Unified 3D Generation Model for the Agent Era",
-      "summary": "In the agent era, 3D creation is increasingly shifting from single-pass synthesis toward closed-loop workflows that flexibly compose generation, inspection, and modification. Existing 3D generative systems, however, typically rely on specialized models trained for individual stages of a predefined workflow. We introduce TRELLIS.3, a unified 3D generative foundation model that decouples model training from workflow design. We formulate diverse 3D operations as conditional geometry generation within a designated spatial domain, guided by semantic references, 3D spatial cues, and clean geometric context. By varying the domain, resolution, and conditions, an agent can use the same model to generate coarse shapes, refine surface details, complete missing regions, edit local geometry, extend scenes, or synthesize individual parts from references. To realize this formulation, we develop a VAE-free, local-global 3D Diffusion Transformer that performs flow matching directly on an explicit surface-displacement field, supporting open and non-manifold topologies while preserving untouched regions without re-encoding drift. Despite being designed to support a wide range of 3D operations, TRELLIS.3 achieves state-of-the-art image-to-3D generation quality. Beyond standalone generation, agents can compose its capabilities at inference time, independently or in collaboration with human creators, to enable diverse workflows, including ultra-high-resolution asset generation, large-scale scene generation, reference-guided part decomposition, multi-turn editing, and generative 3D reconstruction. By unifying diverse geometric operations within a single model, TRELLIS.3 opens new possibilities for flexible, agent-driven 3D content creation.",
-      "authors": [
-        "Jianfeng Xiang",
-        "Sicheng Xu",
-        "Ruicheng Wang",
-        "Zelong Lv",
-        "Yue Dong"
-      ],
-      "published": "2026-12-30T18:43:11Z",
-      "updated": "2026-12-30T18:43:11Z",
-      "url": "http://arxiv.org/abs/2612.49085v1",
-      "categories": [
-        "cs.CV"
-      ],
-      "matched_keywords": [
-        "Agent"
-      ]
-    },
-    {
-      "id": "2612.49083v1",
-      "title": "Meta-Rubrics: Learning to Discover Rubrics at Deployment for Efficient Task Adaptation",
-      "summary": "Large language model (LLM) agents are increasingly deployed in open-ended environments where task objectives are under-specified and no task-specific evaluator is available. Reinforcement learning (RL) and inference-time search have driven major gains in verifiable domains such as math and coding, but these gains rely on a verification-generation (VG) gap: checking a solution is easier than producing one. In open-ended tasks, however, this gap cannot be assumed, because a verifier must first infer what constitutes success. This raises a central question: can an agent construct or widen such a gap at deployment time from a small amount of environment interaction and use this gap to aid policy adaptation? We formulate this as a reward discovery setting and propose a framework, Meta-Rubrics, which infers a reward function, represented as a natural-language rubric, which can accurately assign credit to guide policy behavior at deployment time. In this framework, a rubric generator infers task-specific evaluation criteria, and an LLM judge applies these criteria to produce scalar scores and criterion-level feedback for candidate trajectories. The generator and judge are jointly optimized with RL over branched rollouts so that induced scores recover oracle reward orderings on held-out trajectories. At deployment time, this inferred reward can rank candidate responses or supply a signal for lightweight policy optimization with RL. We evaluate Meta-Rubrics on user simulation in Human-LM and curating data for a language model for an unseen task with a fixed fine-tuning budget. In both settings, Meta-Rubrics outperforms the highest non-oracle adaptation approaches such as in-context learning, evolutionary search, and rubric-based fine-tuning baselines.",
-      "authors": [
-        "Anikait Singh",
-        "Chelsea Finn",
-        "Aviral Kumar",
-        "Rémi Munos"
-      ],
-      "published": "2026-12-30T18:41:28Z",
-      "updated": "2026-12-30T18:41:28Z",
-      "url": "http://arxiv.org/abs/2612.49083v1",
-      "categories": [
-        "cs.LG",
-        "cs.AI",
-        "cs.CL",
-        "cs.MA"
-      ],
-      "matched_keywords": [
-        "LLM",
-        "Agent"
-      ]
-    },
-    {
-      "id": "2612.49062v1",
-      "title": "Concept Trajectories for Auditing Undesirable Behavior in Long-Form Generation",
-      "summary": "Large language models (LLMs) can exhibit undesirable behaviors during long-form generation, yet it remains difficult to audit how behavior-associated signals unfold over the response. Most existing evaluations for undesirable behavior operate at the output level and provide limited evidence about when behavior-associated latent states appear and which internal concepts contribute to the behavior. We introduce CTA, a framework that provides audit evidence for long-form generation through concept trajectories. CTA maps word hidden states to a concept dictionary, scores local concept patterns, and converts each response into a latent behavior curve. High-score regions identify spans where behavior-associated concepts are sustained, and the concepts provide interpretable audit evidence. Across long-form safety and toxic compliance tasks, CTA discovers latent concepts, reveals distinct trajectory patterns, and provides more useful audit evidence than hidden-state probe baselines in six of seven settings.",
-      "authors": [
-        "Xuemin Yu",
-        "Ankur Garg",
-        "A. B. Siddique",
-        "Samira Ebrahimi Kahou",
-        "Hassan Sajjad"
-      ],
-      "published": "2026-12-30T18:36:41Z",
-      "updated": "2026-12-30T18:36:41Z",
-      "url": "http://arxiv.org/abs/2612.49062v1",
-      "categories": [
-        "cs.CL"
-      ],
-      "matched_keywords": [
-        "LLM"
-      ]
-    },
-    {
-      "id": "2612.49048v1",
-      "title": "Emergency Silent Engines -- A Design Study of Fully Autonomous Computing for Fire Services, Emergency Medical Services, and Civil Protection",
-      "summary": "When emergency crews lose access to a data centre, restoring the connection may be enough. If the centre itself fails, crews may need a local copy of its services and records. We examine these two failure modes for fire services, emergency medical services and civil protection. Our proposed Emergency Silent Engine combines a multiagent system that can run on fixed servers with a mobile data centre that can take over at the scene. A coordinating agent reconciles reports and delegates work. Separate services confirm assignments and control the release of software changes developed by other agents. Using a synthetic incident, we identify the confirmed assignments and pending requests that must survive a restart. We compare a dedicated vehicle, a command vehicle with onboard or towed computing, and a truck or container module with fixed and portable alternatives. In a hypothetical deployment, mobilisation, travel, setup and delivery of a verified report take 57 of the 60 minutes available. To isolate the benefit of computing on site, we ask whether the mobile server alone could deliver a correct, current report on time if every option had the same data. This design study draws on project records, simulations and engineering calculations. No vehicle was built or tested.",
-      "authors": [
-        "Fabian Broszio",
-        "Maximillian Schillinger"
-      ],
-      "published": "2026-12-30T18:30:24Z",
-      "updated": "2026-12-30T18:30:24Z",
-      "url": "http://arxiv.org/abs/2612.49048v1",
-      "categories": [
-        "cs.MA"
-      ],
-      "matched_keywords": [
-        "Agent"
-      ]
-    },
-    {
-      "id": "2612.49047v1",
-      "title": "Return to the Rules: Black-Box LLMs Synthesizing Self-Evolving White-Box Decision Strategies on AI-Esport Bench",
-      "summary": "Deep reinforcement learning produces strong game players that are hard to audit or repair, while hand-written rules are inspectable yet bounded by manual authoring complexity. We study Return to the Rules as an offline decision-optimization paradigm in program space: building on pretrained priors, a coding agent writes, tests, and evolves a standalone rule policy through local practice and log inspection, then freezes the code for real-time play with zero LLM calls. AI-Esport Bench evaluates submitted policies in direct relative competition across seven games in four genres and 124,568 matches, avoiding the ceiling saturation of static benchmarks and pushing evaluation beyond fixed-specification coding tasks such as SWE-bench. GPT-6.3 Astra ranks first in all seven games it entered, with development-stage wins against Hokoff DRL agents and a 353-line Honor of Kings policy executing 600 official matches at zero online API cost. Joint code and action-log audits expose silent zero-exception defects such as 80,640 empty-board finishes and identify four failure modes where valid code still loses: semantic grounding, priority ordering, cross-rule coupling, and evidence-driven iteration. Finally, replaying 16 Battlegrounds policies against a shared reference table (Base-H) reverses 12 of 64 cross-cohort comparisons, including both cohort champions. Together, offline code-space optimization, white-box auditing, and calibrated relative arenas chart an inspectable, non-saturating path for complex decision-making. Policies, prompts, and replays are available at https://zgca-ai-game.cn/",
-      "authors": [
-        "Chuyu Ma",
-        "Shangzhe Ning",
-        "Weiyu Ma",
-        "Zikang Li",
-        "Xinyu Cui"
-      ],
-      "published": "2026-12-30T18:29:12Z",
-      "updated": "2026-12-30T18:29:12Z",
-      "url": "http://arxiv.org/abs/2612.49047v1",
-      "categories": [
-        "cs.AI"
-      ],
-      "matched_keywords": [
-        "LLM",
-        "Agent"
-      ]
-    },
-    {
-      "id": "2612.49045v1",
-      "title": "Video-as-Code: Compressing Videos into Executable Scene Programs",
-      "summary": "Computer graphics can render an entire video from a compact description of a moving scene. Recent advances in large language models (LLMs) enable coding agents to interpret visual scenes and generate code to recreate them. What if we used code to compress video? We present Video-as-Code (VaC), in which a coding agent first writes a program to reconstruct the scene in 3D and then compresses the program and its data under a given bit budget. We introduce a two-level optimization framework in which the agent revises the program structure and allocates bits, while gradients refine continuous scene parameters. To encode fine visual details efficiently, our differentiable shading module combines compact neural textures with a neural shader shared across the entire video. On UVG and HEVC-B at 0.010-0.015 bits per pixel, VaC achieves the lowest average LPIPS, DISTS, and FID among the evaluated methods, while surpassing GLC-Video, GVC-RT, and YODA by 3.48-4.14 dB in PSNR.",
-      "authors": [
-        "Yiyan Wang",
-        "Ziyue Zeng",
-        "Runwu Shi",
-        "Tetsuo Shibuya"
-      ],
-      "published": "2026-12-30T18:27:02Z",
-      "updated": "2026-12-30T18:27:02Z",
-      "url": "http://arxiv.org/abs/2612.49045v1",
-      "categories": [
-        "cs.CV"
-      ],
-      "matched_keywords": [
-        "LLM",
-        "RAG",
-        "Agent"
-      ]
-    },
-    {
-      "id": "2612.49043v1",
-      "title": "AGAM: Alignment-Gated Momentum For Deep Learning Optimization",
-      "summary": "Momentum-based optimizers underpin modern deep learning training, relying on accumulated past gradients to provide a reliable descent direction. In practice, however, changing local loss geometry and mini-batch noise routinely violate this assumption, causing an optimizer's proposed update direction to become misaligned with the current gradient. We introduce AGAM, a state-preserving, drop-in gating mechanism for momentum-based optimizers, implemented as a two-line modification with minimal computational overhead and no additional hyperparameters. AGAM transiently attenuates the contribution of historical momentum via a tensor-wise, alignment-adaptive gating coefficient. We instantiate AGAM with SGDM, AdamW, and Lion, characterize their exact relationship to quasihyperbolic optimization, and establish a sharp descent certificate for AGAM-SGD. Empirical evaluations across ResNet image classification, MAE ViT pre-training, and LLM fine tuning demonstrate that AGAM-augmented optimizers consistently outperform both their base optimizers and alignment-aware baselines.",
-      "authors": [
-        "Omar AlSuwaidi",
-        "Mohamed AlHajri",
-        "Yusra Abdulrahman"
-      ],
-      "published": "2026-12-30T18:25:05Z",
-      "updated": "2026-12-30T18:25:05Z",
-      "url": "http://arxiv.org/abs/2612.49043v1",
-      "categories": [
-        "cs.LG",
-        "math.OC",
-        "stat.ML"
-      ],
-      "matched_keywords": [
-        "LLM"
-      ]
-    },
-    {
-      "id": "2612.49042v1",
-      "title": "Asking or Confirming? How People and Simulated Users Answer AI Agents' Clarifying Questions",
-      "summary": "AI agents built on large language models (LLMs) stop to ask clarifying questions when a request is underspecified. Often the question is a multiple-choice menu. The agent writes the options itself, usually puts its favourite first, and may mark it as recommended. So is the agent asking or confirming? We study the answers to 21,289 such questions that agents put to more than 3,000 people in two public logs, SWE-chat and Agent Arena. Developers working with coding agents take the agent's first option in 59% of the questions. They answer something else in 31% and leave 10% open. For general users, the three shares are 33%, 46% and 21%. We then give a sample of the same questions to LLM-based user simulators. People often leave the menu: they type their own answer or give none. Developers do so in 17% of the sampled questions and general users in 34%. Three Claude models acting as the user do so in at most 4%, even when told how often people do. This accounts for most of their surplus of first options. Once on the menu, Claude Opus 5.6 takes the first option about as often as people. The assistant bias of simulated users looks like siding with the agent, but it is mostly a user who never walks away. Asked for probabilities instead of an answer, Opus predicts which option a person will take better than fixed answer rates do. When an agent asks several questions at once, people mostly leave or keep the menu for all of them. A user simulator should therefore decide about the menu first, mostly once for all questions asked together, and only then choose options. The probabilities also rank an agent's interruptions by how likely a different answer is. Skipping the lowest-ranked quarter keeps 91% (developers) and 85% (general users) of those with a different answer. Evaluations with simulated users should report two baselines that need no model: the first-option rule and fixed answer rates.",
-      "authors": [
-        "Zihan Chen",
-        "Di Zhu",
-        "Zixuan Li",
-        "Lei Nico Zheng"
-      ],
-      "published": "2026-12-30T18:24:34Z",
-      "updated": "2026-12-30T18:24:34Z",
-      "url": "http://arxiv.org/abs/2612.49042v1",
-      "categories": [
-        "cs.CL",
-        "cs.AI",
-        "cs.HC",
         "cs.SE"
       ],
       "matched_keywords": [
-        "LLM",
         "Agent"
       ]
     },
     {
-      "id": "2612.49041v1",
-      "title": "Recalibrated Routing for LLM Judges: Optimizing Classification Metrics On A Budget",
-      "summary": "Routing is important in LLM-as-a-judge research because it combines models with different comparative strengths in a cost-effective manner. In practice, performance of such routers is often measured using interpretable classification metrics such as precision, recall, and F1 score; however, existing methods typically optimize objectives in the form of average proxy quality that need not align with these deployment metrics. In this paper, we develop ReCal-Route, a budget-aware framework that directly optimizes the user-specified classification metric. In particular, we use a quasi-linear representation to formulate routing as a mixed-integer linear program with nuisance parameters. Furthermore, we introduce a post-call recalibration that uses the returned prediction to further improve decisions without additional model calls. For theoretical guarantees, we derive regret bounds in terms of probability and cutoff estimation error. We apply the method to a real-world safety violation detection problem at a tech company and find that ReCal-Route improves upon the competing methods in F1.",
+      "id": "2612.50850v1",
+      "title": "The Gauge of Low-Precision Fast Matrix Multiplication",
+      "summary": "Fast matrix multiplication can speed up LLM prefill by adding matrix blocks before multiplying, replacing eight block multiplications with seven. Each input row represents a token, so adding a large row to a small one in FP8 lets rounding corrupt the small row. Under a rounding-error model, we prove why this error grows with the size mismatch and why averaging squared error over the entire matrix hides it. To fix this error while keeping the multiplication savings, our method first normalizes each row before mixing and restores its scale afterward, removing the mismatch without changing the exact product. Second, because equivalent block-mixing formulas compute the same product with different rounding errors, we calibrate each layer's mixing coefficients offline to further reduce quantization error. Fusing row scaling and sharing input transforms across linear layers with the same input keeps runtime overhead negligible. Across eight 6B-14B models, our method cuts long-context FP8 KL divergence from BF16 outputs by about 35% in aggregate over baseline fast FP8, with similar reductions in emulated MXFP8 and NVFP4. On NVIDIA H20 GPUs, our FP8 deployment cuts prefill latency across all eight models by about 5% over fused standard FP8.",
       "authors": [
-        "Viet Vu",
-        "Lihua Lei",
-        "Zhenyu Zhao",
-        "Xiaoman Luo",
-        "Sui Huang"
+        "Shuxiao Xie",
+        "Shuyang Xie",
+        "Dezhi Ran",
+        "Wei Yang",
+        "Tao Xie"
       ],
-      "published": "2026-12-30T18:24:22Z",
-      "updated": "2026-12-30T18:24:22Z",
-      "url": "http://arxiv.org/abs/2612.49041v1",
+      "published": "2026-12-31T16:40:22Z",
+      "updated": "2026-12-31T16:40:22Z",
+      "url": "http://arxiv.org/abs/2612.50850v1",
       "categories": [
-        "cs.AI",
-        "cs.LG",
-        "stat.ME",
-        "stat.ML"
+        "cs.LG"
       ],
       "matched_keywords": [
         "LLM",
@@ -351,90 +389,44 @@
       ]
     },
     {
-      "id": "2612.49018v1",
-      "title": "StreamSearch:What to Search and When to Answer in Streaming Video",
-      "summary": "From mobile camera assistance to wearable companions, users interacting over live audiovisual streams often ask about in-stream entities while seeking open-world facts absent from the video itself. Because the visual or spoken cue identifying the target may lie in past history, appear at query time, or emerge only in future frames, an assistant must jointly decide what to search and when to answer. Yet existing streaming systems and benchmarks assume answers are contained in the video, while video search benchmarks operate offline on complete videos without online timing constraints. We present StreamSearch, spanning 821 open-ended questions across Backward, Instant, and Future regimes over 495 videos, built via a four-stage QA generation and tool-replay verification pipeline and evaluated in a causal stream-inspection and web-search environment under strict response windows. Across 12 general-purpose and streaming-specialized MLLMs (21 Direct Answer and Zero-shot Agentic runs), enabling tools and their instructions improves models by 15.56 Overall points on average across nine paired comparisons, yet the strongest system reaches only 60.63/100, exposing family-asymmetric gains under tool-enabled prompting and a persistent decoupling between online response timing and grounded multi-step retrieval. Code and data will be released at https://fawnliu.github.io/project/streamsearch.",
+      "id": "2612.50827v1",
+      "title": "AMIS: Advanced Metadata Intelligent System",
+      "summary": "A key step in ensuring that a document is findable on the Web, in accordance with the FAIR principles, is to describe it using rich metadata. In the field of digital humanities, producing such descriptions remains largely manual and time consuming. Existing work on automating this task treats the target vocabulary as an output schema to be filled, and assumes that the document contains the metadata to be extracted, an assumption that holds for scientific articles but rarely for literary and historical objects. To address these challenges, we present AMIS (Advanced Metadata Intelligent System), an LLM-based assistant designed to help humanities researchers create rich metadata. AMIS builds on the CAO\\_CRM ontology, and uses it as the structure of the reasoning itself: the formal definition of each semantic entity, its properties and the chronological order of the life cycle it describes determine what the language model is asked, in which order, and with what context. AMIS keeps the human in the loop, so that every decision remains with the user, and incorporates various RAG mechanisms to facilitate metadata enrichment from external sources. Experiments show that AMIS, with a small open-weight model, is able to reach 90.4\\% accuracy.",
       "authors": [
-        "Fang Liu",
-        "Huankang Guan",
-        "Peiwen Sun",
-        "Ke Xu",
-        "Yang Bo"
+        "Ala Eddine Laouir",
+        "Fatiha Idmhand",
+        "Sabine Loudcher",
+        "Melanie Bouland",
+        "Andres Echavarria Pelaez"
       ],
-      "published": "2026-12-30T18:11:20Z",
-      "updated": "2026-12-30T18:11:20Z",
-      "url": "http://arxiv.org/abs/2612.49018v1",
+      "published": "2026-12-31T16:28:43Z",
+      "updated": "2026-12-31T16:28:43Z",
+      "url": "http://arxiv.org/abs/2612.50827v1",
       "categories": [
-        "cs.CV"
+        "cs.IR",
+        "cs.AI",
+        "cs.DL"
       ],
       "matched_keywords": [
         "LLM",
-        "RAG",
-        "Agent"
+        "RAG"
       ]
     },
     {
-      "id": "2612.49003v1",
-      "title": "Typed Streaming Decisions for Proactive Video Interaction",
-      "summary": "Proactive requests such as \"tell me at every new cup lift\" ask a streaming video assistant to decide when to respond. Polling an offline video model re-encodes the video for every request at every check. Speak-or-wait triggers couple event recognition with reporting decisions, so requests with different reporting rules cannot share recognition results and require separate inference. We observe that such requests can be served by closed questions with explicit rules over their evolving answers: \"Is a cup being lifted?\" supports reporting the first lift, every lift, or a count. We introduce StreamDecision, a family of streaming decision models. Given the video so far and a closed question, StreamDecision returns in one forward pass a probability for each candidate answer, such as lifted or resting; we call this distribution a typed decision. Trained on StreamD-340K, which asks each question at many cutoffs along a stream, the models follow how answers change as events begin, recur, and end. Each frame is encoded once into a shared cache that concurrent questions read without modification. StreamD-Harness compiles each request into questions and rules, and StreamD-Bench evaluates atomic streaming decisions. With a 27B planner, StreamD-Harness scores 56.8 on InteractionBench and leads every evaluated proactive model there and on IPIBench; with the planner, workload, and GPU budget fixed, it outperforms polling the same planner by 5.9 points. With a 2B decision model and an 8B planner, it still exceeds every evaluated proactive model on InteractionBench by 8.5 points. Models, data, and code will be released.",
+      "id": "2612.50818v1",
+      "title": "The Language Model Proposes, the Swarm Refines: Automated Design of Optimization Algorithms",
+      "summary": "Language models can write optimization algorithms, but in the usual loop every change costs a call. We present SwarmRefine, which separates writing from refining: the model only proposes algorithms, and a swarm of agents---programs with no language model, one per core---refines them without another call. The agents repair what does not run, test promising algorithms more and search their parameter values, first apart, then together. On the BBOB functions in 5 dimensions, with the same model and number of calls, its final algorithms score higher than LLaMEA's: by 22% with 72 agents, and by 12% with only 3, in about the same processor hours. With 72, they also score significantly above LLaMEA-HPO's. Ablations on the same answers of the model show what the swarm adds: the final score is higher with it than without it in every run, and significantly lower if the 72 agents never work together. It also refines algorithms that were not written for it: from those of each LLaMEA run, it returns one that scores higher than the run's final one. These results show that writing an algorithm and this kind of refining can be decoupled, with a gain in the final score.",
       "authors": [
-        "Yifei Li",
-        "Pengyiang Liu",
-        "Dingyu Yao",
-        "Yuhan Zhu",
-        "Xiangyu Zeng"
+        "Camilo Chacón Sartori"
       ],
-      "published": "2026-12-30T18:00:52Z",
-      "updated": "2026-12-30T18:00:52Z",
-      "url": "http://arxiv.org/abs/2612.49003v1",
+      "published": "2026-12-31T16:23:44Z",
+      "updated": "2026-12-31T16:23:44Z",
+      "url": "http://arxiv.org/abs/2612.50818v1",
       "categories": [
-        "cs.CV"
+        "cs.NE",
+        "cs.AI"
       ],
       "matched_keywords": [
-        "Harness"
-      ]
-    },
-    {
-      "id": "2612.48994v1",
-      "title": "Omni Agents' Last Exam",
-      "summary": "While multimodal foundation models and autonomous agents advance rapidly in joint audio-visual perception and tool execution, their ability to independently complete real-world professional audio-visual workflows remains largely unexplored. Existing benchmarks focus mainly on audio-visual question answering, software tasks without joint audio-visual necessity, or isolated media edits, failing to capture the interdependent decisions and production standards required in practice. To bridge this gap, we introduce Omni Agents' Last Exam (OmniALE), a benchmark of 88 long-horizon professional audio-visual tasks across 8 domains, where both sound and vision are essential to delivering production-ready artifacts. All agents operate in a unified GPU environment with professional media software and 24 local specialist models. Host-side verifiers grade deliverables via integrity checks, project re-rendering, deterministic metrics, and multimodal judging. Across three rounds of 17 frontier model-harness configurations, top-ranked Claude Opus 5.6 averages only 62.34/100; 70.5% of zero scores stem from missing deliverables or failed verification gates, while perception and understanding remain the leading error source.",
-      "authors": [
-        "Jiahao Wang",
-        "Yize Zhang",
-        "Yukai Huang",
-        "Tong Wu",
-        "Qize Yang"
-      ],
-      "published": "2026-12-30T17:58:45Z",
-      "updated": "2026-12-30T17:58:45Z",
-      "url": "http://arxiv.org/abs/2612.48994v1",
-      "categories": [
-        "cs.CV"
-      ],
-      "matched_keywords": [
-        "RAG",
-        "Agent",
-        "Harness"
-      ]
-    },
-    {
-      "id": "2612.48987v1",
-      "title": "LOOM: A General-Purpose Data System Design for Pushing Verifiable Environments to the Capability Frontier",
-      "summary": "Agents increasingly handle end-to-end engineering tasks across model development, from data preparation and environment setup to training and evaluation. What agents can learn from execution feedback depends on what we can verify. Existing verifiable data pipelines couple an environment, task generator, and grader to one capability or benchmark, limiting reuse, while mining only historical records narrows the tasks derivable from real environments. Expanding verifiable capabilities is therefore central to agent training data. We present LOOM, a general-purpose data system for verifiable tasks that decouples execution environments, synthesis steps, and task definitions so agents can build environments, generate tasks, and verify them at scale. The environment pipeline turns each GitHub repository into a Super Docker image restoring multiple revisions; once validated offline, one image supports many tasks. All task types share one synthesis and verification process. Agents encode a target capability or benchmark in a versioned evaluation adapter specifying the deliverable, verification conditions, and quality requirements. Existing adapters scan new repositories for tasks, and adding a capability requires only a new adapter. We instantiate LOOM for repository-level software engineering with ten adapters, including bug repair, feature development, refactoring, dependency migration, and test engineering. Across 1,000 paired repositories, Super Docker raised 24-month continuous offline build coverage from 32.0% to 82.1% over latest-commit images. We delivered 1,284 verifiable tasks from 358 repositories across nine languages at an estimated DeepSeek V4.1 Flash API cost of USD 0.067 per repository recipe and USD 1.51 per task (USD 1.57 with solver trials), and designed LoomBench, a multilingual benchmark holding out repository families across all ten capabilities.",
-      "authors": [
-        "Weijun Zeng",
-        "Jiani Li"
-      ],
-      "published": "2026-12-30T17:56:30Z",
-      "updated": "2026-12-30T17:56:30Z",
-      "url": "http://arxiv.org/abs/2612.48987v1",
-      "categories": [
-        "cs.SE",
-        "cs.AI",
-        "cs.CL"
-      ],
-      "matched_keywords": [
-        "RAG",
         "Agent"
       ]
     }
